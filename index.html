@@ -82,6 +82,9 @@ nav ul a.yt:hover{background:var(--sun2)}
 .ep .txt{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .ep .no{font-weight:800;font-size:14px;color:var(--leaf)}
 .ep .rng{font:800 24px/1.1 "Baloo 2",sans-serif}
+.ep .rng small{display:block;font-size:18px;color:var(--navy2)}
+:root[data-theme=dark] .ep .rng small{color:var(--sun2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ep .rng small{color:var(--sun2)}}
 .ep .ttl{color:var(--soft);font-size:15px}
 .ep .go{margin-top:auto;padding-top:8px;font-weight:800;color:var(--navy2)}
 :root[data-theme=dark] .ep .go{color:var(--sun2)}
@@ -409,9 +412,9 @@ footer img{height:44px;width:auto}
     const href = on ? "https://youtu.be/" + e.id : "https://www.youtube.com/@polvikland";
     const tag = on ? '<span class="tag on">▶ İzle</span>' : '<span class="tag soon">' + t.getDate() + " " + AY[t.getMonth()] + "'da</span>";
     const kim = e.s === "1" ? "1. sınıf" : "Meraklılara";
-    return '<a class="ep' + (ok ? ' done' : '') + '" data-s="' + e.s + '" data-n="' + e.n + '" href="' + href + '"' + (on ? ' data-v="' + e.id + '" data-t="Bölüm ' + e.n + ': ' + e.rng + '"' : '') + '>' +
+    return '<a class="ep' + (ok ? ' done' : '') + '" data-s="' + e.s + '" data-n="' + e.n + '" href="' + href + '"' + (on ? ' data-v="' + e.id + '" data-t="Bölüm ' + e.n + ': Sayıları tanıyorum · ' + e.rng + '"' : '') + '>' +
       '<div class="pic"><img src="img_v002/b0' + e.n + '.jpg" alt="Bölüm ' + e.n + ' kapağı" loading="lazy">' + (ok ? '<span class="tag ok">★ İzlendi</span>' : '') + tag + '</div>' +
-      '<div class="txt"><span class="no">Bölüm ' + e.n + ' · ' + kim + '</span><span class="rng">' + e.rng + '</span>' +
+      '<div class="txt"><span class="no">Bölüm ' + e.n + ' · ' + kim + '</span><span class="rng"><small>Sayıları tanıyorum</small>' + e.rng + '</span>' +
       '<span class="ttl">' + e.ttl + '</span><span class="go">' + (on ? (ok ? "▶ Tekrar izle" : "▶ Burada izle") : "Kanala abone ol →") + '</span></div></a>';
   };
   const yayinda = EP.filter(e => new Date(e.d) <= now);
@@ -448,7 +451,7 @@ footer img{height:44px;width:auto}
     }
     son = grid.querySelector('a.ep[data-n="' + n + '"]');
     document.getElementById("vttl").innerHTML = a.dataset.t + ' · <a href="https://youtu.be/' + id + '" target="_blank" rel="noopener">YouTube\'da aç ↗</a>';
-    vfr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="' + a.dataset.t + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    vfr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1" title="' + a.dataset.t + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     vbox.hidden = false; document.body.style.overflow = "hidden";
     document.getElementById("vx").focus();
   });
