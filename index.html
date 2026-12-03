@@ -71,6 +71,7 @@ nav ul a.yt:hover{background:var(--sun2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 .ep{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none;transition:transform .2s}
 .ep:hover{transform:translateY(-4px)}
+.ep[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.ep{transition:none}.ep:hover{transform:none}}
 .ep:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .ep .pic{position:relative;aspect-ratio:16/9;background:#2a72c9}
@@ -144,13 +145,71 @@ footer img{height:44px;width:auto}
 .vbox .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;margin-bottom:10px;font-weight:800}
 .vbox .bar a{color:#ffd23f}
 .vbox .x{background:#ffd23f;color:#13306b;border:0;border-radius:999px;font:800 16px Nunito,sans-serif;padding:8px 18px;cursor:pointer}
+
+/* tepe ve bulut geçişleri */
+.wv{line-height:0;background:linear-gradient(var(--a) calc(100% - 4px),var(--b) 0);color:var(--b)}
+.wv svg{display:block;width:100%;height:clamp(26px,4.5vw,64px)}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* günün sorusu */
+.gun .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 48px;align-items:center}
+.soran{display:flex;align-items:flex-end;gap:16px;margin-top:26px}
+.soran .face{width:clamp(96px,13vw,150px);flex:none;border-radius:50%;overflow:hidden;aspect-ratio:1;border:6px solid var(--c);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 35%,transparent)}
+.soran .face img{width:100%;height:100%;object-fit:cover}
+.balon{background:var(--paper);border:2px solid var(--line);border-radius:20px 20px 20px 6px;padding:14px 16px;font-weight:700;font-size:17px;margin-bottom:14px}
+.balon b{color:var(--c)}
+.sor{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 0 var(--line)}
+.sor .ust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-weight:800;font-size:14px;color:var(--leaf)}
+.ifade{font:800 clamp(42px,7vw,70px)/1.05 "Baloo 2",sans-serif;color:var(--navy2);margin-top:8px}
+:root[data-theme=dark] .ifade{color:var(--sun2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ifade{color:var(--sun2)}}
+.cevap{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cevap input{font:800 30px "Baloo 2",sans-serif;width:120px;min-height:56px;text-align:center;border:3px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.cevap input:focus-visible{outline:3px solid var(--sun);border-color:var(--navy2)}
+.kb{font:800 16px Nunito,sans-serif;min-height:56px;padding:0 20px;border-radius:14px;border:2px solid transparent;cursor:pointer}
+.kb.sun{background:var(--sun);color:#1d2740;box-shadow:0 4px 0 #c8920a}
+.kb.sun:hover{background:var(--sun2)}
+.kb.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.kb.ghost:hover{border-color:var(--navy2)}
+.kb:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.durum{min-height:28px;margin-top:14px;font-weight:800;font-size:17px}
+.durum.ok{color:var(--leaf)}
+.durum.no{color:light-dark(#c2410c,#ff9a7a)}
+.ipucu{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border-radius:16px;padding:12px 14px;margin-top:10px}
+.ipucu[hidden]{display:none}
+.ipucu img{width:48px;height:48px;border-radius:50%;flex:none;border:3px solid #8a3fc4}
+.ipucu p{margin:0;font-size:16px}
+.alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-weight:800;color:var(--soft)}
+.alt .kb{min-height:48px}
+
+/* rozet koleksiyonu */
+.kol{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:22px}
+.kol b{font:800 21px "Baloo 2",sans-serif;display:block}
+.kol span{color:var(--soft);font-size:15px}
+.yild{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.yild li{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 17px "Baloo 2",sans-serif;border:2px solid var(--line);color:var(--soft);background:var(--paper)}
+.yild li.on{background:var(--sun);border-color:#c8920a;color:#1d2740}
+.yild li.yok{border-style:dashed;opacity:.6}
+.tag.ok{right:auto;left:10px;background:var(--leaf);color:#fff}
+.ep.done{border:2px solid var(--sun)}
+@media(max-width:900px){.gun .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="tepe" viewBox="0 0 1440 80" preserveAspectRatio="none">
+    <path fill="currentColor" opacity=".45" d="M0,40 C200,0 420,0 620,30 C820,60 1040,60 1240,28 C1330,14 1400,14 1440,20 V80 H0Z"/>
+    <path fill="currentColor" d="M0,58 C240,22 480,22 720,52 C960,80 1200,74 1440,44 V80 H0Z"/>
+  </symbol>
+  <symbol id="bulut" viewBox="0 0 1440 80" preserveAspectRatio="none">
+    <path fill="currentColor" d="M0,80 V60 a40,40 0 0 1 80,0 a30,30 0 0 1 60,0 a45,45 0 0 1 90,0 a28,28 0 0 1 56,0 a38,38 0 0 1 76,0 a32,32 0 0 1 64,0 a44,44 0 0 1 88,0 a30,30 0 0 1 60,0 a40,40 0 0 1 80,0 a33,33 0 0 1 66,0 a42,42 0 0 1 84,0 a29,29 0 0 1 58,0 a46,46 0 0 1 92,0 a31,31 0 0 1 62,0 a39,39 0 0 1 78,0 a34,34 0 0 1 68,0 a44,44 0 0 1 88,0 a30,30 0 0 1 60,0 a45,45 0 0 1 90,0 a20,20 0 0 1 40,0 V80 H0Z"/>
+  </symbol>
+</svg>
 <nav aria-label="Ana menü">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Polvikland ana sayfa"><img src="img_v002/logo.png" alt="Polvikland"></a>
     <ul>
+      <li><a href="#gunun-sorusu">Günün sorusu</a></li>
       <li><a href="#bolumler">Bölümler</a></li>
       <li><a href="#karakterler">Karakterler</a></li>
       <li><a href="#kitap">Kitap</a></li>
@@ -182,8 +241,36 @@ footer img{height:44px;width:auto}
     </div>
   </div>
 </header>
+<div class="wv" style="--a:var(--navy);--b:var(--bg)" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#tepe"/></svg></div>
 
 <main>
+<section class="band gun" id="gunun-sorusu" aria-labelledby="hGun">
+  <div class="wrap">
+    <div>
+      <h2 id="hGun">Günün sorusu</h2>
+      <p class="lead">Parmakla saymak yok, aklından çöz! Takılırsan Maya'nın ipucu yardım eder. Her gün yeni bir soru gelir.</p>
+      <div class="soran" id="soran" style="--c:#e0701a">
+        <div class="face"><img id="sFace" src="img_v002/polvik.jpg" alt=""></div>
+        <div class="balon" id="sBalon"></div>
+      </div>
+    </div>
+    <form class="sor" id="sor" novalidate>
+      <div class="ust"><span id="sEtiket">Bugünün sorusu</span><span id="sTur"></span></div>
+      <div class="ifade" id="sIfade"></div>
+      <div class="cevap">
+        <label class="gizli" for="sCevap">Cevabın</label>
+        <input id="sCevap" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="?">
+        <button class="kb sun" type="submit">Kontrol et</button>
+        <button class="kb ghost" type="button" id="sIp">Maya'dan ipucu</button>
+      </div>
+      <div class="durum" id="sDurum" role="status"></div>
+      <div class="ipucu" id="sIpucu" hidden><img src="img_v002/maya.jpg" alt="Maya"><p id="sIpT"></p></div>
+      <div class="alt"><span id="sYildiz"></span><button class="kb ghost" type="button" id="sYeni">Bir soru daha</button></div>
+    </form>
+  </div>
+</section>
+<div class="wv" style="--a:var(--bg);--b:var(--paper)" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#bulut"/></svg></div>
+
 <section class="band eps" id="bolumler" aria-labelledby="hEps">
   <div class="wrap">
     <div class="head">
@@ -197,10 +284,15 @@ footer img{height:44px;width:auto}
         <button type="button" data-f="ileri" aria-pressed="false">Meraklılara</button>
       </div>
     </div>
+    <div class="kol" aria-live="polite">
+      <div><b>Rozet koleksiyonun</b><span id="kolTxt"></span></div>
+      <ol class="yild" id="yild" aria-label="Bölüm yıldızları"></ol>
+    </div>
     <div class="grid" id="epGrid"></div>
-    <p class="note">Yeni bölümler YouTube'da yayınlandıkça burada açılır. Haber almak için kanala abone olabilirsiniz.</p>
+    <p class="note">İzlediğin her bölüm bir yıldız kazandırır. Yeni bölümler YouTube'da yayınlandıkça burada açılır; haber almak için kanala abone olabilirsiniz.</p>
   </div>
 </section>
+<div class="wv" style="--a:var(--paper);--b:var(--bg)" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#tepe"/></svg></div>
 
 <section class="band chars" id="karakterler" aria-labelledby="hCh">
   <div class="wrap">
@@ -214,6 +306,7 @@ footer img{height:44px;width:auto}
     </div>
   </div>
 </section>
+<div class="wv" style="--a:var(--bg);--b:var(--navy)" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#bulut"/></svg></div>
 
 <section class="band how" aria-labelledby="hHow">
   <div class="wrap">
@@ -226,6 +319,7 @@ footer img{height:44px;width:auto}
     </div>
   </div>
 </section>
+<div class="wv" style="--a:var(--navy);--b:var(--bg)" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#tepe"/></svg></div>
 
 <section class="band book" id="kitap" aria-labelledby="hBook">
   <div class="wrap">
@@ -248,6 +342,7 @@ footer img{height:44px;width:auto}
     </div>
   </div>
 </section>
+<div class="wv" style="--a:var(--bg);--b:var(--paper)" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#bulut"/></svg></div>
 
 <section class="band par" id="veliler" aria-labelledby="hPar">
   <div class="wrap">
@@ -269,6 +364,7 @@ footer img{height:44px;width:auto}
   </div>
 </section>
 </main>
+<div class="wv" style="--a:var(--paper);--b:#0a2a5a" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#tepe"/></svg></div>
 
 <footer>
   <div class="wrap">
@@ -300,22 +396,43 @@ footer img{height:44px;width:auto}
   const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
   const grid = document.getElementById("epGrid");
   const now = new Date();
+  const oku = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const kutla = n => {
+    if (typeof window.confetti !== "function") return;
+    window.confetti({particleCount: n || 90, spread: 80, origin: {y: .65}, colors: ["#ffc928", "#0f3d80", "#2f8a35", "#e0701a", "#8a3fc4", "#13879a"], disableForReducedMotion: true});
+  };
+  const izl = new Set(oku("pv_izlenen") || []);
+  let filtre = "hepsi";
   const card = e => {
-    const t = new Date(e.d), on = t <= now;
+    const t = new Date(e.d), on = t <= now, ok = on && izl.has(e.n);
     const href = on ? "https://youtu.be/" + e.id : "https://www.youtube.com/@polvikland";
     const tag = on ? '<span class="tag on">▶ İzle</span>' : '<span class="tag soon">' + t.getDate() + " " + AY[t.getMonth()] + "'da</span>";
     const kim = e.s === "1" ? "1. sınıf" : "Meraklılara";
-    return '<a class="ep" data-s="' + e.s + '" href="' + href + '"' + (on ? ' data-v="' + e.id + '" data-t="Bölüm ' + e.n + ': ' + e.rng + '"' : '') + '>' +
-      '<div class="pic"><img src="img_v002/b0' + e.n + '.jpg" alt="Bölüm ' + e.n + ' kapağı" loading="lazy">' + tag + '</div>' +
+    return '<a class="ep' + (ok ? ' done' : '') + '" data-s="' + e.s + '" data-n="' + e.n + '" href="' + href + '"' + (on ? ' data-v="' + e.id + '" data-t="Bölüm ' + e.n + ': ' + e.rng + '"' : '') + '>' +
+      '<div class="pic"><img src="img_v002/b0' + e.n + '.jpg" alt="Bölüm ' + e.n + ' kapağı" loading="lazy">' + (ok ? '<span class="tag ok">★ İzlendi</span>' : '') + tag + '</div>' +
       '<div class="txt"><span class="no">Bölüm ' + e.n + ' · ' + kim + '</span><span class="rng">' + e.rng + '</span>' +
-      '<span class="ttl">' + e.ttl + '</span><span class="go">' + (on ? "▶ Burada izle" : "Kanala abone ol →") + '</span></div></a>';
+      '<span class="ttl">' + e.ttl + '</span><span class="go">' + (on ? (ok ? "▶ Tekrar izle" : "▶ Burada izle") : "Kanala abone ol →") + '</span></div></a>';
   };
-  grid.innerHTML = EP.map(card).join("");
+  const yayinda = EP.filter(e => new Date(e.d) <= now);
+  const ciz = () => {
+    grid.innerHTML = EP.map(card).join("");
+    grid.querySelectorAll(".ep").forEach(c => { c.hidden = !(filtre === "hepsi" || c.dataset.s === filtre); });
+    const w = yayinda.filter(e => izl.has(e.n)).length;
+    document.getElementById("kolTxt").textContent = w && w === yayinda.length
+      ? "Yayındaki bütün bölümleri izledin, süpersin! Yeni bölümler gelince yeni yıldızlar açılacak."
+      : w + " / " + yayinda.length + " yayındaki bölümün yıldızını kazandın.";
+    document.getElementById("yild").innerHTML = EP.map(e => {
+      const on = new Date(e.d) <= now, ok = on && izl.has(e.n);
+      return '<li class="' + (ok ? "on" : on ? "" : "yok") + '" aria-label="Bölüm ' + e.n + ': ' + (ok ? "izlendi" : on ? "henüz izlenmedi" : "yakında") + '">' + (ok ? "★" : e.n) + '</li>';
+    }).join("");
+  };
+  ciz();
   const btns = document.querySelectorAll(".filters button");
   btns.forEach(b => b.addEventListener("click", () => {
     btns.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-    const f = b.dataset.f;
-    grid.querySelectorAll(".ep").forEach(c => { c.hidden = !(f === "hepsi" || c.dataset.s === f); });
+    filtre = b.dataset.f;
+    grid.querySelectorAll(".ep").forEach(c => { c.hidden = !(filtre === "hepsi" || c.dataset.s === filtre); });
   }));
   const vbox = document.getElementById("vbox"), vfr = document.getElementById("vfr");
   let son = null;
@@ -323,8 +440,13 @@ footer img{height:44px;width:auto}
   grid.addEventListener("click", ev => {
     const a = ev.target.closest("a.ep[data-v]");
     if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-    ev.preventDefault(); son = a;
-    const id = a.dataset.v;
+    ev.preventDefault();
+    const id = a.dataset.v, n = +a.dataset.n;
+    if (!izl.has(n)) {
+      izl.add(n); yaz("pv_izlenen", [...izl]); ciz();
+      kutla(yayinda.every(e => izl.has(e.n)) ? 180 : 60);
+    }
+    son = grid.querySelector('a.ep[data-n="' + n + '"]');
     document.getElementById("vttl").innerHTML = a.dataset.t + ' · <a href="https://youtu.be/' + id + '" target="_blank" rel="noopener">YouTube\'da aç ↗</a>';
     vfr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="' + a.dataset.t + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     vbox.hidden = false; document.body.style.overflow = "hidden";
@@ -334,7 +456,83 @@ footer img{height:44px;width:auto}
   vbox.addEventListener("click", ev => { if (ev.target === vbox) kapat(); });
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !vbox.hidden) kapat(); });
   document.getElementById("yil").textContent = now.getFullYear();
+
+  /* Günün sorusu: parmakla saymadan, zihinden strateji */
+  const KIS = {
+    polvik: {ad: "Polvik", img: "polvik.jpg", c: "#e0701a"},
+    kopuk: {ad: "Köpük", img: "kopuk.jpg", c: "#1f63c6"},
+    lumi: {ad: "Lumi", img: "lumi.jpg", c: "#13879a"}
+  };
+  const EK1 = ["ı", "i", "yi", "ü", "ü", "i", "yı", "yi", "i", "u"];
+  const EK10 = ["", "u", "yi", "u", "ı", "yi", "ı", "i", "i", "ı"];
+  const ekli = n => n + "'" + (n === 100 ? "ü" : n % 10 ? EK1[n % 10] : EK10[n / 10]);
+  const rastgele = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const ara = (f, a, b) => a + Math.floor(f() * (b - a + 1));
+  const uret = f => {
+    const t = ara(f, 0, 4);
+    if (t === 0) { const a = ara(f, 1, 9); return {tur: "10'a tamamlama", kim: "lumi", ifade: a + " + ? = 10", cevap: 10 - a,
+      soz: "Sihirli kapı ancak 10 ile açılır! " + ekli(a) + " 10'a hangi sayı tamamlar?",
+      ip: "10'un eşlerini hatırla: 1 ile 9, 2 ile 8, 3 ile 7, 4 ile 6, 5 ile 5. Hangisi " + a + " ile eş?"}; }
+    if (t === 1) { const a = ara(f, 6, 9), b = ara(f, 11 - a, 9), k = 10 - a; return {tur: "10'u geçerek toplama", kim: "kopuk", ifade: a + " + " + b + " = ?", cevap: a + b,
+      soz: "Benim " + a + " elmam var, " + b + " elma daha buldum. Şimdi kaç elmam oldu?",
+      ip: "Önce " + ekli(a) + " 10'a tamamla: " + a + " + " + k + " = 10. " + b + " = " + k + " + " + (b - k) + ". Geriye kalan " + (b - k) + " ile 10 kaç eder?"}; }
+    if (t === 2) { const o = ara(f, 1, 9), T = ara(f, 1, 9) * 10; return {tur: "Onluk ve birlik", kim: "polvik", ifade: T + " + " + o + " = ?", cevap: T + o,
+      soz: "Haydi! " + T / 10 + " onluk ve " + o + " birlik var. Bu hangi sayı?",
+      ip: T + " demek " + T / 10 + " onluk. Onlukları başa, " + o + " birliği sona yaz."}; }
+    if (t === 3) { const a = ara(f, 11, 18), b = ara(f, a - 9, 9), k = a - 10; return {tur: "10'dan geçerek çıkarma", kim: "kopuk", ifade: a + " − " + b + " = ?", cevap: a - b,
+      soz: "Benim " + a + " elmam vardı, " + b + " tanesini yedim. Kaç elmam kaldı?",
+      ip: "Önce " + k + " çıkar, tam 10'a in. " + b + " = " + k + " + " + (b - k) + ". Şimdi 10'dan " + (b - k) + " daha çıkar."}; }
+    const x = ara(f, 1, 8), y = ara(f, 1, 9 - x); return {tur: "Onlukları toplama", kim: "lumi", ifade: x * 10 + " + " + y * 10 + " = ?", cevap: (x + y) * 10,
+      soz: "Gölde onluk çubuklarını topluyorum: " + x + " onluk ve " + y + " onluk. Hepsi kaç eder?",
+      ip: "Onluk onluk düşün: " + x + " onluk + " + y + " onluk kaç onluk eder? Sonuna bir sıfır ekle."};
+  };
+  const gunKey = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  const $ = id => document.getElementById(id);
+  const inp = $("sCevap"), durum = $("sDurum");
+  let s, deneme, bitti, gunluk;
+  const yildizYaz = () => { const n = oku("pv_yildiz") || 0; $("sYildiz").textContent = n ? "Topladığın yıldız: " + n + " ★" : "Doğru cevaplar yıldız kazandırır ★"; };
+  const ipucuGoster = () => { $("sIpT").textContent = s.ip; $("sIpucu").hidden = false; };
+  const kur = (soru, gun) => {
+    s = soru; deneme = 0; gunluk = gun; bitti = gun && oku("pv_gun") === gunKey;
+    const k = KIS[s.kim];
+    $("soran").style.setProperty("--c", k.c);
+    $("sFace").src = "img_v002/" + k.img; $("sFace").alt = k.ad;
+    $("sBalon").innerHTML = "<b></b> ";
+    $("sBalon").firstChild.textContent = k.ad + ":";
+    $("sBalon").appendChild(document.createTextNode(s.soz));
+    $("sEtiket").textContent = gun ? (bitti ? "Bugünün sorusu · çözdün!" : "Bugünün sorusu") : "Alıştırma sorusu";
+    $("sTur").textContent = s.tur;
+    $("sIfade").textContent = s.ifade;
+    $("sIpucu").hidden = true;
+    inp.value = bitti ? s.cevap : "";
+    durum.className = "durum"; durum.textContent = bitti ? "Bu soruyu bugün zaten çözdün. Bir soru daha ister misin?" : "";
+  };
+  $("sor").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const v = parseInt(inp.value.trim(), 10);
+    if (isNaN(v)) { durum.className = "durum no"; durum.textContent = "Önce cevabını kutuya yaz."; inp.focus(); return; }
+    if (v === s.cevap) {
+      durum.className = "durum ok";
+      durum.textContent = "Harika, doğru! " + KIS[s.kim].ad + " çok sevindi. Aklından çözdün!";
+      if (!bitti) {
+        bitti = true; yaz("pv_yildiz", (oku("pv_yildiz") || 0) + 1); yildizYaz(); kutla(110);
+        if (gunluk) { yaz("pv_gun", gunKey); $("sEtiket").textContent = "Bugünün sorusu · çözdün!"; }
+      }
+    } else {
+      deneme++;
+      durum.className = "durum no";
+      durum.textContent = deneme > 1 ? "Olmadı. Maya'nın ipucuna bak, sonra tekrar dene." : "Olmadı, bir daha düşün!";
+      if (deneme > 1) ipucuGoster();
+      inp.select();
+    }
+  });
+  inp.addEventListener("input", () => { inp.value = inp.value.replace(/[^0-9]/g, ""); });
+  $("sIp").addEventListener("click", ipucuGoster);
+  $("sYeni").addEventListener("click", () => { kur(uret(rastgele(Math.floor(Math.random() * 1e9))), false); inp.focus(); });
+  kur(uret(rastgele(gunKey)), true);
+  yildizYaz();
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" async></script>
 </body>
 </html>
