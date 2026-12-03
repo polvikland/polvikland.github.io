@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polvikland</title>
+<meta name="description" content="Polvikland: 1. sınıf matematiğini macera dolu 3D çizgi filmlerle öğreten çocuk dünyası. Bölümler, karakterler ve Polvikland matematik kitabı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a children's storybook world, warm and lively, still tidy for parents
+   IDEA   the Polvikland village signboard and picture-book pages: wooden-sign labels, episode "story cards"
+   PICTURE the channel banner scene full-bleed under the nav, then real episode covers and character portraits
+   COLOUR deep navy bands (brand), sun yellow accent, meadow green support, white paper
+   TYPE   Baloo 2 (rounded, like the logo lettering) + Nunito
+   LAYOUT laptop: full-bleed scene, title strip below; episodes 4-up grid; phone: everything stacks, nav wraps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1730);--ink:light-dark(#1d2740,#eef3ff);--soft:light-dark(#55607a,#b6c2de);--navy:#0f3d80;--navy2:light-dark(#0f3d80,#123a78);--sun:#ffc928;--sun2:#ffe27a;--leaf:light-dark(#2f8a35,#6cc46f);--paper:light-dark(#f3f8ff,#11224a);--card:light-dark(#ffffff,#152a57);--line:light-dark(#dbe5f5,#25407a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+h3{font-size:22px;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin:10px 0 0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:8px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+nav .logo img{height:52px;width:auto}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 6px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;font-weight:800}
+nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+nav ul a.yt{background:var(--sun);color:#1d2740}
+nav ul a.yt:hover{background:var(--sun2)}
+
+/* hero */
+.hero{background:var(--navy);color:#fff}
+.scene{position:relative;aspect-ratio:1600/528;max-height:62vh;width:100%;overflow:hidden;background:#2a72c9}
+.scene img{width:100%;height:100%;object-fit:cover}
+.intro{padding:clamp(26px,4vw,48px) max(5vw,16px) clamp(32px,4.5vw,56px)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.intro h1{font-size:clamp(36px,5.4vw,64px);font-weight:800}
+.intro h1 span{display:block;font-size:.5em;font-weight:600;color:var(--sun2);margin-top:8px}
+.intro p{margin:0;font-size:17px;color:#dce7ff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;font-weight:800;text-decoration:none;border:2px solid transparent}
+.btn.sun{background:var(--sun);color:#1d2740;box-shadow:0 4px 0 #c8920a}
+.btn.sun:hover{background:var(--sun2)}
+.btn.line{border-color:rgba(255,255,255,.55);color:#fff}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts div{background:rgba(255,255,255,.08);border-radius:16px;padding:14px 12px;text-align:center}
+.facts b{display:block;font:800 clamp(28px,3.4vw,40px)/1 "Baloo 2",sans-serif;color:var(--sun)}
+.facts small{font-size:14px;color:#dce7ff}
+
+/* episodes */
+.eps{background:var(--paper)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:800 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.filters button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.ep{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none;transition:transform .2s}
+.ep:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.ep{transition:none}.ep:hover{transform:none}}
+.ep:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.ep .pic{position:relative;aspect-ratio:16/9;background:#2a72c9}
+.ep .pic img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;right:10px;top:10px;font:800 13px Nunito,sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tag.on{background:var(--sun);color:#1d2740}
+.tag.soon{background:#fff;color:var(--navy)}
+.ep .txt{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ep .no{font-weight:800;font-size:14px;color:var(--leaf)}
+.ep .rng{font:800 24px/1.1 "Baloo 2",sans-serif}
+.ep .ttl{color:var(--soft);font-size:15px}
+.ep .go{margin-top:auto;padding-top:8px;font-weight:800;color:var(--navy2)}
+:root[data-theme=dark] .ep .go{color:var(--sun2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ep .go{color:var(--sun2)}}
+.note{margin-top:18px;font-size:14px;color:var(--soft)}
+
+/* characters */
+.chars .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ch{text-align:center}
+.ch .face{border-radius:50%;overflow:hidden;aspect-ratio:1;border:6px solid var(--c);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 35%,transparent)}
+.ch .face img{width:100%;height:100%;object-fit:cover}
+.ch h3{margin-top:16px;color:var(--c)}
+.ch .kind{font-weight:800;font-size:14px;color:var(--soft)}
+.ch p{margin:6px auto 0;max-width:26ch;font-size:15px}
+
+/* how */
+.how{background:var(--navy);color:#fff}
+.how .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.how .st{background:rgba(255,255,255,.07);border-radius:18px;padding:22px}
+.how .st b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--sun);color:#1d2740;font:800 22px "Baloo 2",sans-serif}
+.how h3{margin:14px 0 6px}
+.how p{margin:0;color:#dce7ff}
+.how .lead{color:#dce7ff}
+
+/* book */
+.book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px 48px;align-items:start}
+.pages{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:14px}
+.pages img{border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(15,61,128,.16);background:#fff}
+.pages .cover{grid-row:span 2}
+.badge{display:inline-block;background:var(--sun);color:#1d2740;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:12px}
+.toc{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.toc li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--paper);border-radius:14px;padding:12px 14px}
+.toc li i{font-style:normal;font:800 14px Nunito,sans-serif;color:#fff;background:var(--leaf);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.toc li span{font-size:15px}
+.toc li strong{display:block}
+
+/* parents */
+.par{background:var(--paper)}
+.par .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.par ul{margin:14px 0 0;padding-left:20px}
+.par li{margin:6px 0}
+.links{display:grid;gap:12px}
+.lk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:12px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:800}
+.lk small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.lk:hover{border-color:var(--navy2)}
+.lk:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.lk em{font-style:normal;color:var(--navy2);white-space:nowrap}
+:root[data-theme=dark] .lk em{color:var(--sun2)}
+
+footer{background:#0a2a5a;color:#cdd9f3;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer img{height:44px;width:auto}
+
+@media(max-width:900px){.intro .wrap,.book .wrap,.par .wrap{grid-template-columns:minmax(0,1fr)}.chars .row{grid-template-columns:repeat(2,minmax(0,1fr))}.how .row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .logo img{height:42px}nav ul{margin:0;width:100%}nav ul a{padding:0 10px;font-size:15px}.scene{aspect-ratio:4/3}.scene img{object-position:50% 50%}.facts b{font-size:26px}.pages{grid-template-columns:1fr 1fr}.pages .cover{grid-column:span 2;grid-row:auto;max-width:300px;justify-self:center}}
+</style>
+</head>
+<body>
+<nav aria-label="Ana menü">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Polvikland ana sayfa"><img src="img_v002/logo.png" alt="Polvikland"></a>
+    <ul>
+      <li><a href="#bolumler">Bölümler</a></li>
+      <li><a href="#karakterler">Karakterler</a></li>
+      <li><a href="#kitap">Kitap</a></li>
+      <li><a href="#veliler">Veliler</a></li>
+      <li><a class="yt" href="https://www.youtube.com/@polvikland">YouTube</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="scene"><img src="img_v002/hero_banner.jpg" alt="Polvik, Maya ve Köpük Polvikland köyündeki taş köprünün önünde el sallıyor"></div>
+  <div class="intro">
+    <div class="wrap">
+      <div>
+        <h1>Matematik, bir maceranın içinde<span>1. sınıf için 3D çizgi film bölümleri</span></h1>
+        <div class="btns">
+          <a class="btn sun" href="#bolumler">Bölümleri izle</a>
+          <a class="btn line" href="#kitap">Polvikland kitabı</a>
+        </div>
+      </div>
+      <div>
+        <p>Polvik, Maya, Köpük ve Lumi her bölümde bir gizemi çözüyor. Sandıklar, kapılar ve yarışlar sayılarla açılıyor; çocuk izlerken onlukları, birlikleri ve sayıları fark etmeden öğreniyor.</p>
+        <div class="facts" style="margin-top:18px">
+          <div><b id="fEp">8</b><small>bölüm</small></div>
+          <div><b>0–100</b><small>sayılar</small></div>
+          <div><b>72</b><small>sayfalık kitap</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band eps" id="bolumler" aria-labelledby="hEps">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="hEps">Bölümler</h2>
+        <p class="lead">Sırayla izlemek en iyisi: her bölüm bir öncekinin sayılarının üzerine kurulur.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Bölümleri süz">
+        <button type="button" data-f="hepsi" aria-pressed="true">Hepsi</button>
+        <button type="button" data-f="1" aria-pressed="false">1. sınıf</button>
+        <button type="button" data-f="ileri" aria-pressed="false">Meraklılara</button>
+      </div>
+    </div>
+    <div class="grid" id="epGrid"></div>
+    <p class="note">Yeni bölümler YouTube'da yayınlandıkça burada açılır. Haber almak için kanala abone olabilirsiniz.</p>
+  </div>
+</section>
+
+<section class="band chars" id="karakterler" aria-labelledby="hCh">
+  <div class="wrap">
+    <h2 id="hCh">Polvikland'in kahramanları</h2>
+    <p class="lead">Her biri farklı bir yoldan düşünür; çocuk hangisine benziyorsa onunla birlikte çözer.</p>
+    <div class="row" style="margin-top:28px">
+      <div class="ch" style="--c:#e0701a"><div class="face"><img src="img_v002/polvik.jpg" alt="Polvik, havacı gözlüklü tilki, elinde değnek"></div><h3>Polvik</h3><div class="kind">Tilki</div><p>Meraklı ve cesur bir lider. "Haydi!" der, değneğiyle yolu gösterir.</p></div>
+      <div class="ch" style="--c:#8a3fc4"><div class="face"><img src="img_v002/maya.jpg" alt="Maya, pembe fiyonklu mor kedi"></div><h3>Maya</h3><div class="kind">Kedi</div><p>Akıllı ve pratik. Kitabından ipucunu bulur, her soruya bir yol çizer.</p></div>
+      <div class="ch" style="--c:#1f63c6"><div class="face"><img src="img_v002/kopuk.jpg" alt="Köpük, ters mavi şapkalı yavru köpek"></div><h3>Köpük</h3><div class="kind">Yavru köpek</div><p>Biraz sakar, çok iştahlı. Elmalara bayılır, en çok onunla güleriz.</p></div>
+      <div class="ch" style="--c:#13879a"><div class="face"><img src="img_v002/lumi.jpg" alt="Lumi, sihirli gölde yaşayan beyaz kuğu"></div><h3>Lumi</h3><div class="kind">Kuğu</div><p>Sihirli gölde yaşar, sayıların dilini bilir ve doğru cevabı ışıkla gösterir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="hHow">
+  <div class="wrap">
+    <h2 id="hHow">Ders gibi değil, macera gibi</h2>
+    <p class="lead">Her bölüm aynı üç adımla ilerler; çocuk izlerken kendisi de katılır.</p>
+    <div class="row">
+      <div class="st"><b>1</b><h3>Bir gizem başlar</h3><p>Kaçan bir sandık, kapanan bir kapı, kaybolan bir şapka. Kahramanların yolunu bir sayı keser.</p></div>
+      <div class="st"><b>2</b><h3>"Sen söyle!"</h3><p>Ekranda soru belirir, birkaç saniye düşünme zamanı vardır. Cevabı çocuk bulur, sonra karakterler söyler.</p></div>
+      <div class="st"><b>3</b><h3>Kitapla pekişir</h3><p>Videodaki tekerlemeler, benzetmeler ve sahneler kitapta etkinliğe dönüşür.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band book" id="kitap" aria-labelledby="hBook">
+  <div class="wrap">
+    <div class="pages">
+      <img class="cover" src="img_v002/kitap_kapak.jpg" alt="Polvikland Matematik 1. Sınıf 1. Kitap kapağı">
+      <img src="img_v002/kitap_s16.jpg" alt="Kitaptan örnek sayfa: Rakamların Şekilleri" loading="lazy">
+      <img src="img_v002/kitap_s67.jpg" alt="Kitaptan örnek sayfa: onluk karolarıyla Test 3" loading="lazy">
+    </div>
+    <div>
+      <span class="badge">Yakında</span>
+      <h2 id="hBook">Polvikland Matematik · 1. Sınıf, 1. Kitap</h2>
+      <p class="lead">Videolardaki maceralar MEB 1. sınıf ders kitabı sırasıyla etkinlik sayfalarına dönüştü. 72 renkli sayfa; her konunun sonunda rozet, kitabın sonunda 5 test, başarı belgesi ve cevap anahtarı.</p>
+      <ol class="toc">
+        <li><i>Tema 1</i><span><strong>Geometri</strong>Köpük'ün Kayıp Şapkası: konum, yön ve eş şekiller</span></li>
+        <li><i>Tema 2</i><span><strong>Sayılar ve nicelikler</strong>Rakamlar, 10–29 arası sayılar, onluk ve birlik, ritmik sayma, örüntüler, tahmin</span></li>
+        <li><i>Tema 3</i><span><strong>Ölçme</strong>Kim daha uzun, uç uca ölçme ve Lumi'nin terazisi</span></li>
+        <li><i>Testler</i><span><strong>5 test</strong>Onluk karoları ve elma tepsileriyle, cevap anahtarlı</span></li>
+      </ol>
+      <p class="note">Her konunun sonundaki QR kod, o konunun bölümünü telefonda açar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band par" id="veliler" aria-labelledby="hPar">
+  <div class="wrap">
+    <div>
+      <h2 id="hPar">Veliler ve öğretmenler için</h2>
+      <p class="lead">Polvikland, Sihirli Matematik kurslarında (Maltepe ve Bostancı) çocuklarla çalışan bir ekibin işi.</p>
+      <ul>
+        <li>Bölümler 1. sınıf matematik konularını sırayla izler.</li>
+        <li>Ekrandaki her sayı ve işlem tek tek kontrol edilir.</li>
+        <li>Bölümler yaklaşık 3–6 dakika; bir oturumda bir bölüm yeterli.</li>
+      </ul>
+    </div>
+    <div class="links">
+      <a class="lk" href="https://www.youtube.com/@polvikland"><span>YouTube: Polvikland<small>Yeni bölümler ve Shorts</small></span><em>Abone ol →</em></a>
+      <a class="lk" href="https://www.instagram.com/polvikland/"><span>Instagram: @polvikland<small>Kısa videolar ve duyurular</small></span><em>Takip et →</em></a>
+      <a class="lk" href="https://www.instagram.com/sihirlimatematikmaltepe/"><span>Sihirli Matematik Maltepe<small>Kurs bilgisi için mesaj gönderin</small></span><em>@sihirlimatematikmaltepe</em></a>
+      <a class="lk" href="https://www.instagram.com/sihirlimatematikbostanci/"><span>Sihirli Matematik Bostancı<small>Kurs bilgisi için mesaj gönderin</small></span><em>@sihirlimatematikbostanci</em></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img_v002/logo.png" alt="Polvikland">
+    <span>© <span id="yil">2026</span> Polvikland · Sihirli Matematik, Maltepe ve Bostancı</span>
+    <a href="#top">Başa dön ↑</a>
+  </div>
+</footer>
+
+<script>
+{
+  const EP = [
+    {n:1, rng:"0'dan 9'a", ttl:"Rakamlar", id:"_jBtubY4I7k", d:"2026-11-17T19:00", s:"1"},
+    {n:2, rng:"10'dan 19'a", ttl:"Onluk ve birlik · Sandık Kaçtı!", id:"veqfzb8GwOE", d:"2026-11-23T17:00", s:"1"},
+    {n:3, rng:"20'den 29'a", ttl:"İki onluk · Sihirli Kuğunun Sırrı", id:"t3ezaYrGe1A", d:"2026-11-25T17:00", s:"1"},
+    {n:4, rng:"30'dan 40'a", ttl:"Üç onluk · Otuzun Gizemli Ormanı", id:"hwvqcvTcO5k", d:"2026-11-27T17:00", s:"1"},
+    {n:5, rng:"40, 50, 60", ttl:"Onlukları sayıyorum · Onlukların Sihirli Yolculuğu", id:"MySaANbeNZU", d:"2026-12-02T17:00", s:"1"},
+    {n:6, rng:"70'ten 100'e", ttl:"Onluklarla yüze · Yüzün Büyük Kapısı", id:"_-84xbEtnBs", d:"2026-12-05T17:00", s:"1"},
+    {n:7, rng:"100'den 999'a", ttl:"Yüzlük, onluk, birlik · Uçan Adaların Sırrı", id:"E9YbVY1J8oU", d:"2026-12-07T17:00", s:"ileri"},
+    {n:8, rng:"Binden trilyona", ttl:"Bin, milyon, milyar · Dört Sihirli Nokta", id:"dTggBpu1OPs", d:"2026-12-09T17:00", s:"ileri"}
+  ];
+  const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  const grid = document.getElementById("epGrid");
+  const now = new Date();
+  const card = e => {
+    const t = new Date(e.d), on = t <= now;
+    const href = on ? "https://youtu.be/" + e.id : "https://www.youtube.com/@polvikland";
+    const tag = on ? '<span class="tag on">▶ İzle</span>' : '<span class="tag soon">' + t.getDate() + " " + AY[t.getMonth()] + "'da</span>";
+    const kim = e.s === "1" ? "1. sınıf" : "Meraklılara";
+    return '<a class="ep" data-s="' + e.s + '" href="' + href + '">' +
+      '<div class="pic"><img src="img_v002/b0' + e.n + '.jpg" alt="Bölüm ' + e.n + ' kapağı" loading="lazy">' + tag + '</div>' +
+      '<div class="txt"><span class="no">Bölüm ' + e.n + ' · ' + kim + '</span><span class="rng">' + e.rng + '</span>' +
+      '<span class="ttl">' + e.ttl + '</span><span class="go">' + (on ? "YouTube'da izle →" : "Kanala abone ol →") + '</span></div></a>';
+  };
+  grid.innerHTML = EP.map(card).join("");
+  const btns = document.querySelectorAll(".filters button");
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    const f = b.dataset.f;
+    grid.querySelectorAll(".ep").forEach(c => { c.hidden = !(f === "hepsi" || c.dataset.s === f); });
+  }));
+  document.getElementById("yil").textContent = now.getFullYear();
+}
+</script>
+</body>
+</html>
