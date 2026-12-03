@@ -152,6 +152,38 @@ th{background:var(--navy);color:#fff;font-weight:800}
 .lk small{display:block;font-weight:400;color:var(--soft);font-size:14px}
 .lk em{font-style:normal;color:var(--link);white-space:nowrap}
 
+.wv{line-height:0;background:linear-gradient(var(--a) calc(100% - 4px),var(--b) 0);color:var(--b)}
+.wv svg{display:block;width:100%;height:clamp(26px,4.5vw,64px)}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gun .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 48px;align-items:center}
+.soran{display:flex;align-items:flex-end;gap:16px;margin-top:26px}
+.soran .face{width:clamp(96px,13vw,150px);flex:none;border-radius:50%;overflow:hidden;aspect-ratio:1;border:6px solid var(--c)}
+.soran .face img{width:100%;height:100%;object-fit:cover}
+.balon{background:var(--paper);border:2px solid var(--line);border-radius:20px 20px 20px 6px;padding:14px 16px;font-weight:700;font-size:17px;margin-bottom:14px}
+.balon b{color:var(--c)}
+.sor{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 0 var(--line)}
+.sor .ust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-weight:800;font-size:14px;color:var(--leaf)}
+.ifade{font:800 clamp(42px,7vw,70px)/1.05 "Baloo 2",sans-serif;color:var(--link);margin-top:8px}
+.cevap{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cevap input{font:800 30px "Baloo 2",sans-serif;width:120px;min-height:56px;text-align:center;border:3px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.durum{min-height:28px;margin-top:14px;font-weight:800;font-size:17px}
+.durum.ok{color:var(--leaf)}.durum.no{color:var(--bad)}
+.ipucu{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border-radius:16px;padding:12px 14px;margin-top:10px}
+.ipucu[hidden]{display:none}
+.ipucu img{width:48px;height:48px;border-radius:50%;flex:none;border:3px solid #8a3fc4}
+.ipucu p{margin:0;font-size:16px}
+.alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-weight:800;color:var(--soft)}
+.kol{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:22px}
+.kol b{font:800 21px "Baloo 2",sans-serif;display:block}
+.kol span{color:var(--soft);font-size:15px}
+.yild{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.yild li{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 17px "Baloo 2",sans-serif;border:2px solid var(--line);color:var(--soft);background:var(--paper)}
+.yild li.on{background:var(--sun);border-color:#c8920a;color:#1d2740}
+.yild li.yok{border-style:dashed;opacity:.6}
+.les .rng small{display:block;font:700 15px Nunito,sans-serif;color:var(--link)}
+.les.done{border:2px solid var(--sun)}
+.izl{position:absolute;left:10px;top:10px}
+@media(max-width:900px){.gun .wrap{grid-template-columns:minmax(0,1fr)}}
 footer{background:#0a2a5a;color:#cdd9f3;padding:26px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
 footer img{height:42px;width:auto}
@@ -163,11 +195,21 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="tepe" viewBox="0 0 1440 80" preserveAspectRatio="none">
+<path fill="currentColor" opacity=".45" d="M0,40 C200,0 420,0 620,30 C820,60 1040,60 1240,28 C1330,14 1400,14 1440,20 V80 H0Z"/>
+<path fill="currentColor" d="M0,58 C240,22 480,22 720,52 C960,80 1200,74 1440,44 V80 H0Z"/>
+</symbol>
+<symbol id="bulut" viewBox="0 0 1440 80" preserveAspectRatio="none">
+<path fill="currentColor" d="M0,80 V60 a40,40 0 0 1 80,0 a30,30 0 0 1 60,0 a45,45 0 0 1 90,0 a28,28 0 0 1 56,0 a38,38 0 0 1 76,0 a32,32 0 0 1 64,0 a44,44 0 0 1 88,0 a30,30 0 0 1 60,0 a40,40 0 0 1 80,0 a33,33 0 0 1 66,0 a42,42 0 0 1 84,0 a29,29 0 0 1 58,0 a46,46 0 0 1 92,0 a31,31 0 0 1 62,0 a39,39 0 0 1 78,0 a34,34 0 0 1 68,0 a44,44 0 0 1 88,0 a30,30 0 0 1 60,0 a45,45 0 0 1 90,0 a20,20 0 0 1 40,0 V80 H0Z"/>
+</symbol>
+</svg>
 <nav aria-label="Ana menü">
   <div class="wrap">
     <a class="logo" href="#giris" aria-label="Polvikland ana sayfa"><img src="img_v002/logo.png" alt="Polvikland"></a>
     <ul>
       <li><a href="#giris" data-v="giris">Ana sayfa</a></li>
+      <li><a href="#gunun-sorusu" data-v="gun">Günün sorusu</a></li>
       <li><a href="#sinif-1" data-v="sinif">Dersler</a></li>
       <li><a href="#kitaplar" data-v="kitaplar">Kitaplar</a></li>
       <li><a href="#veli" data-v="veli">Veli köşesi</a></li>
@@ -264,6 +306,16 @@ const ESC = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 let P = {};
 try { P = JSON.parse(localStorage.getItem("pvk_ilerleme") || "{}") || {}; } catch (e) { P = {}; }
 const kaydet = () => { try { localStorage.setItem("pvk_ilerleme", JSON.stringify(P)); } catch (e) {} };
+const oku = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const izl = new Set(oku("pv_izlenen") || []);
+const izle = n => { if (izl.has(n)) return; izl.add(n); yaz("pv_izlenen", [...izl]); kutla(60); };
+const kutla = n => {
+  if (typeof window.confetti !== "function") return;
+  try { window.confetti({particleCount: n || 90, spread: 80, origin: {y: .65}, colors: ["#ffc928","#0f3d80","#2f8a35","#e0701a","#8a3fc4","#13879a"], disableForReducedMotion: true}); } catch (e) {}
+};
+const ST = l => l.n <= 8 ? "Sayıları tanıyorum" : "";
+const WV = (a, b, s) => '<div class="wv" style="--a:' + a + ";--b:" + b + '" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><use href="#' + s + '"/></svg></div>';
 const yildiz = p => p >= 5 ? 3 : p >= 4 ? 2 : p >= 2 ? 1 : 0;
 const yHTML = k => '<span class="stars" aria-label="' + k + ' yıldız">' + "★".repeat(k) + '<span class="e">' + "★".repeat(3 - k) + "</span></span>";
 const kapak = l => l.n <= 8 ? '<img src="img_v002/b0' + l.n + '.jpg" alt="Ders ' + l.n + ' kapağı" loading="lazy">' : '<div class="ph">' + ESC(l.rng) + '</div>';
@@ -271,10 +323,10 @@ const sira = U.flatMap(u => L.filter(l => l.u === u.n));
 const app = document.getElementById("app");
 
 const lesKart = l => {
-  const on = acik(l), b = P[l.n];
-  const tag = on ? (b != null ? '<span class="pill g">Tamamlandı</span>' : '<span class="pill">▶ İzle</span>') : '<span class="pill w">' + durum(l) + "</span>";
-  return '<a class="les" href="#ders-' + l.n + '"><div class="pic">' + kapak(l) + tag + '</div><div class="t"><span class="no">Ders ' + l.n + "</span>" +
-    '<span class="rng">' + ESC(l.rng) + '</span><span class="ttl">' + ESC(l.ttl) + "</span>" + (b != null ? yHTML(yildiz(b)) : "") + "</div></a>";
+  const on = acik(l), b = P[l.n], w = on && izl.has(l.n);
+  const tag = on ? (b != null ? '<span class="pill g">Test çözüldü</span>' : '<span class="pill">▶ İzle</span>') : '<span class="pill w">' + durum(l) + "</span>";
+  return '<a class="les' + (w || b != null ? " done" : "") + '" href="#ders-' + l.n + '"><div class="pic">' + kapak(l) + tag + (w ? '<span class="pill g izl">★ İzlendi</span>' : "") + '</div><div class="t"><span class="no">Ders ' + l.n + "</span>" +
+    '<span class="rng">' + (ST(l) ? "<small>" + ST(l) + "</small>" : "") + ESC(l.rng) + '</span><span class="ttl">' + ESC(l.ttl) + "</span>" + (b != null ? yHTML(yildiz(b)) : "") + "</div></a>";
 };
 
 const gGiris = () => {
@@ -285,17 +337,26 @@ const gGiris = () => {
   '<div class="btns"><a class="btn sun" href="#sinif-1">1. sınıf derslerine başla</a><a class="btn line" href="#veli">Veliler için</a></div></div>' +
   '<div><p>Her ders bir çizgi film bölümüyle başlar. Polvik, Maya, Köpük ve Lumi bir gizemi sayılarla çözer; çocuk ardından kısa bir testle öğrendiğini dener ve yıldız kazanır.</p>' +
   (son ? '<div class="devam">' + (top ? "Kaldığın yerden devam: " : "İlk ders: ") + '<a href="#ders-' + son.n + '">Ders ' + son.n + " · " + ESC(son.rng) + " →</a></div>" : "") +
-  "</div></div></div></header>" +
-  '<section class="band"><div class="wrap"><h2>Sınıfını seç</h2><p class="lead">Dersler MEB matematik konularının sırasını izler. Şimdilik 1. sınıf açık; diğer sınıflar hazırlanıyor.</p><div class="grades">' +
+  "</div></div></div></header>" + WV("var(--navy)", "var(--bg)", "tepe") +
+  '<section class="band gun" id="gunun-sorusu" aria-labelledby="hGun"><div class="wrap"><div><h2 id="hGun">Günün sorusu</h2>' +
+  '<p class="lead">Parmakla saymak yok, aklından çöz! Takılırsan Maya\'nın ipucu yardım eder. Her gün yeni bir soru gelir.</p>' +
+  '<div class="soran" id="soran" style="--c:#e0701a"><div class="face"><img id="sFace" src="img_v002/polvik.jpg" alt=""></div><div class="balon" id="sBalon"></div></div></div>' +
+  '<form class="sor" id="sor" novalidate><div class="ust"><span id="sEtiket">Bugünün sorusu</span><span id="sTur"></span></div><div class="ifade" id="sIfade"></div>' +
+  '<div class="cevap"><label class="gizli" for="sCevap">Cevabın</label><input id="sCevap" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="?">' +
+  '<button class="btn sun" type="submit">Kontrol et</button><button class="btn line" type="button" id="sIp">Maya\'dan ipucu</button></div>' +
+  '<div class="durum" id="sDurum" role="status"></div><div class="ipucu" id="sIpucu" hidden><img src="img_v002/maya.jpg" alt="Maya"><p id="sIpT"></p></div>' +
+  '<div class="alt"><span id="sYildiz"></span><button class="btn line" type="button" id="sYeni">Bir soru daha</button></div></form></div></section>' +
+  WV("var(--bg)", "var(--paper)", "bulut") +
+  '<section class="band paper"><div class="wrap"><h2>Sınıfını seç</h2><p class="lead">Dersler MEB matematik konularının sırasını izler. Şimdilik 1. sınıf açık; diğer sınıflar hazırlanıyor.</p><div class="grades">' +
   '<a class="grade on" href="#sinif-1"><span class="pill">Açık</span><b>1.</b><strong>sınıf</strong><small>' + L.filter(acik).length + " ders yayında · mini testler</small></a>" +
   [2,3,4].map(g => '<div class="grade off"><span class="pill w">Yakında</span><b>' + g + ".</b><strong>sınıf</strong><small>Hazırlanıyor</small></div>").join("") +
-  "</div></div></section>" +
-  '<section class="band paper"><div class="wrap"><h2>Bir ders nasıl işler?</h2><div class="steps">' +
+  "</div></div></section>" + WV("var(--paper)", "var(--bg)", "tepe") +
+  '<section class="band"><div class="wrap"><h2>Bir ders nasıl işler?</h2><div class="steps">' +
   '<div class="step"><i>1</i><h3>İzle</h3><p>3–6 dakikalık bölüm. Ekranda "Sen söyle!" çıkınca cevabı çocuk bulur.</p></div>' +
   '<div class="step"><i>2</i><h3>Çöz</h3><p>Dersin altında 5 soruluk mini test. Her cevaptan sonra doğrusu hemen gösterilir.</p></div>' +
   '<div class="step"><i>3</i><h3>Yıldız topla</h3><p>Doğru sayısına göre 1–3 yıldız. İlerleme bu cihazda saklanır; üyelik gerekmez.</p></div>' +
-  "</div></div></section>" +
-  '<section class="band"><div class="wrap"><h2>Polvikland\'in kahramanları</h2><div class="chars">' +
+  "</div></div></section>" + WV("var(--bg)", "var(--paper)", "bulut") +
+  '<section class="band paper"><div class="wrap"><h2>Polvikland\'in kahramanları</h2><div class="chars">' +
   [["polvik","Polvik","#e0701a","Tilki. Meraklı ve cesur bir lider; değneğiyle yolu gösterir.","havacı gözlüklü tilki"],
    ["maya","Maya","#8a3fc4","Kedi. Akıllı ve pratik; kitabından ipucunu bulur.","pembe fiyonklu mor kedi"],
    ["kopuk","Köpük","#1f63c6","Yavru köpek. Biraz sakar, çok iştahlı; en çok onunla güleriz.","ters mavi şapkalı yavru köpek"],
@@ -304,8 +365,17 @@ const gGiris = () => {
   "</div></div></section>";
 };
 
+const kol = () => {
+  const yay = sira.filter(acik), r = l => izl.has(l.n) || P[l.n] != null, w = yay.filter(r).length;
+  return '<div class="kol" aria-live="polite"><div><b>Rozet koleksiyonun</b><span>' +
+    (w && w === yay.length ? "Yayındaki bütün dersleri tamamladın, süpersin! Yeni dersler gelince yeni rozetler açılacak." : w + " / " + yay.length + " yayındaki dersin rozetini kazandın. Videoyu izle ya da testi çöz.") +
+    '</span></div><ol class="yild" aria-label="Ders rozetleri">' +
+    sira.map(l => { const on = acik(l), ok = on && r(l); return '<li class="' + (ok ? "on" : on ? "" : "yok") + '" aria-label="Ders ' + l.n + ": " + (ok ? "rozet kazanıldı" : on ? "henüz yok" : "yakında") + '">' + (ok ? "★" : l.n) + "</li>"; }).join("") +
+    "</ol></div>";
+};
+
 const gSinif = () => '<section class="band"><div class="wrap"><div class="crumb"><a href="#giris">Ana sayfa</a> › 1. sınıf</div>' +
-  '<h1>1. sınıf matematik</h1><p class="lead">Üniteleri sırayla izlemek en iyisi: her ders bir öncekinin sayıları üzerine kurulur. Kilitli dersler yayın günü kendiliğinden açılır.</p>' +
+  '<h1>1. sınıf matematik</h1><p class="lead">Üniteleri sırayla izlemek en iyisi: her ders bir öncekinin sayıları üzerine kurulur. Kilitli dersler yayın günü kendiliğinden açılır.</p>' + kol() +
   U.map(u => '<div class="unit"><h2>Ünite ' + u.n + ": " + u.ad + "<small>" + u.alt + '</small></h2><div class="path">' + L.filter(l => l.u === u.n).map(lesKart).join("") + "</div></div>").join("") +
   "</div></section>";
 
@@ -316,11 +386,11 @@ const gDers = n => {
   const gom = /github\.io$|polvikland\./.test(location.hostname);
   let vid;
   if (on && gom) vid = '<iframe src="https://www.youtube-nocookie.com/embed/' + l.id + '?rel=0&modestbranding=1" title="Ders ' + l.n + ": " + ESC(l.rng) + '" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-  else if (on) vid = kapak(l) + '<div class="ov"><a class="btn sun" href="https://youtu.be/' + l.id + '">▶ Videoyu izle</a><small>Bu önizlemede video YouTube\'da açılır; sitede sayfanın içinde oynar.</small></div>';
+  else if (on) vid = kapak(l) + '<div class="ov"><a class="btn sun" id="vIzle" href="https://youtu.be/' + l.id + '">▶ Videoyu izle</a><small>Bu önizlemede video YouTube\'da açılır; sitede sayfanın içinde oynar.</small></div>';
   else vid = kapak(l) + '<div class="ov"><strong style="font:800 26px \'Baloo 2\',sans-serif">' + (l.d ? "Bu ders " + durum(l) + " açılıyor" : "Bu ders hazırlanıyor") + "</strong><small>Haber almak için YouTube kanalına abone olabilirsiniz.</small></div>";
   const u = U.find(x => x.n === l.u);
   return '<section class="band"><div class="wrap"><div class="crumb"><a href="#giris">Ana sayfa</a> › <a href="#sinif-1">1. sınıf</a> › Ünite ' + u.n + ": " + u.ad + "</div>" +
-  "<h1>Ders " + l.n + ": " + ESC(l.rng) + '</h1><p class="lead">' + ESC(l.ttl) + "</p>" +
+  "<h1>Ders " + l.n + ": " + (ST(l) ? ST(l) + " · " : "") + ESC(l.rng) + '</h1><p class="lead">' + ESC(l.ttl) + "</p>" +
   '<div class="lesson"><div class="vid">' + vid + '</div><div class="box"><h3>Bu derste çocuk</h3><ul>' + l.og.map(x => "<li>" + ESC(x) + "</li>").join("") + "</ul>" +
   (P[l.n] != null ? '<p style="margin:12px 0 0">En iyi sonuç: ' + P[l.n] + "/5 " + yHTML(yildiz(P[l.n])) + "</p>" : "") + "</div></div>" +
   '<div class="quiz" id="quiz" aria-live="polite"></div>' +
@@ -355,6 +425,7 @@ const quiz = l => {
   };
   const bitti = () => {
     if (P[l.n] == null || d > P[l.n]) { P[l.n] = d; kaydet(); }
+    if (d >= 3) kutla(d === 5 ? 160 : 80);
     const i = sira.indexOf(l), son = sira.slice(i + 1).find(acik);
     el.innerHTML = '<div class="res"><div class="qtop"><span>Mini test</span><span>Bitti</span></div><div class="big">' + d + " / " + l.q.length + "</div>" + yHTML(yildiz(d)) +
       "<p>" + (d === 5 ? "Mükemmel! Bütün soruları bildin." : d >= 3 ? "Çok iyi! Bir kez daha çözersen 3 yıldızı alabilirsin." : "Videoyu bir kez daha izleyip yeniden dene.") + "</p>" +
@@ -393,6 +464,84 @@ const gVeli = () => '<section class="band"><div class="wrap"><div class="crumb">
   '<a class="lk" href="https://www.instagram.com/sihirlimatematikbostanci/"><span>Sihirli Matematik Bostancı<small>Kurs bilgisi için mesaj gönderin</small></span><em>Instagram →</em></a>' +
   "</div></div></section>";
 
+/* Günün sorusu: parmakla saymadan, zihinden strateji */
+const KIS = {
+  polvik: {ad: "Polvik", img: "polvik.jpg", c: "#e0701a"},
+  kopuk: {ad: "Köpük", img: "kopuk.jpg", c: "#1f63c6"},
+  lumi: {ad: "Lumi", img: "lumi.jpg", c: "#13879a"}
+};
+const EK1 = ["ı", "i", "yi", "ü", "ü", "i", "yı", "yi", "i", "u"];
+const EK10 = ["", "u", "yi", "u", "ı", "yi", "ı", "i", "i", "ı"];
+const ekli = n => n + "'" + (n === 100 ? "ü" : n % 10 ? EK1[n % 10] : EK10[n / 10]);
+const rastgele = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const ara = (f, a, b) => a + Math.floor(f() * (b - a + 1));
+const uret = f => {
+  const t = ara(f, 0, 4);
+  if (t === 0) { const a = ara(f, 1, 9); return {tur: "10'a tamamlama", kim: "lumi", ifade: a + " + ? = 10", cevap: 10 - a,
+    soz: "Sihirli kapı ancak 10 ile açılır! " + ekli(a) + " 10'a hangi sayı tamamlar?",
+    ip: "10'un eşlerini hatırla: 1 ile 9, 2 ile 8, 3 ile 7, 4 ile 6, 5 ile 5. Hangisi " + a + " ile eş?"}; }
+  if (t === 1) { const a = ara(f, 6, 9), b = ara(f, 11 - a, 9), k = 10 - a; return {tur: "10'u geçerek toplama", kim: "kopuk", ifade: a + " + " + b + " = ?", cevap: a + b,
+    soz: "Benim " + a + " elmam var, " + b + " elma daha buldum. Şimdi kaç elmam oldu?",
+    ip: "Önce " + ekli(a) + " 10'a tamamla: " + a + " + " + k + " = 10. " + b + " = " + k + " + " + (b - k) + ". Geriye kalan " + (b - k) + " ile 10 kaç eder?"}; }
+  if (t === 2) { const o = ara(f, 1, 9), T = ara(f, 1, 9) * 10; return {tur: "Onluk ve birlik", kim: "polvik", ifade: T + " + " + o + " = ?", cevap: T + o,
+    soz: "Haydi! " + T / 10 + " onluk ve " + o + " birlik var. Bu hangi sayı?",
+    ip: T + " demek " + T / 10 + " onluk. Onlukları başa, " + o + " birliği sona yaz."}; }
+  if (t === 3) { const a = ara(f, 11, 18), b = ara(f, a - 9, 9), k = a - 10; return {tur: "10'dan geçerek çıkarma", kim: "kopuk", ifade: a + " − " + b + " = ?", cevap: a - b,
+    soz: "Benim " + a + " elmam vardı, " + b + " tanesini yedim. Kaç elmam kaldı?",
+    ip: "Önce " + k + " çıkar, tam 10'a in. " + b + " = " + k + " + " + (b - k) + ". Şimdi 10'dan " + (b - k) + " daha çıkar."}; }
+  const x = ara(f, 1, 8), y = ara(f, 1, 9 - x); return {tur: "Onlukları toplama", kim: "lumi", ifade: x * 10 + " + " + y * 10 + " = ?", cevap: (x + y) * 10,
+    soz: "Gölde onluk çubuklarını topluyorum: " + x + " onluk ve " + y + " onluk. Hepsi kaç eder?",
+    ip: "Onluk onluk düşün: " + x + " onluk + " + y + " onluk kaç onluk eder? Sonuna bir sıfır ekle."};
+};
+const gunKey = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+const gun = () => {
+  const $ = id => document.getElementById(id);
+  const inp = $("sCevap"), dr = $("sDurum");
+  if (!inp) return;
+  let s, deneme, bitti, gunluk;
+  const yildizYaz = () => { const n = oku("pv_yildiz") || 0; $("sYildiz").textContent = n ? "Topladığın yıldız: " + n + " ★" : "Doğru cevaplar yıldız kazandırır ★"; };
+  const ipucuGoster = () => { $("sIpT").textContent = s.ip; $("sIpucu").hidden = false; };
+  const kur = (soru, g) => {
+    s = soru; deneme = 0; gunluk = g; bitti = g && oku("pv_gun") === gunKey;
+    const k = KIS[s.kim];
+    $("soran").style.setProperty("--c", k.c);
+    $("sFace").src = "img_v002/" + k.img; $("sFace").alt = k.ad;
+    $("sBalon").innerHTML = "<b></b> ";
+    $("sBalon").firstChild.textContent = k.ad + ":";
+    $("sBalon").appendChild(document.createTextNode(s.soz));
+    $("sEtiket").textContent = g ? (bitti ? "Bugünün sorusu · çözdün!" : "Bugünün sorusu") : "Alıştırma sorusu";
+    $("sTur").textContent = s.tur;
+    $("sIfade").textContent = s.ifade;
+    $("sIpucu").hidden = true;
+    inp.value = bitti ? s.cevap : "";
+    dr.className = "durum"; dr.textContent = bitti ? "Bu soruyu bugün zaten çözdün. Bir soru daha ister misin?" : "";
+  };
+  $("sor").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const v = parseInt(inp.value.trim(), 10);
+    if (isNaN(v)) { dr.className = "durum no"; dr.textContent = "Önce cevabını kutuya yaz."; inp.focus(); return; }
+    if (v === s.cevap) {
+      dr.className = "durum ok";
+      dr.textContent = "Harika, doğru! " + KIS[s.kim].ad + " çok sevindi. Aklından çözdün!";
+      if (!bitti) {
+        bitti = true; yaz("pv_yildiz", (oku("pv_yildiz") || 0) + 1); yildizYaz(); kutla(110);
+        if (gunluk) { yaz("pv_gun", gunKey); $("sEtiket").textContent = "Bugünün sorusu · çözdün!"; }
+      }
+    } else {
+      deneme++;
+      dr.className = "durum no";
+      dr.textContent = deneme > 1 ? "Olmadı. Maya'nın ipucuna bak, sonra tekrar dene." : "Olmadı, bir daha düşün!";
+      if (deneme > 1) ipucuGoster();
+      inp.select();
+    }
+  });
+  inp.addEventListener("input", () => { inp.value = inp.value.replace(/[^0-9]/g, ""); });
+  $("sIp").addEventListener("click", ipucuGoster);
+  $("sYeni").addEventListener("click", () => { kur(uret(rastgele(Math.floor(Math.random() * 1e9))), false); inp.focus(); });
+  kur(uret(rastgele(gunKey)), true);
+  yildizYaz();
+};
+
 const ciz = () => {
   const h = (location.hash || "").slice(1) || "giris";
   let v = "giris", html;
@@ -400,16 +549,28 @@ const ciz = () => {
   else if (/^ders-\d+$/.test(h)) { v = "sinif"; html = gDers(+h.slice(5)); }
   else if (h === "kitaplar") { v = "kitaplar"; html = gKitap(); }
   else if (h === "veli") { v = "veli"; html = gVeli(); }
+  else if (h === "gunun-sorusu") { v = "gun"; html = gGiris(); }
   else html = gGiris();
   app.innerHTML = html;
   document.querySelectorAll("nav ul a[data-v]").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  if (/^ders-\d+$/.test(h)) { const l = L.find(x => x.n === +h.slice(5)); if (l) quiz(l); }
-  window.scrollTo(0, 0);
+  if (/^ders-\d+$/.test(h)) {
+    const l = L.find(x => x.n === +h.slice(5));
+    if (l) { quiz(l); dersAcik = acik(l) ? l.n : 0; }
+    const vi = document.getElementById("vIzle");
+    if (vi && l) vi.addEventListener("click", () => izle(l.n));
+  } else dersAcik = 0;
+  if (v === "giris" || v === "gun") gun();
+  if (v === "gun") { const g = document.getElementById("gunun-sorusu"); if (g) g.scrollIntoView(); } else window.scrollTo(0, 0);
 };
+let dersAcik = 0;
+window.addEventListener("blur", () => {
+  setTimeout(() => { const f = document.activeElement; if (dersAcik && f && f.tagName === "IFRAME") izle(dersAcik); }, 0);
+});
 window.addEventListener("hashchange", ciz);
 ciz();
 document.getElementById("yil").textContent = now.getFullYear();
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" async></script>
 </body>
 </html>
