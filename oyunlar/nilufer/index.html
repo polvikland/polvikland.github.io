@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1b2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nilüfer Zıplama">
+<meta name="description" content="Polvikland · Köpük'le nilüferlerde zıplayarak parmakla saymadan toplama.">
+<title>Polvikland · Nilüfer Zıplama</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="gorsel/simge_192.png">
+<link rel="apple-touch-icon" href="gorsel/simge_192.png">
+<link rel="stylesheet" href="css/oyun.css">
+</head>
+<body>
+<!-- Polvikland · Nilüfer Zıplama v009 (07.12.2026) – Köpük konuşur (16 replik) + eylem pozları + hareketli göl. İnternet, hesap ve kişisel veri gerekmez. -->
+<div id="kap"><div id="sahne">
+  <div id="dunya">
+    <img id="gol" alt="">
+    <div id="su-katman" aria-hidden="true"></div>
+    <img id="sazSol" class="sazlik" src="gorsel/sazlik_sol.png" alt="">
+    <img id="sazSag" class="sazlik" src="gorsel/sazlik_sag.png" alt="">
+    <svg id="halkalar" viewBox="0 0 1672 941" aria-hidden="true"></svg>
+    <div id="nilufer-katman" aria-hidden="true"></div>
+    <svg id="yaylar" viewBox="0 0 1672 941" aria-hidden="true"></svg>
+    <div id="tabletler"></div>
+    <div id="kopuk" role="img" aria-label="Köpük"></div>
+    <div id="efekt" aria-hidden="true"></div>
+    <div id="bocek-katman" aria-hidden="true"></div>
+  </div>
+
+  <!-- oyun üst bilgisi -->
+  <div id="ust" class="gizli">
+    <div id="yapraklar" aria-label="İlerleme"></div>
+    <div id="soru" aria-live="polite"></div>
+  </div>
+  <div id="kose">
+    <button class="yuvarlak" id="btnMenu" aria-label="Seviyeler" title="Seviyeler">☰</button>
+    <button class="yuvarlak" id="btnSes" aria-label="Sesi aç/kapat" title="Ses">🔊</button>
+    <button class="yuvarlak" id="btnTam" aria-label="Tam ekran" title="Tam ekran">⛶</button>
+  </div>
+  <div id="balon" role="status"></div>
+
+  <!-- tahmin -->
+  <div id="tahmin" class="gizli">
+    <div class="tahmin-baslik">Sence Köpük hangi sayıya konacak?</div>
+    <div class="secenekler" id="secenekler"></div>
+  </div>
+
+  <!-- hamle düğmeleri -->
+  <div id="tarif" class="gizli"><b class="m">+1</b> Bir adım<br><b class="a">+2</b> Çift zıpla</div>
+  <div id="dugmeler" class="gizli">
+    <button class="dugme" id="adim">Bir adım<small>+1 · tık</small></button>
+    <button class="dugme" id="cift">Çift zıpla!<small>+2 · boing</small></button>
+  </div>
+  <button class="yuvarlak buyuk-yuvarlak" id="ipucu" aria-label="İpucu" title="İpucu">?</button>
+
+  <!-- perdeler -->
+  <div class="perde" id="giris">
+    <img src="gorsel/kopuk.png" alt="" class="perde-kopuk">
+    <h1>Nilüfer Zıplama</h1>
+    <p>Köpük'le nilüferlerde zıpla,<br>parmakla saymadan topla!</p>
+    <button class="buyuk" id="basla">Başla!</button>
+    <div class="alt-not">Polvikland · reklam yok · hesap yok · internet gerekmez</div>
+  </div>
+  <div class="perde gizli" id="seviyeler">
+    <h2>Bir seviye seç</h2>
+    <div id="kartlar"></div>
+  </div>
+  <div class="perde gizli" id="bitis">
+    <img src="gorsel/kopuk.png" alt="" class="perde-kopuk">
+    <h1 id="bitisBaslik">Aferin!</h1>
+    <div id="yildizlar"></div>
+    <p id="bitisMetin"></p>
+    <div class="satir">
+      <button class="buyuk ikincil" id="btnSeviyeler">Seviyeler</button>
+      <button class="buyuk" id="btnSonraki">Sonraki seviye</button>
+    </div>
+  </div>
+</div></div>
+
+<div id="cevir" class="gizli">
+  <div class="cevir-ikon">📱↻</div>
+  <p>Daha büyük oynamak için<br>telefonunu <b>yan çevir</b>.</p>
+  <button class="buyuk" id="btnDikey">Böyle devam et</button>
+</div>
+
+<script src="js/ayarlar.js"></script>
+<script src="js/kayit.js"></script>
+<script src="js/uyelik.js"></script>
+<script src="js/ses.js"></script>
+<script src="js/dunya.js"></script>
+<script src="js/agiz_hece_v2.js"></script>
+<script src="js/kopuk.js"></script>
+<script src="js/oyun.js"></script>
+</body>
+</html>
