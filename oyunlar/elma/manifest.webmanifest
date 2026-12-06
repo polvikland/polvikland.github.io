@@ -1,0 +1,16 @@
+﻿{
+  "name": "Polvikland · Elma Tabağı",
+  "short_name": "Elma Tabağı",
+  "description": "Köpük'le sayıları parçala: Elma Tabağı, Parmak Zıplatma, Saklambaç, Ayna Kuralı.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1b2a4a",
+  "theme_color": "#1b2a4a",
+  "icons": [
+    { "src": "gorsel/simge_192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "gorsel/simge_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
