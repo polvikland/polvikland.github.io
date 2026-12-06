@@ -215,7 +215,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <li><a href="#giris" data-v="giris">Ana sayfa</a></li>
       <li><a href="#gunun-sorusu" data-v="gun">Günün sorusu</a></li>
       <li><a href="#sinif-1" data-v="sinif">Dersler</a></li>
-      <li><a href="oyunlar/nilufer/">Oyun</a></li>
+      <li><a href="#oyunlar" data-v="oyunlar">Oyunlar</a></li>
 <li><a href="#kitaplar" data-v="kitaplar">Kitaplar</a></li>
       <li><a href="#veli" data-v="veli">Veli köşesi</a></li>
       <li><a class="yt" href="https://www.youtube.com/@polvikland">YouTube</a></li>
@@ -562,6 +562,14 @@ const gun = () => {
   yildizYaz();
 };
 
+const gOyun = () => '<section class="band"><div class="wrap"><div class="crumb"><a href="#giris">Ana sayfa</a> › Oyunlar</div><h1>Polvikland oyunları</h1>' +
+  '<p class="lead">Köpük\'le oyna, kitaptaki teknikleri pekiştir. Telefonda, tablette ve bilgisayarda oynanır; reklam yok, üyelik yok.</p>' +
+  '<a class="oyunk" href="oyunlar/nilufer/"><img src="oyunlar/nilufer/gorsel/kopuk.png" alt="Köpük, ters mavi şapkalı yavru köpek, el sallıyor" loading="lazy">' +
+  '<div><span class="pill">Toplama</span><h2>Nilüfer Zıplama</h2><p>Köpük\'le nilüferlerde zıpla, parmakla saymadan topla!</p><span class="btn sun">Oyna →</span></div></a>' +
+  '<a class="oyunk" href="oyunlar/elma/" style="margin-top:22px"><img src="oyunlar/elma/gorsel/elma.png" alt="Kırmızı parlak elma" loading="lazy" style="max-width:140px;margin:0 auto">' +
+  '<div><span class="pill">Parçalama</span><h2>Elma Tabağı</h2><p>Köpük\'le sayıları parçala! Elma tabağı, parmak zıplatma, saklambaç ve ayna kuralı; tıpkı kitaptaki gibi.</p><span class="btn sun">Oyna →</span></div></a>' +
+  '</div></section>';
+
 const ciz = () => {
   const h = (location.hash || "").slice(1) || "giris";
   let v = "giris", html;
@@ -569,6 +577,7 @@ const ciz = () => {
   else if (/^ders-\d+$/.test(h)) { v = "sinif"; html = gDers(+h.slice(5)); }
   else if (h === "kitaplar") { v = "kitaplar"; html = gKitap(); }
   else if (h === "veli") { v = "veli"; html = gVeli(); }
+  else if (h === "oyunlar") { v = "oyunlar"; html = gOyun(); }
   else if (h === "gunun-sorusu") { v = "gun"; html = gGiris(); }
   else html = gGiris();
   app.innerHTML = html;
