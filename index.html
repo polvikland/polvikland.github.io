@@ -33,6 +33,10 @@ h3{font-size:21px;font-weight:800}
 .note{font-size:14px;color:var(--soft)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
+.oyunk{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;padding:22px 26px;border-radius:26px;background:linear-gradient(135deg,#0f3d80,#13879a);color:#fff;text-decoration:none;box-shadow:0 10px 28px rgba(15,61,128,.25)}
+.oyunk img{width:100%;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))}
+.oyunk h2{color:#fff;margin:6px 0}.oyunk p{margin:0 0 14px;color:#e9f2ff}.oyunk .pill{background:#ffc928;color:#1d2740}
+@media(max-width:600px){.oyunk{grid-template-columns:1fr;text-align:center}.oyunk img{width:140px;margin:0 auto}.oyunk .pill{align-self:center}}
 nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:8px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 nav .logo img{height:50px;width:auto}
@@ -211,7 +215,8 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <li><a href="#giris" data-v="giris">Ana sayfa</a></li>
       <li><a href="#gunun-sorusu" data-v="gun">Günün sorusu</a></li>
       <li><a href="#sinif-1" data-v="sinif">Dersler</a></li>
-      <li><a href="#kitaplar" data-v="kitaplar">Kitaplar</a></li>
+      <li><a href="oyunlar/nilufer/">Oyun</a></li>
+<li><a href="#kitaplar" data-v="kitaplar">Kitaplar</a></li>
       <li><a href="#veli" data-v="veli">Veli köşesi</a></li>
       <li><a class="yt" href="https://www.youtube.com/@polvikland">YouTube</a></li>
     </ul>
@@ -347,6 +352,9 @@ const gGiris = () => {
   '<div class="durum" id="sDurum" role="status"></div><div class="ipucu" id="sIpucu" hidden><img src="img_v002/maya.jpg" alt="Maya"><p id="sIpT"></p></div>' +
   '<div class="alt"><span id="sYildiz"></span><button class="btn line" type="button" id="sYeni">Bir soru daha</button></div></form></div></section>' +
   WV("var(--bg)", "var(--paper)", "bulut") +
+  '<section class="band paper"><div class="wrap"><a class="oyunk" href="oyunlar/nilufer/"><img src="oyunlar/nilufer/gorsel/kopuk.png" alt="Köpük, ters mavi şapkalı yavru köpek, el sallıyor" loading="lazy">' +
+  '<div><span class="pill">Yeni oyun</span><h2>Nilüfer Zıplama</h2><p>Köpük\'le nilüferlerde zıpla, parmakla saymadan topla! Telefonda, tablette ve bilgisayarda oynanır; reklam yok, üyelik yok.</p>' +
+  '<span class="btn sun">Oyna →</span></div></a></div></section>' +
   '<section class="band paper"><div class="wrap"><h2>Sınıfını seç</h2><p class="lead">Dersler MEB matematik konularının sırasını izler. Şimdilik 1. sınıf açık; diğer sınıflar hazırlanıyor.</p><div class="grades">' +
   '<a class="grade on" href="#sinif-1"><span class="pill">Açık</span><b>1.</b><strong>sınıf</strong><small>' + L.filter(acik).length + " ders yayında · mini testler</small></a>" +
   [2,3,4].map(g => '<div class="grade off"><span class="pill w">Yakında</span><b>' + g + ".</b><strong>sınıf</strong><small>Hazırlanıyor</small></div>").join("") +
