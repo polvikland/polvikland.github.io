@@ -196,6 +196,44 @@ footer img{height:42px;width:auto}
 @media(max-width:600px){nav .logo img{height:40px}nav ul{margin:0;width:100%}nav ul a{padding:0 9px;font-size:15px}.scene{aspect-ratio:16/9}.grade{min-height:0}.grade b{font-size:40px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:800}}
 @media(prefers-reduced-motion:no-preference){.grade,.les{transition:transform .2s,border-color .2s}.bar i{transition:width .3s}}
+/* Köpük Koçluk (v012) */
+.kgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.kart{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,2.6vw,26px)}
+.kart+.kart{margin-top:22px}.kgrid .kart+.kart{margin-top:0}
+.kart h2{font-size:clamp(24px,3vw,32px)}
+.gorev{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.gorev li{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:14px;padding:8px 12px;min-height:56px}
+.gorev input{width:28px;height:28px;accent-color:#2f8a35;flex:none;cursor:pointer}
+.gorev .ik{font-size:24px;flex:none}
+.gorev label{flex:1;font-weight:700;cursor:pointer}
+.gorev a,.gorev button.ln{color:var(--link);font-weight:800;white-space:nowrap;background:none;border:0;font-size:16px;cursor:pointer;padding:8px;min-height:44px}
+.gorev li.bitti{outline:2px solid var(--leaf)}.gorev li.bitti label{text-decoration:line-through;color:var(--soft)}
+.hafta{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0;list-style:none;padding:0}
+.hafta li{width:46px;text-align:center;font-size:12px;font-weight:800;color:var(--soft)}
+.hafta b{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 2px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-size:17px;color:var(--soft)}
+.hafta .on b{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.hafta .bu b{border-color:var(--sun);border-width:3px}
+.sayisal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.sayisal div{background:var(--paper);border-radius:14px;padding:10px;text-align:center}
+.sayisal b{display:block;font:800 30px/1.1 "Baloo 2",sans-serif;color:var(--link)}
+.sayisal span{font-size:13px;color:var(--soft);font-weight:800}
+.yol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.yol li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:9px 14px;border-radius:12px;background:var(--paper)}
+.yol li small{color:var(--soft);font-weight:700}
+.yol .d{font-weight:800;white-space:nowrap;color:var(--soft)}
+.yol li.ok .d{color:var(--leaf)}.yol li.simdi{outline:3px solid var(--sun)}.yol li.simdi .d{color:var(--link)}
+.sayac{font:800 clamp(56px,9vw,88px)/1 "Baloo 2",sans-serif;color:var(--link);text-align:center;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.sure{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.sure button{min-width:64px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 16px Nunito,sans-serif;cursor:pointer}
+.sure button[aria-pressed=true]{border-color:var(--sun);background:var(--sun);color:#1d2740}
+.odakimg{width:110px;height:110px;border-radius:50%;overflow:hidden;border:5px solid #1f63c6;margin:0 auto}
+.odakimg img{width:100%;height:100%;object-fit:cover}
+.adk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.adk input{font:700 18px Nunito,sans-serif;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.rapor{white-space:pre-line;background:var(--paper);border-radius:14px;padding:14px 16px;margin:12px 0 0;font-weight:700}
+.ipl{margin:10px 0 0;padding-left:20px}.ipl li{margin:4px 0}
+@media(max-width:900px){.kgrid{grid-template-columns:minmax(0,1fr)}}
+@media print{nav,footer,.btns,.np,#kTest{display:none!important}.band{padding:8px}.kart{break-inside:avoid;border-width:1px}}
 </style>
 </head>
 <body>
@@ -216,6 +254,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <li><a href="#gunun-sorusu" data-v="gun">Günün sorusu</a></li>
       <li><a href="#sinif-1" data-v="sinif">Dersler</a></li>
       <li><a href="#oyunlar" data-v="oyunlar">Oyunlar</a></li>
+      <li><a href="#kocluk" data-v="kocluk">Koçluk</a></li>
 <li><a href="#kitaplar" data-v="kitaplar">Kitaplar</a></li>
       <li><a href="#veli" data-v="veli">Veli köşesi</a></li>
       <li><a class="yt" href="https://www.youtube.com/@polvikland">YouTube</a></li>
@@ -352,7 +391,9 @@ const gGiris = () => {
   '<div class="durum" id="sDurum" role="status"></div><div class="ipucu" id="sIpucu" hidden><img src="img_v002/maya.jpg" alt="Maya"><p id="sIpT"></p></div>' +
   '<div class="alt"><span id="sYildiz"></span><button class="btn line" type="button" id="sYeni">Bir soru daha</button></div></form></div></section>' +
   WV("var(--bg)", "var(--paper)", "bulut") +
-  '<section class="band paper"><div class="wrap"><a class="oyunk" href="oyunlar/nilufer/"><img src="oyunlar/nilufer/gorsel/kopuk.png" alt="Köpük, ters mavi şapkalı yavru köpek, el sallıyor" loading="lazy">' +
+  '<section class="band paper"><div class="wrap"><a class="oyunk" href="#kocluk" style="margin-bottom:22px;background:linear-gradient(135deg,#2f8a35,#13879a)"><img src="img_v002/kopuk.jpg" alt="Köpük, ters mavi şapkalı yavru köpek" loading="lazy" style="max-width:170px;margin:0 auto;border-radius:50%;border:5px solid #ffc928">' +
+  '<div><span class="pill">Yeni · ücretsiz</span><h2>Köpük Koçluk</h2><p>Tanışma testi, kişisel yol haritası, her gün 3 küçük görev, odak odası ve veli raporu. Hesap yok; bilgiler yalnız bu cihazda.</p><span class="btn sun">Koçumla tanış →</span></div></a>' +
+  '<a class="oyunk" href="oyunlar/nilufer/"><img src="oyunlar/nilufer/gorsel/kopuk.png" alt="Köpük, ters mavi şapkalı yavru köpek, el sallıyor" loading="lazy">' +
   '<div><span class="pill">Yeni oyun</span><h2>Nilüfer Zıplama</h2><p>Köpük\'le nilüferlerde zıpla, parmakla saymadan topla! Telefonda, tablette ve bilgisayarda oynanır; reklam yok, üyelik yok.</p>' +
   '<span class="btn sun">Oyna →</span></div></a>' +
   '<a class="oyunk" href="oyunlar/elma/" style="margin-top:22px"><img src="oyunlar/elma/gorsel/elma.png" alt="Kırmızı parlak elma" loading="lazy" style="max-width:140px;margin:0 auto">' +
@@ -580,7 +621,199 @@ const gOyun = () => '<section class="band"><div class="wrap"><div class="crumb">
   '<div><span class="pill">Eldeli toplama</span><h2>Köprüden Geçiyoruz</h2><p>Büyüğün kankasını bul, küçüğü parçala, köprüye gönder, kalanı ekle! Adım adım, tıpkı kitaptaki gibi.</p><span class="btn sun">Oyna →</span></div></a>' +
   '</div></section>';
 
+/* Köpük Koçluk (v012): tanışma testi → kişisel yol → her gün 3 görev → odak odası → veli raporu. Hesap yok; veriler yalnız bu cihazda (pv_koc). */
+const KN = [
+  {ad:"Rakamlar", alt:"0'dan 9'a",
+   q:[{q:"Kaç elma var?", v:A(7), o:["6","7","8"], a:1}, {q:"Hangisi daha büyük?", o:["9","6"], a:0}, {q:"3'ten sonra hangi sayı gelir?", o:["2","5","4"], a:2}],
+   is:[{i:"🎬", t:"Ders 1'i izle", h:"#ders-1"}, {i:"✏️", t:"Ders 1'in mini testini çöz", h:"#ders-1"}]},
+  {ad:"Onluk ve birlik", alt:"10'dan 40'a",
+   q:[{q:"Bu kaç?", v:B(2,6), o:["26","62","8"], a:0}, {q:"1 onluk ve 4 birlik kaç eder?", o:["41","14","5"], a:1}, {q:"35'te kaç onluk var?", o:["5","35","3"], a:2}],
+   is:[{i:"🎬", t:"Ders 2'yi izle", h:"#ders-2"}, {i:"🎬", t:"Ders 3'ü izle", h:"#ders-3"}, {i:"🎬", t:"Ders 4'ü izle", h:"#ders-4"}, {i:"✏️", t:"Ders 2, 3 ya da 4'ün mini testini çöz", h:"#sinif-1"}]},
+  {ad:"Onluklarla 100'e", alt:"40'tan 100'e",
+   q:[{q:"6 onluk kaç eder?", o:["6","16","60"], a:2}, {q:"70, 80, ... Sırada hangisi var?", o:["81","90","100"], a:1}, {q:"10 onluk kaç eder?", o:["100","10","1000"], a:0}],
+   is:[{i:"🎬", t:"Ders 5'i izle", h:"#ders-5"}, {i:"🎬", t:"Ders 6'yı izle", h:"#ders-6"}, {i:"✏️", t:"Ders 5 ya da 6'nın mini testini çöz", h:"#sinif-1"}]},
+  {ad:"Bir adım ileri: +1, +2", alt:"nilüferlerde zıplama",
+   q:[{q:"5 + 1 = ?", o:["6","4","51"], a:0}, {q:"6 + 2 = ?", o:["7","8","9"], a:1}, {q:"4 + 2 = ?", o:["5","7","6"], a:2}],
+   is:[{i:"🎮", t:"Nilüfer Zıplama'da bir seviye oyna", h:"oyunlar/nilufer/"}, {i:"🎮", t:"Nilüfer Zıplama'da 3 yıldız almayı dene", h:"oyunlar/nilufer/"}]},
+  {ad:"Sayıları parçalama", alt:"Elma Tabağı",
+   q:[{q:"7 elmayı iki tabağa koyduk. Birinde 3 elma var. Ötekinde kaç elma var?", o:["3","4","10"], a:1}, {q:"5 elmayı iki tabağa koyduk. Birinde 1 elma var. Ötekinde kaç elma var?", o:["6","5","4"], a:2}, {q:"9 elmayı iki tabağa koyduk. Birinde 5 elma var. Ötekinde kaç elma var?", o:["4","14","3"], a:0}],
+   is:[{i:"🍎", t:"Elma Tabağı'nda bir seviye oyna", h:"oyunlar/elma/"}, {i:"🍎", t:"Elma Tabağı'nda Saklambaç ya da Ayna turunu dene", h:"oyunlar/elma/"}]},
+  {ad:"Basit çıkarma", alt:"parçalamadan geçiş",
+   q:[{q:"8 − 3 = ?", o:["11","5","6"], a:1}, {q:"6 − 2 = ?", o:["4","8","3"], a:0}, {q:"9 − 4 = ?", o:["6","13","5"], a:2}],
+   is:[{i:"🍎", t:"Elma Tabağı'nda bir seviye oyna: parçalar çıkarmanın anahtarı", h:"oyunlar/elma/"}, {i:"📘", t:"Kitabın varsa basit çıkarma sayfasından 1 sayfa yap"}]},
+  {ad:"Ona tamamlama: kankalar", alt:"Sihirli Onluk Köprüsü",
+   q:[{q:"8'i ona tamamlayan kankası kaç?", o:["2","3","8"], a:0}, {q:"6'yı ona tamamlayan kankası kaç?", o:["3","4","16"], a:1}, {q:"3 + ? = 10", o:["6","13","7"], a:2}],
+   is:[{i:"🌉", t:"Sihirli Onluk Köprüsü'nde bir seviye oyna", h:"oyunlar/kopru/"}, {i:"🌉", t:"Onluk Köprüsü'nde Balon ya da Zihin turunu dene", h:"oyunlar/kopru/"}]},
+  {ad:"10'u geçerek toplama", alt:"eldeli toplama",
+   q:[{q:"8 + 5 = ?", o:["12","13","3"], a:1}, {q:"9 + 4 = ?", o:["13","14","5"], a:0}, {q:"7 + 6 = ?", o:["12","1","13"], a:2}],
+   is:[{i:"🌉", t:"Onluk Köprüsü'nde Şampiyon seviyesini dene", h:"oyunlar/kopru/"}, {i:"📘", t:"Kitabın varsa eldeli toplama sayfasından 1 sayfa yap"}]},
+  {ad:"10'dan geçerek çıkarma", alt:"eldeli çıkarma",
+   q:[{q:"13 − 5 = ?", o:["8","7","18"], a:0}, {q:"15 − 7 = ?", o:["9","8","22"], a:1}, {q:"12 − 4 = ?", o:["7","16","8"], a:2}],
+   is:[{i:"💡", t:"Günün sorusunda “Bir soru daha” ile 3 soru çöz", h:"#gunun-sorusu"}, {i:"📘", t:"Kitabın varsa eldeli çıkarma sayfasından 1 sayfa yap"}]}
+];
+const gNo = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const bugun = gNo(now);
+const GUNAD = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+let KC = oku("pv_koc");
+if (!KC || typeof KC !== "object" || typeof KC.sev !== "number") KC = null;
+const kKay = () => yaz("pv_koc", KC);
+const od = {sn: 600, kalan: 600, t: 0};
+const odakDur = () => { if (od.t) { clearInterval(od.t); od.t = 0; } };
+const tam = g => { const x = KC && KC.g[g]; return !!(x && x[0] && x[1] && x[2]); };
+const seri = () => { let g = bugun, n = 0; if (!tam(g)) g--; while (tam(g)) { n++; g--; } return n; };
+const haftaSay = () => { let n = 0; for (let g = bugun - 6; g <= bugun; g++) { const x = KC.g[g]; if (x) n += x.filter(Boolean).length; } return n; };
+const gorevler = () => {
+  const s = Math.min(KC.sev, KN.length - 1), d = Math.max(0, bugun - KC.bas), t = KN[s].is;
+  const a = KC.sev >= KN.length ? {i:"🎮", t:"Sevdiğin bir oyunda en zor seviyeyi dene", h:"#oyunlar"} : t[d % t.length];
+  const c = d % 2 && KC.sev > 0 ? Object.assign({}, KN[s - 1].is[0], {t: "Tekrar: " + KN[s - 1].is[0].t}) : {i:"⏱️", t:"Odak odasında bir süre seç ve sonuna kadar çalış", odak: 1};
+  return [a, {i:"💡", t:"Günün sorusunu çöz", h:"#gunun-sorusu"}, c];
+};
+const kAd = () => KC && KC.ad ? ESC(KC.ad) + ", " : "";
+const kMesaj = () => {
+  if (!KC) return "Merhaba! Ben Köpük, senin matematik koçunum. Önce tanışalım: 9 kısa soru var. Söz veriyorum, sorulardaki elmaları yemeyeceğim… belki bir tanesini.";
+  if (KC.sev >= KN.length) return kAd() + "bütün konuları bitirdin! Sen gerçek bir Polvikland şampiyonusun. Oyunlarda rekor kırmaya ne dersin?";
+  const x = KC.g[bugun] || [0,0,0], k = 3 - x.filter(Boolean).length, sr = seri();
+  if (!k) return kAd() + "bugünün üç görevi de bitti! " + (sr > 1 ? sr + " gündür hiç aksatmadın, " : "") + "kutlamak için bir elma yesem mi? 🍎";
+  if (k < 3) return kAd() + "harika gidiyorsun! " + k + " görev kaldı. Ben de bu arada kuyruğumu kovalıyorum.";
+  if (sr >= 2) return kAd() + sr + " gündür her gün çalışıyoruz! Bugün de seriyi bozmayalım mı?";
+  if (bugun - KC.bas > 0 && !tam(bugun - 1)) return kAd() + "dün seni özledim! Bugün küçük bir adımla başlayalım: ilk görev çok kolay.";
+  return kAd() + "bugün “" + KN[KC.sev].ad + "” çalışıyoruz. İlk görevle başlayalım mı?";
+};
+const kSoru = (el, qs, ad, bitis) => {
+  let k = 0; const r = [];
+  const s1 = () => {
+    const s = qs[k];
+    el.innerHTML = '<div class="quiz" style="margin-top:0"><div class="qtop"><span>' + ad + "</span><span>Soru " + (k + 1) + " / " + qs.length + '</span></div><div class="bar"><i style="width:' + (k / qs.length * 100) + '%"></i></div>' +
+      '<div class="qq">' + ESC(s.q) + "</div>" + vis(s.v) + '<div class="opts">' + s.o.map((o, j) => '<button class="opt" type="button" data-j="' + j + '">' + ESC(o) + "</button>").join("") + '</div><div class="fb" id="kfb" aria-live="polite"></div></div>';
+    el.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+      const ok = +b.dataset.j === s.a; r.push(ok);
+      el.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.j === s.a) x.classList.add("ok"); });
+      if (!ok) b.classList.add("no");
+      const fb = document.getElementById("kfb");
+      fb.className = "fb " + (ok ? "ok" : "no");
+      fb.innerHTML = (ok ? "Harika, doğru!" : "Doğrusu: " + ESC(s.o[s.a])) + ' <button class="btn sun" type="button" id="kIleri" style="margin-left:10px">' + (k + 1 < qs.length ? "Sonraki soru" : "Bitti") + "</button>";
+      const ib = document.getElementById("kIleri"); ib.focus();
+      ib.addEventListener("click", () => { k++; k < qs.length ? s1() : bitis(r); });
+    }));
+    el.scrollIntoView({block: "start"});
+  };
+  s1();
+};
+const kRapor = () => {
+  const s = KC.sev, bit = KN.slice(0, Math.min(s, KN.length)).map(k => k.ad);
+  const t = new Date(), ts = t.getDate() + " " + AY[t.getMonth()] + " " + t.getFullYear();
+  return (KC.ad || "Çocuğum") + " · Polvikland Köpük Koçluk raporu (" + ts + ")\n" +
+    "Tamamlanan konular: " + (bit.length ? bit.join(", ") : "henüz yok") + "\n" +
+    "Şu an çalıştığı konu: " + (s < KN.length ? KN[s].ad : "bütün konular bitti!") + "\n" +
+    "Son 7 günde yapılan görev: " + haftaSay() + " / 21\n" +
+    "Kesintisiz çalışma serisi: " + seri() + " gün · Odak odası: " + (KC.odak || 0) + " dakika";
+};
+const gKoc = () => '<section class="band"><div class="wrap"><div class="crumb"><a href="#giris">Ana sayfa</a> › Koçluk</div><h1>Köpük Koçluk</h1>' +
+  '<p class="lead">Çocuğunuzu kısa bir tanışma testiyle tanıyan, ona göre bir yol çizen, her gün 3 küçük görev veren ve ilerlemeyi veliye özetleyen ücretsiz matematik koçu. Hesap yok; bilgiler yalnız bu cihazda saklanır.</p>' +
+  '<div id="koc" aria-live="polite"></div></div></section>';
+const odakHTML = () => '<div class="kart" id="odak"><h2>Odak odası</h2><p class="note" style="margin:6px 0 0">Sayaç çalışırken yalnız tek bir işe bak: bir ders, bir oyun ya da bir kitap sayfası. Süre bitince hareket molası!</p>' +
+  '<div class="odakimg" style="margin-top:14px"><img src="img_v002/kopuk.jpg" alt="Köpük"></div>' +
+  '<div class="sayac" id="oSay" role="timer" aria-live="off">' + Math.floor(od.kalan / 60) + ":" + String(od.kalan % 60).padStart(2, "0") + "</div>" +
+  '<div class="sure" role="group" aria-label="Süre seç">' + [5, 10, 15].map(m => '<button type="button" data-m="' + m + '" aria-pressed="' + (od.sn === m * 60) + '">' + m + " dk</button>").join("") + "</div>" +
+  '<div class="btns" style="justify-content:center"><button class="btn sun" type="button" id="oBas">' + (od.t ? "Durdur" : od.kalan < od.sn ? "Devam et" : "Başlat") + '</button><button class="btn line" type="button" id="oSif">Sıfırla</button></div>' +
+  '<p class="durum ok" id="oMsg" style="text-align:center"></p></div>';
+const kocCiz = () => {
+  const el = document.getElementById("koc");
+  if (!el) return;
+  const bal = '<div class="soran" style="--c:#1f63c6;margin-top:18px"><div class="face"><img src="img_v002/kopuk.jpg" alt="Köpük, ters mavi şapkalı yavru köpek"></div><div class="balon" style="flex:1"><b>Köpük:</b> ' + kMesaj() + "</div></div>";
+  if (!KC) {
+    el.innerHTML = bal + '<div class="steps"><div class="step"><i>1</i><h3>Tanışalım</h3><p>9 kısa soru. Hangi konuların hazır olduğunu, nereden başlamak gerektiğini bulur.</p></div>' +
+      '<div class="step"><i>2</i><h3>Her gün 3 görev</h3><p>Bir ders ya da oyun, Günün sorusu ve odak çalışması. Günde 15–20 dakika yeter.</p></div>' +
+      '<div class="step"><i>3</i><h3>Veli raporu</h3><p>Biten konular, seri ve haftalık görevler tek ekranda. Yazdırın ya da WhatsApp\'la paylaşın.</p></div></div>' +
+      '<div class="kart" style="margin-top:22px"><h2>Tanışma testi</h2><p class="note" style="margin:6px 0 0">Testi çocuğunuzla birlikte çözün; soruları okuyabilirsiniz ama cevabı çocuk versin. Yanlış yapması sorun değil: test yalnız başlangıç noktasını bulur.</p>' +
+      '<div class="adk"><label for="kAdi"><b>Çocuğun adı</b> <span class="note">(isteğe bağlı)</span></label><input id="kAdi" maxlength="20" autocomplete="off" placeholder="ör. Ela"><button class="btn sun" type="button" id="kBasla">Tanışma testine başla</button></div></div>' +
+      '<div id="kTest" style="margin-top:22px"></div>';
+    document.getElementById("kBasla").addEventListener("click", () => {
+      const ad = document.getElementById("kAdi").value.trim().slice(0, 20);
+      kSoru(document.getElementById("kTest"), KN.map(k => k.q[0]), "Tanışma testi", r => {
+        const i = r.indexOf(false);
+        KC = {ad, sev: i < 0 ? KN.length : i, bas: bugun, g: {}, odak: 0, tani: r.map(Number), kon: {}};
+        kKay(); kutla(120); kocCiz(); window.scrollTo(0, 0);
+      });
+    });
+    return;
+  }
+  const gv = gorevler(), x = KC.g[bugun] || [0,0,0];
+  const hafta = []; for (let g = bugun - 6; g <= bugun; g++) hafta.push('<li class="' + (tam(g) ? "on" : "") + (g === bugun ? " bu" : "") + '"><b>' + (tam(g) ? "✓" : (KC.g[g] || []).filter(Boolean).length || "·") + "</b>" + GUNAD[new Date(g * 864e5).getUTCDay()] + "</li>");
+  el.innerHTML = bal +
+    '<div class="kgrid"><div class="kart"><h2>Bugünün görevleri</h2><ul class="gorev">' +
+    gv.map((t, i) => '<li class="' + (x[i] ? "bitti" : "") + '"><input type="checkbox" id="kg' + i + '" data-i="' + i + '"' + (x[i] ? " checked" : "") + '><span class="ik" aria-hidden="true">' + t.i + '</span><label for="kg' + i + '">' + ESC(t.t) + "</label>" +
+      (t.h ? '<a class="np" href="' + t.h + '">Git →</a>' : t.odak ? '<button class="ln np" type="button" id="kOdakGit">Aç →</button>' : "") + "</li>").join("") + "</ul>" +
+    '<p class="note" style="margin:10px 0 0">Görevi bitirince kutucuğu işaretle. Üçü de bitince günün yıldızı yanar!</p>' +
+    '<ul class="hafta" aria-label="Son 7 gün">' + hafta.join("") + "</ul>" +
+    '<div class="sayisal"><div><b>' + seri() + '</b><span>gün seri</span></div><div><b>' + haftaSay() + '</b><span>görev (7 gün)</span></div><div><b>' + (KC.odak || 0) + '</b><span>dk odak</span></div></div></div>' +
+    odakHTML() + "</div>" +
+    '<div class="kart" style="margin-top:22px"><h2>Yol haritan</h2><p class="note" style="margin:6px 0 0">Konular Polvikland kitaplarının sırasını izler. Bir konuyu bitirince 3 soruluk kontrolü geç, sıradaki konu açılsın.</p><ol class="yol">' +
+    KN.map((k, i) => '<li class="' + (i < KC.sev ? "ok" : i === KC.sev ? "simdi" : "") + '"><span><b>' + (i + 1) + ". " + ESC(k.ad) + "</b> <small>" + ESC(k.alt) + '</small></span><span class="d">' + (i < KC.sev ? "✓ Tamam" : i === KC.sev ? "▶ Şimdi" : "Sırada") + "</span></li>").join("") + "</ol>" +
+    (KC.sev < KN.length ? '<div class="btns np"><button class="btn sun" type="button" id="kKont">“' + ESC(KN[KC.sev].ad) + '” bitti, kontrol et</button></div>' : "") + '<div id="kTest" style="margin-top:16px"></div></div>' +
+    '<div class="kart" style="margin-top:22px"><h2>Veli raporu</h2><p class="rapor" id="kRap">' + ESC(kRapor()) + "</p>" +
+    '<h3 style="margin-top:18px">Denge için öneriler</h3><ul class="ipl"><li>Günde 15–20 dakika yeterli; uzun oturumlar yerine her gün kısa çalışma.</li><li>Her 10 dakikada bir hareket molası: kalkın, 5 kez zıplayın, su için.</li><li>Yanlışa kızmayın; doğrusunu birlikte bulun ve küçük başarıları kutlayın.</li><li>Günü ekranla bitirmeyin: kitap sayfası ya da gerçek elmalarla tekrar edin.</li></ul>' +
+    '<div class="btns"><button class="btn sun" type="button" id="kYaz">Raporu yazdır</button><a class="btn line" id="kWa" href="https://wa.me/?text=' + encodeURIComponent(kRapor() + "\nhttps://polvikland.github.io/#kocluk") + '" target="_blank" rel="noopener">WhatsApp\'la paylaş</a>' +
+    '<button class="btn line" type="button" id="kYeni">Tanışma testini yeniden yap</button><button class="btn line" type="button" id="kSil">Bilgileri sil</button></div></div>';
+  el.querySelectorAll(".gorev input").forEach(c => c.addEventListener("change", () => {
+    const g = KC.g[bugun] = KC.g[bugun] || [0,0,0];
+    g[+c.dataset.i] = c.checked ? 1 : 0; kKay();
+    if (tam(bugun)) kutla(140);
+    kocCiz();
+  }));
+  const og = document.getElementById("kOdakGit");
+  if (og) og.addEventListener("click", () => document.getElementById("odak").scrollIntoView({behavior: "smooth"}));
+  odakBagla();
+  const kk = document.getElementById("kKont");
+  if (kk) kk.addEventListener("click", () => {
+    const s = KC.sev;
+    kSoru(document.getElementById("kTest"), KN[s].q, "Kontrol: " + KN[s].ad, r => {
+      const d = r.filter(Boolean).length, t = document.getElementById("kTest");
+      if (d >= 2) { KC.kon[s] = d; KC.sev = s + 1; kKay(); kutla(160); kocCiz(); document.getElementById("kTest").innerHTML = '<div class="quiz res" style="margin-top:0"><div class="big">' + d + ' / 3</div><p>Süper! “' + ESC(KN[s].ad) + "” tamam. " + (KC.sev < KN.length ? "Sıradaki konu açıldı: “" + ESC(KN[KC.sev].ad) + "”." : "Bütün konuları bitirdin!") + "</p></div>"; }
+      else t.innerHTML = '<div class="quiz res" style="margin-top:0"><div class="big">' + d + ' / 3</div><p>Biraz daha çalışalım. Birkaç gün görevlere devam et, sonra yeniden dene. Köpük sana güveniyor!</p></div>';
+    });
+  });
+  document.getElementById("kYaz").addEventListener("click", () => window.print());
+  document.getElementById("kYeni").addEventListener("click", () => {
+    kSoru(document.getElementById("kTest"), KN.map(k => k.q[0]), "Tanışma testi", r => {
+      const i = r.indexOf(false); KC.sev = i < 0 ? KN.length : i; KC.tani = r.map(Number); kKay(); kutla(100); kocCiz(); window.scrollTo(0, 0);
+    });
+  });
+  const ks = document.getElementById("kSil");
+  ks.addEventListener("click", () => {
+    if (ks.dataset.emin) { odakDur(); try { localStorage.removeItem("pv_koc"); } catch (e) {} KC = null; kocCiz(); window.scrollTo(0, 0); return; }
+    ks.dataset.emin = "1"; ks.textContent = "Emin misin? Evet, sil"; ks.style.borderColor = "var(--bad)"; ks.style.color = "var(--bad)";
+  });
+};
+const odakBagla = () => {
+  const say = () => { const s = document.getElementById("oSay"); if (s) s.textContent = Math.floor(od.kalan / 60) + ":" + String(od.kalan % 60).padStart(2, "0"); };
+  const bas = document.getElementById("oBas");
+  if (!bas) return;
+  document.querySelectorAll(".sure button").forEach(b => b.addEventListener("click", () => {
+    odakDur(); od.sn = od.kalan = +b.dataset.m * 60;
+    document.querySelectorAll(".sure button").forEach(y => y.setAttribute("aria-pressed", y === b)); bas.textContent = "Başlat"; say();
+  }));
+  bas.addEventListener("click", () => {
+    if (od.t) { odakDur(); bas.textContent = "Devam et"; return; }
+    if (od.kalan <= 0) od.kalan = od.sn;
+    bas.textContent = "Durdur";
+    od.t = setInterval(() => {
+      od.kalan--; say();
+      if (od.kalan <= 0) {
+        odakDur();
+        KC.odak = (KC.odak || 0) + od.sn / 60;
+        const gv = gorevler(), i = gv.findIndex(t => t.odak);
+        if (i >= 0) { const g = KC.g[bugun] = KC.g[bugun] || [0,0,0]; g[i] = 1; }
+        kKay(); kutla(140); od.kalan = od.sn; kocCiz();
+        const m = document.getElementById("oMsg"); if (m) m.textContent = "Süper odaklandın! Şimdi mola: kalk, 5 kez zıpla, biraz su iç.";
+      }
+    }, 1000);
+  });
+  document.getElementById("oSif").addEventListener("click", () => { odakDur(); od.kalan = od.sn; bas.textContent = "Başlat"; say(); });
+};
+
 const ciz = () => {
+  odakDur(); od.kalan = od.sn;
   const h = (location.hash || "").slice(1) || "giris";
   let v = "giris", html;
   if (h === "sinif-1") { v = "sinif"; html = gSinif(); }
@@ -588,6 +821,7 @@ const ciz = () => {
   else if (h === "kitaplar") { v = "kitaplar"; html = gKitap(); }
   else if (h === "veli") { v = "veli"; html = gVeli(); }
   else if (h === "oyunlar") { v = "oyunlar"; html = gOyun(); }
+  else if (h === "kocluk") { v = "kocluk"; html = gKoc(); }
   else if (h === "gunun-sorusu") { v = "gun"; html = gGiris(); }
   else html = gGiris();
   app.innerHTML = html;
@@ -599,6 +833,7 @@ const ciz = () => {
     if (vi && l) vi.addEventListener("click", () => izle(l.n));
   } else dersAcik = 0;
   if (v === "giris" || v === "gun") gun();
+  if (v === "kocluk") kocCiz();
   if (v === "gun") { const g = document.getElementById("gunun-sorusu"); if (g) g.scrollIntoView(); } else window.scrollTo(0, 0);
 };
 let dersAcik = 0;
