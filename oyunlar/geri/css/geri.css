@@ -1,0 +1,10 @@
+/* Köprüden Geri Dönüyoruz v001 ekleri: kitap s.72 renkleri – kırmızı = çıkaracağımız sayı, turuncu = önce (birlikler), mavi = sonra */
+.eksi, .kirmizi-y { color: #e5322a; }
+.agac-kok.kirmizi { background: #fff; color: #e5322a; border: 7px solid #e5322a; }
+.agac-not { position: absolute; left: 262px; top: 26px; width: 130px; font-size: 22px; line-height: 1.15; font-weight: 800; color: #8a6a4a; }
+.agac-yap .kutu.mavi-k { color: #2a6fe0; }
+#agOnce { color: #e8780f; }
+.agac-yap small.t-once { color: #e8780f; } .agac-yap small.t-sonra { color: #2a6fe0; }
+.tas.carpi, .kristal.carpi { position: relative; background: #d9dee8; box-shadow: none; } .kristal.carpi { background: #ece4d6; }
+.tas.carpi::after { content: "✕"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #e5322a; font-size: 50px; font-weight: 900; opacity: 1; }
+.kristal.carpi::after { content: "✕"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #e5322a; font-size: 40px; font-weight: 900; transform: rotate(-45deg); }
