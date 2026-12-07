@@ -195,6 +195,7 @@
       case "benzet": return [[g[0], { yazi: "→" }, g[1]], [g[2], { yazi: "→" }, g[3]]];
       case "parca": return [[g[0], { yazi: "+" }, g[1], { yazi: "=" }, "?"]];
       case "say": { const r = []; for (let i = 0; i < g.length; i += q.k) r.push(g.slice(i, i + q.k)); return r; }
+      case "kod": return g.length > 1 ? [[g[0], g[1]]] : [[g[0]]];
       default: return [[g[0]]];
     }
   }
@@ -216,7 +217,7 @@
       <main class="govde">
         <div class="yonerge">${zorEtiket}<span>${esc(q.yon)}</span>${SES[q.yon] ? `<button class="ses-b" id="sesb" aria-label="Yönergeyi dinle" title="Yönergeyi dinle (S)">🔊</button>` : ""}</div>
         <div class="gorsel" id="gorsel"></div>
-        <div class="secenekler${q.o[0].includes("|") && q.o[0].split("|").length > 2 ? " genis" : ""}" id="secenekler" role="radiogroup" aria-label="Cevap şıkları">${q.o.map((t, i) =>
+        <div class="secenekler${(q.o[0].includes("|") && q.o[0].split("|").length > 2) || q.o[0].startsWith("@oklar") ? " genis" : ""}" id="secenekler" role="radiogroup" aria-label="Cevap şıkları">${q.o.map((t, i) =>
           `<button class="sik${yuvali(q) && !kilitli ? " surukle" : ""}" data-i="${i}" role="radio" aria-checked="${c.secilen === i}" aria-label="Şık ${HARF[i]}"><span class="harf">${HARF[i]}</span>${SK.svg(t)}</button>`).join("")}</div>
         <div class="aciklama" id="aciklama" aria-live="polite"></div>
       </main>

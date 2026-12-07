@@ -282,6 +282,132 @@ window.PB = window.PB || {};
       const el = b && E.alan.querySelector(b); if (el && !el.disabled) { el.click(); e.preventDefault(); } };
   }
 
+  // ---------- 6. Robot Kodlama (Köpük) ----------
+  const YN = { R: [1, 0], L: [-1, 0], U: [0, -1], D: [0, 1] }, OKYAZ = { R: "→", L: "←", U: "↑", D: "↓" };
+  function uzaklik(W, H, eng, a) {
+    const u = { [a]: 0 }, q = [a];
+    while (q.length) { const p = q.shift(); for (const [dx, dy] of Object.values(YN)) { const n = [p[0] + dx, p[1] + dy];
+      if (n[0] >= 0 && n[1] >= 0 && n[0] < W && n[1] < H && !eng.has(n + "") && !(n in u)) { u[n] = u[p] + 1; q.push(n); } } }
+    return u;
+  }
+  function robotBulmaca(s) {
+    const W = s.n, H = s.n;
+    for (;;) {
+      const h = karis([...Array(W * H).keys()].map(i => [i % W, Math.floor(i / W)]));
+      const r = h[0], hd = h[1], ara = s.ara ? h[2] : null, eng = new Set(h.slice(s.ara ? 3 : 2, (s.ara ? 3 : 2) + s.engel).map(p => p + ""));
+      const ur = uzaklik(W, H, eng, r);
+      let min;
+      if (ara) { const ua = uzaklik(W, H, eng, ara); if (!(ara in ur) || !(hd in ua)) continue; min = ur[ara] + ua[hd]; }
+      else { if (!(hd in ur)) continue; min = ur[hd]; if (s.dolambac && min === Math.abs(r[0] - hd[0]) + Math.abs(r[1] - hd[1])) continue; }
+      if (min >= s.min && min <= s.max) return { W, H, r, hd, ara, eng, min };
+    }
+  }
+  function robotOyna(s, E, son) {
+    const TUR = 5; let tur = 0, hata = 0;
+    const yonerge = () => E.yon(s.ara ? "Okları seç: robot önce <b>mor yıldızı</b> alsın, sonra <b>sarı yıldıza</b> gitsin. Sonra ▶ Çalıştır!" : s.sinir ? "Robotu sarı yıldıza <b>en kısa yoldan</b> götür. Ok sayısı sınırlı!" : "Okları sırayla seç, robotu <b>sarı yıldıza</b> götür. Sonra ▶ Çalıştır!");
+    function yeni() {
+      const B = robotBulmaca(s), sinir = s.sinir ? B.min : 14, prog = [];
+      let calisiyor = false;
+      yonerge(); E.durum(`${tur + 1}/${TUR} · Hata ${hata}`);
+      const spec = `@kod:${B.W},${B.H};h=${B.hd}` + (B.eng.size ? ";e=" + [...B.eng].join("_") : "");
+      const u = 96 / Math.max(B.W, B.H), ox = 50 - B.W * u / 2, oy = 50 - B.H * u / 2, mer = p => [2 * (ox + (p[0] + 0.5) * u), 2 * (oy + (p[1] + 0.5) * u)];
+      const araSvg = B.ara ? (() => { const [a, b] = mer(B.ara), k = 2 * u / 100 * 0.78; return `<g id="ara" transform="translate(${a - 50 * k} ${b - 50 * k}) scale(${k})">${SK.YOL.yildiz(`fill="${SK.RENK.mor}" stroke="rgba(0,0,0,.25)" stroke-width="3"`)}</g>`; })() : "";
+      E.alan.innerHTML = `<div class="robot-kap">
+          <svg class="robot-tahta" viewBox="-4 -4 208 208" aria-label="Robot tahtası">${SK.hucre(spec).svg}${araSvg}<g id="rob" class="rob"><g class="rob-ic">${SK.robotCiz(0, 0, 2 * u * 0.9)}</g></g></svg>
+          <div class="robot-sag">
+            <div class="program" id="prog" aria-label="Program"></div>
+            <div class="ok-dugmeler">${["U", "L", "D", "R"].map(k => `<button class="btn mavi okb ok-${k}" data-k="${k}" aria-label="${{ U: "Yukarı", L: "Sola", D: "Aşağı", R: "Sağa" }[k]}">${OKYAZ[k]}</button>`).join("")}</div>
+            <div class="satir-ort"><button class="btn ikincil" id="sil">⌫ Sil</button><button class="btn ikincil" id="temiz">Temizle</button><button class="btn" id="calis">▶ Çalıştır</button></div>
+          </div></div>`;
+      const rob = E.alan.querySelector("#rob"), progE = E.alan.querySelector("#prog");
+      const koy = (p, anim) => { const [a, b] = mer(p); rob.style.transition = anim ? "transform .35s ease" : "none"; rob.style.transform = `translate(${a}px, ${b}px)`; };
+      koy(B.r, false);
+      const ciz = (aktif) => { progE.innerHTML = prog.map((k, i) => `<span class="pk${i === aktif ? " aktif" : ""}">${OKYAZ[k]}</span>`).join("") + (prog.length < sinir ? `<span class="pk bos">${prog.length ? "" : "?"}</span>` : "") + (s.sinir ? `<small class="sinir">${prog.length}/${sinir}</small>` : ""); };
+      ciz();
+      const ekle = k => { if (calisiyor || prog.length >= sinir) return; prog.push(k); ciz(); };
+      E.alan.querySelectorAll("[data-k]").forEach(b => b.onclick = () => ekle(b.dataset.k));
+      E.alan.querySelector("#sil").onclick = () => { if (!calisiyor) { prog.pop(); ciz(); } };
+      E.alan.querySelector("#temiz").onclick = () => { if (!calisiyor) { prog.length = 0; ciz(); } };
+      const calis = () => {
+        if (calisiyor || !prog.length) return; calisiyor = true; E.alan.querySelectorAll(".robot-sag button").forEach(b => { b.disabled = true; });
+        let p = B.r.slice(), aldi = !B.ara, i = 0;
+        const araE = E.alan.querySelector("#ara"); if (araE) araE.style.opacity = 1;
+        const geriAl = (msg) => { hata++; E.durum(`${tur + 1}/${TUR} · Hata ${hata}`); rob.firstChild.classList.add("salla"); E.yon(msg);
+          bekle(1100, () => { rob.firstChild.classList.remove("salla"); koy(B.r, false); if (araE) araE.style.opacity = 1; calisiyor = false; ciz(); E.alan.querySelectorAll(".robot-sag button").forEach(b => { b.disabled = false; }); }); };
+        const adim = () => {
+          if (i >= prog.length) {
+            if (p + "" === B.hd + "" && aldi) {
+              tur++; E.yon(prog.length === B.min ? "🎉 Yıldıza ulaştı, en kısa yoldan!" : "🎉 Yıldıza ulaştı!");
+              if (tur >= TUR) bekle(1100, () => son(hata === 0 ? 3 : hata <= 2 ? 2 : 1, `${TUR} bulmacayı çözdün. Hatalı çalıştırma: ${hata}.`)); else bekle(1300, yeni);
+            } else geriAl(!aldi && p + "" === B.hd + "" ? "Önce mor yıldızı almalıydı! Programı düzelt." : "Robot yıldızda durmadı. Programı düzelt ve yeniden dene.");
+            return;
+          }
+          ciz(i); const [dx, dy] = YN[prog[i]], n = [p[0] + dx, p[1] + dy];
+          if (n[0] < 0 || n[1] < 0 || n[0] >= B.W || n[1] >= B.H) return geriAl(`${i + 1}. okta robot tahtanın dışına çıkıyor!`);
+          if (B.eng.has(n + "")) return geriAl(`${i + 1}. okta robot taşa çarptı!`);
+          p = n; koy(p, true); i++;
+          if (B.ara && p + "" === B.ara + "") { aldi = true; bekle(300, () => { if (araE) araE.style.opacity = 0.15; }); }
+          bekle(450, adim);
+        };
+        adim();
+      };
+      E.alan.querySelector("#calis").onclick = calis;
+      tus = e => { if (e.key === "Escape") return cikis(e); const m = { ArrowUp: "U", ArrowDown: "D", ArrowLeft: "L", ArrowRight: "R" }[e.key];
+        if (m) { ekle(m); e.preventDefault(); } else if (e.key === "Backspace") { E.alan.querySelector("#sil").click(); e.preventDefault(); } else if (e.key === "Enter") { calis(); e.preventDefault(); } };
+    }
+    const cikis = tus;
+    yeni();
+  }
+
+  // ---------- 7. Küp Sayma (Maya) ----------
+  function kupGizli(hm) { const d = hm.length, w = hm[0].length, H = (x, y) => (x < w && y < d ? hm[y][x] : 0); let g = 0;
+    for (let y = 0; y < d; y++) for (let x = 0; x < w; x++) for (let z = 0; z < hm[y][x] - 1; z++) if (H(x + 1, y) > z && H(x, y + 1) > z) g++; return g; }
+  function kupUret(s, n0) {
+    for (;;) {
+      const w = s.w[0] + rnd(s.w[1] - s.w[0] + 1), d = Array.isArray(s.d) ? sec(s.d) : s.d, hm = [];
+      for (let y = 0; y < d; y++) { hm.push([]); for (let x = 0; x < w; x++) { let ust = s.max; if (x) ust = Math.min(ust, hm[y][x - 1]); if (y) ust = Math.min(ust, hm[y - 1][x]);
+        const alt = (x === 0 && y === 0) || Math.random() < 0.85 ? 1 : 0; hm[y].push(Math.min(alt, ust) + rnd(ust - Math.min(alt, ust) + 1)); } }
+      const n = hm.flat().reduce((a, b) => a + b, 0);
+      if (hm[0].some(v => v === 0) || n < s.lo || n > s.hi || kupGizli(hm) < (s.gizli || 0)) continue;
+      if (n0 != null && n === n0) continue;
+      return { hm, n };
+    }
+  }
+  const kupSvg = (hm, et) => `<svg viewBox="0 0 100 100" aria-label="Küp yapısı">${SK.kupYapi(hm, et)}</svg>`;
+  const topla = hm => hm.flat().filter(v => v).join(" + ");
+  function kupOyna(s, E, son) {
+    const TUR = 6; let tur = 0, hata = 0;
+    function yeni() {
+      E.durum(`${tur + 1}/${TUR} · Hata ${hata}`);
+      if (s.kiyas) {
+        const A = kupUret(s), Bk = kupUret(s, A.n); E.yon("Hangisinde <b>daha çok</b> küp var? Görünmeyenleri de say!");
+        E.alan.innerHTML = `<div class="kup-kiyas">${[A, Bk].map((k, i) => `<button class="kup-kutu" data-i="${i}" aria-label="${i ? "Sağdaki" : "Soldaki"} yapı">${kupSvg(k.hm)}</button>`).join("")}</div>`;
+        const bt = [...E.alan.querySelectorAll(".kup-kutu")], dogru = A.n > Bk.n ? 0 : 1;
+        bt.forEach((b, i) => b.onclick = () => {
+          bt.forEach(x => { x.disabled = true; }); [A, Bk].forEach((k, j) => { bt[j].innerHTML = kupSvg(k.hm, true) + `<b class="kup-say">${k.n}</b>`; });
+          bt[dogru].classList.add("iyi"); if (i !== dogru) { bt[i].classList.add("kotu"); hata++; }
+          E.yon(i === dogru ? `✅ Doğru! ${A.n} ile ${Bk.n}.` : `Sütunların üstündeki sayıları topla: solda ${A.n}, sağda ${Bk.n}.`); tur++;
+          sonraki(i === dogru ? 1600 : 2800);
+        });
+        return;
+      }
+      const K = kupUret(s), bas = Math.max(1, K.n - rnd(6)), secenek = [...Array(6).keys()].map(i => bas + i);
+      E.yon("Kaç küp var? <b>Görünmeyen küpleri de say!</b>");
+      E.alan.innerHTML = `<div class="kup-tek"><div class="kup-kutu buyuk" id="kk">${kupSvg(K.hm)}</div><div class="sayi-dugme">${secenek.map(v => `<button class="btn ikincil" data-v="${v}">${v}</button>`).join("")}</div></div>`;
+      const bt = [...E.alan.querySelectorAll("[data-v]")];
+      bt.forEach(b => b.onclick = () => {
+        const v = +b.dataset.v; bt.forEach(x => { x.disabled = true; if (+x.dataset.v === K.n) x.classList.add("mavi"); });
+        E.alan.querySelector("#kk").innerHTML = kupSvg(K.hm, true);
+        if (v === K.n) E.yon(`✅ Doğru! ${topla(K.hm)} = ${K.n}`); else { hata++; b.classList.add("yanlis-b"); E.yon(`Sütunları topla: ${topla(K.hm)} = <b>${K.n}</b>. Alttaki küpler görünmese de orada!`); }
+        tur++; sonraki(v === K.n ? 1500 : 3200);
+      });
+      tus = e => { if (e.key === "Escape") return cikis(e); const b = bt.find(x => x.dataset.v === e.key); if (b && !b.disabled) b.click(); };
+    }
+    function sonraki(ms) { E.durum(`${Math.min(tur + 1, TUR)}/${TUR} · Hata ${hata}`); if (tur >= TUR) bekle(ms, () => son(hata === 0 ? 3 : hata <= 2 ? 2 : 1, `${TUR} yapıdan ${TUR - hata} tanesini doğru saydın.`)); else bekle(ms, yeni); }
+    const cikis = tus;
+    yeni();
+  }
+
   // ---------- oyun listesi ----------
   const OYUN = [
     { id: "hafiza", ad: "Hafıza Kartları", ik: "🃏", kim: "kopuk", beceri: "Dikkat ve hafıza", aciklama: "Kartları çevir, aynı iki şekli bul.",
@@ -311,7 +437,19 @@ window.PB = window.PB || {};
         { ad: "Döndür", sekil: ["ok", "dik", "ucgen", "yarim"], enAz: 1, enCok: 3 },
         { ad: "İki yöne döndür", sekil: ["ok", "dik", "kesik", "el", "bayrak"], ters: true, enAz: 1, enCok: 2 },
         { ad: "Döndür ve aynala", sekil: ["el", "bayrak"], ters: true, ayna: true, enAz: 1, enCok: 3 },
-        { ad: "İşaretli parça · zor", sekil: ["el", "bayrak", "kesik"], ters: true, ayna: true, isaret: true, enAz: 2, enCok: 3 }] }
+        { ad: "İşaretli parça · zor", sekil: ["el", "bayrak", "kesik"], ters: true, ayna: true, isaret: true, enAz: 2, enCok: 3 }] },
+    { id: "robot", ad: "Robot Kodlama", ik: "🤖", kim: "kopuk", beceri: "Mantık ve kodlama", aciklama: "Okları sırala, robotu yıldıza götür.",
+      nasil: "Robota yol tarifi verelim! Okları sırayla seç, sonra ▶ Çalıştır'a bas. Robot taşlara çarpmadan sarı yıldıza varmalı. İlk denemede doğru yaparsan 3 yıldız!",
+      oyna: robotOyna, seviyeler: [
+        { ad: "İlk adımlar", n: 4, engel: 0, min: 2, max: 3 }, { ad: "Taşlardan kaç", n: 5, engel: 4, min: 4, max: 5 },
+        { ad: "Dolambaçlı yol", n: 5, engel: 6, min: 5, max: 8, dolambac: true }, { ad: "Önce mor yıldız", n: 5, engel: 4, min: 5, max: 8, ara: true },
+        { ad: "En kısa yol · zor", n: 6, engel: 8, min: 6, max: 9, sinir: true, dolambac: true }] },
+    { id: "kup", ad: "Küp Sayma", ik: "🧊", kim: "maya", beceri: "Uzamsal düşünme", aciklama: "Küpleri say, görünmeyenleri unutma!",
+      nasil: "Küpler üst üste dizilmiş. Bazıları arkada ya da altta kaldığı için görünmüyor ama orada! Havada küp olmaz: üstte bir küp varsa altında da vardır.",
+      oyna: kupOyna, seviyeler: [
+        { ad: "Bir sıra", w: [2, 4], d: 1, max: 3, lo: 2, hi: 7 }, { ad: "İki sıra", w: [2, 3], d: 2, max: 3, lo: 5, hi: 10, gizli: 1 },
+        { ad: "Gizli küpler", w: [3, 3], d: [2, 3], max: 3, lo: 8, hi: 14, gizli: 2 }, { ad: "Büyük yapı · zor", w: [3, 4], d: 3, max: 4, lo: 12, hi: 20, gizli: 3 },
+        { ad: "Hangisi daha çok?", kiyas: true, w: [2, 3], d: 2, max: 3, lo: 5, hi: 11, gizli: 1 }] }
   ];
   // not: "kesik" yalnız ayna yokken ya da işaretliyken kullanılır (işaret parçayı tamamen bakışımsız yapar)
 

@@ -78,7 +78,11 @@ PB.SES = {
   "Kaç tane MOR KALP var?": "y75",
   "Kâğıdı kesikli çizgiden açarsak kaç işaret görürüz?": "y76",
   "Kaç tane MAVİ YILDIZ var?": "y78",
-  "Kaç tane içi BOŞ elmas var?": "y79"
+  "Kaç tane içi BOŞ elmas var?": "y79",
+  "Robot hangi okları izlerse yıldıza ulaşır?": "y80",
+  "Robot bu okları izlerse hangi yıldıza ulaşır?": "y81",
+  "Kaç küp var? Görünmeyen küpleri de say!": "y82",
+  "Yukarıdaki sayı kadar küpten oluşan hangisi?": "y83"
 };
 // Ekran yazım düzeltmesi: "MAVI"/"YEŞIL" (noktasız) → "MAVİ"/"YEŞİL"; sorular yüklendikten sonra uygulanır
 (PB.SORULAR || []).forEach(q => { q.yon = q.yon.replace(/MAVI\b/g, "MAVİ").replace(/YEŞIL\b/g, "YEŞİL"); });
