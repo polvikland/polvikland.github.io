@@ -16,7 +16,11 @@ window.PB = window.PB || {};
     yarim: c => `<path d="M10,70 A40,40 0 0 1 90,70 Z" ${c}/>`,
     dik: c => `<polygon points="12,12 88,88 12,88" ${c}/>`,
     el: c => `<polygon points="22,8 46,8 46,64 82,64 82,90 22,90" ${c}/>`,
-    bayrak: c => `<rect x="20" y="8" width="10" height="86" rx="3" ${c}/><polygon points="30,10 86,28 30,48" ${c}/>`
+    bayrak: c => `<rect x="20" y="8" width="10" height="86" rx="3" ${c}/><polygon points="30,10 86,28 30,48" ${c}/>`,
+    // katlanmış kâğıt: sol yarı + kesikli katlama çizgisi (90 ile üst yarı olur)
+    yarikare: c => `<rect x="50" y="12" width="38" height="76" fill="none" stroke="#c9d3e6" stroke-width="3" stroke-dasharray="4 5"/><rect x="12" y="12" width="38" height="76" rx="3" ${c}/><line x1="50" y1="5" x2="50" y2="95" stroke="#fff" stroke-width="9"/><line x1="50" y1="5" x2="50" y2="95" stroke="#5a6788" stroke-width="4" stroke-dasharray="7 5"/>`,
+    // sağ üst köşesi eksik kare (eksik parça = dik.180)
+    kesik: c => `<polygon points="12,12 50,12 88,50 88,88 12,88" ${c}/>`
   };
   const ZAR = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[28, 28], [50, 50], [72, 72]], 4: [[30, 30], [70, 30], [30, 70], [70, 70]],
     5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]], 6: [[30, 26], [70, 26], [30, 50], [70, 50], [30, 74], [70, 74]] };
