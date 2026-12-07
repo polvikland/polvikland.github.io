@@ -21,6 +21,8 @@ window.PB = window.PB || {};
   const ZAR = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[28, 28], [50, 50], [72, 72]], 4: [[30, 30], [70, 30], [30, 70], [70, 70]],
     5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]], 6: [[30, 26], [70, 26], [30, 50], [70, 50], [30, 74], [70, 74]] };
 
+  // köşe ekleri (küçük işaretler için): sol üst, sağ üst, sol alt, sağ alt
+  const KOSE = { ul: [-18, -18], ur: [18, -18], dl: [-18, 18], dr: [18, 18] };
   function coz(t) {
     const p = t.split("."), ad = p[0], renk = p[1];
     const o = { ad, renk, derece: 0, ayna: false, boy: 1, bos: false };
@@ -32,8 +34,10 @@ window.PB = window.PB || {};
       else if (m === "k") o.boy = 0.62;
       else if (m === "kk") o.boy = 0.42;
       else if (m === "c") o.bos = true;
+      else if (KOSE[m]) o.kose = KOSE[m];
       else throw new Error("Bilinmeyen ek: " + t);
     });
+    if (o.kose && o.boy === 0.42) o.boy = 0.34;   // köşe işaretleri birbirine değmesin
     return o;
   }
   function tek(t) {
@@ -47,6 +51,7 @@ window.PB = window.PB || {};
       ic = YOL[o.ad](c);
     }
     const tr = [];
+    if (o.kose) tr.push(`translate(${o.kose[0]} ${o.kose[1]})`);
     if (o.derece) tr.push(`rotate(${o.derece} 50 50)`);
     if (o.ayna) tr.push("translate(100 0) scale(-1 1)");
     if (o.boy !== 1) tr.push(`translate(50 50) scale(${o.boy}) translate(-50 -50)`);
@@ -67,11 +72,20 @@ window.PB = window.PB || {};
     return `<svg class="${sinif || ""}" viewBox="-6 -6 ${h.w + 12} 112" role="img" aria-hidden="true">${h.svg}</svg>`;
   }
   // satırlar: [[öğe…]…]; öğe = belirteç ya da {yazi:"→"}
-  function sahne(satirlar, olcek) {
+  function sahne(satirlar, olcek, izgara) {
     const ARA = 26, SATIR = 30;
+    // ızgara (tablo): her sütunun genişliği o sütundaki en geniş hücre; hücreler sütunda ortalanır
+    const genis = oge => typeof oge === "object" ? 44 : hucre(oge).w;
+    const sutun = [];
+    if (izgara) satirlar.forEach(s => s.forEach((oge, j) => { sutun[j] = Math.max(sutun[j] || 0, genis(oge)); }));
     const cizilmis = satirlar.map(s => {
       let x = 0; const parcalar = [];
-      s.forEach(oge => {
+      s.forEach((oge, j) => {
+        if (izgara) {
+          const w = genis(oge), h = typeof oge === "object" ? null : hucre(oge), x0 = x + (sutun[j] - w) / 2;
+          parcalar.push(h ? `<g transform="translate(${x0} 0)"${h.yuva ? ' class="yuva" data-yuva="1"' : ""}>${h.svg}</g>` : `<text x="${x0 + 22}" y="66" text-anchor="middle" font-size="50" font-weight="800" fill="#7a86a8">${oge.yazi}</text>`);
+          x += sutun[j] + ARA; return;
+        }
         if (typeof oge === "object") { parcalar.push(`<text x="${x + 22}" y="66" text-anchor="middle" font-size="50" font-weight="800" fill="#7a86a8">${oge.yazi}</text>`); x += 44 + ARA; return; }
         const h = hucre(oge);
         parcalar.push(`<g transform="translate(${x} 0)"${h.yuva ? ' class="yuva" data-yuva="1"' : ""}>${h.svg}</g>`); x += h.w + ARA;

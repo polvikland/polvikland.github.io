@@ -117,9 +117,13 @@
     baslat({ tur: "gunluk", kaynak: g.id, ad: g.ad, sorular: g.sorular.slice() });
   }
   function testlerEkrani() {
-    const havuz = b => PB.SORULAR.filter(s => s.b === b && s.id.startsWith("S" + V.sinif + "-") && !s.id.includes("-DNM-"));
+    const tum = () => PB.SORULAR.filter(s => s.id.startsWith("S" + V.sinif + "-") && !s.id.includes("-DNM-"));
+    const zorHavuz = () => tum().filter(s => s.z === 3);
+    const havuz = b => b === "zor" ? zorHavuz() : tum().filter(s => s.b === b);
     app.innerHTML = ust("Konu Testleri", "ana") + `<div class="kaydir"><div class="ic">
       <p>Bir beceri seç, sonra soru sayısını seç. Her sorudan sonra doğru cevap ve açıklaması görünür.</p>
+      <div class="kartb buyuk" style="margin-bottom:16px"><span class="ik">⭐</span><b>Zor Sorular Meydan Okuması</b><span>Bütün becerilerden yalnız zor sorular · ${zorHavuz().length} soru hazır</span><div class="satir" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">`
+        + [10, 15, 20].map(m => `<button class="btn${m > zorHavuz().length ? " ikincil" : " mavi"}" data-b="zor" data-n="${m}" ${m > zorHavuz().length ? "disabled" : ""}>${m}</button>`).join("") + `</div></div>
       <div class="izgara">${Object.entries(BECERI).map(([k, b]) => { const n = havuz(k).length;
         return `<div class="kartb"><span class="ik">${b.ik}</span><b>${b.ad}</b><span>${n} soru hazır</span><div class="satir" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">`
           + [10, 15, 20].map(m => `<button class="btn${m > n ? " ikincil" : ""}" data-b="${k}" data-n="${m}" ${m > n ? "disabled" : ""}>${m}</button>`).join("")
@@ -131,7 +135,7 @@
       // önce en az çözülenler (sıra sabit, rastgele yok)
       const say = {}; V.oturumlar.forEach(o => o.cevaplar.forEach(c => { say[c.soru] = (say[c.soru] || 0) + 1; }));
       const h = havuz(bt.dataset.b).map((s, i) => ({ s, i })).sort((x, y) => (say[x.s.id] || 0) - (say[y.s.id] || 0) || x.i - y.i).slice(0, +bt.dataset.n).sort((x, y) => x.i - y.i);
-      const ac = () => baslat({ tur: "test", kaynak: "test-" + bt.dataset.b, ad: BECERI[bt.dataset.b].ad + " testi", sorular: h.map(x => x.s.id) });
+      const ac = () => baslat({ tur: "test", kaynak: "test-" + bt.dataset.b, ad: bt.dataset.b === "zor" ? "Zor Sorular" : BECERI[bt.dataset.b].ad + " testi", sorular: h.map(x => x.s.id) });
       if (V.aktif) onay("Yarım kalan çalışman silinip yeni test başlasın mı?", "Başlat", () => { V.aktif = null; ac(); }); else ac();
     });
   }
@@ -185,7 +189,7 @@
   function gorselSatirlar(q) {
     const g = q.g;
     switch (q.tip) {
-      case "dizi": return [g];
+      case "dizi": case "grup": return [g];
       case "tablo": { const r = []; for (let i = 0; i < g.length; i += q.k) r.push(g.slice(i, i + q.k)); return r; }
       case "benzet": return [[g[0], { yazi: "→" }, g[1]], [g[2], { yazi: "→" }, g[3]]];
       case "parca": return [[g[0], { yazi: "+" }, g[1], { yazi: "=" }, "?"]];
@@ -194,6 +198,7 @@
     }
   }
   const yuvali = q => ["dizi", "tablo", "benzet", "parca"].includes(q.tip);
+  const sahneCiz = q => SK.sahne(gorselSatirlar(q), 1, q.tip === "tablo" || q.tip === "say");
 
   function soruEkrani() {
     O = V.aktif; if (!O) return anaEkran();
@@ -222,9 +227,9 @@
       </footer></div>`;
     // görsel
     const gor = app.querySelector("#gorsel");
-    const ciz = () => { if (q.tip !== "farkli") gor.innerHTML = SK.sahne(gorselSatirlar(q)); secimiYuvayaKoy(); };
+    const ciz = () => { if (q.tip !== "farkli") gor.innerHTML = sahneCiz(q); secimiYuvayaKoy(); };
     if ((q.tip === "hafiza" || q.tip === "hafizaYok") && !(kilitli || (deneme && c.gordu))) {
-      gor.innerHTML = SK.sahne(gorselSatirlar(q));
+      gor.innerHTML = sahneCiz(q);
       app.querySelector("#secenekler").classList.add("gizli");
       const bilgiE = document.createElement("div"); bilgiE.className = "geri-sayim"; bilgiE.style.cssText = "position:absolute;bottom:8px;left:0;right:0";
       gor.appendChild(bilgiE);
@@ -255,8 +260,8 @@
         const a = app.querySelector("#aciklama"); a.classList.add("acik"); a.classList.toggle("yanlis", !c.dogru);
         a.innerHTML = (c.dogru ? "<b>✅ Doğru!</b> " : `<b>Doğru cevap ${HARF[q.a]}.</b> `) + esc(q.ac);
       }
-      if (q.tip !== "farkli" && !(q.tip === "hafiza" || q.tip === "hafizaYok")) { gor.innerHTML = SK.sahne(gorselSatirlar(q)); secimiYuvayaKoy(); }
-      else if ((q.tip === "hafiza" || q.tip === "hafizaYok") && kilitliSimdi()) { gor.classList.remove("gizli-gorsel"); gor.innerHTML = SK.sahne(gorselSatirlar(q)); }
+      if (q.tip !== "farkli" && !(q.tip === "hafiza" || q.tip === "hafizaYok")) { gor.innerHTML = sahneCiz(q); secimiYuvayaKoy(); }
+      else if ((q.tip === "hafiza" || q.tip === "hafizaYok") && kilitliSimdi()) { gor.classList.remove("gizli-gorsel"); gor.innerHTML = sahneCiz(q); }
     }
     const kilitliSimdi = () => !deneme && c.secilen != null;
     function sec(i) {
@@ -283,7 +288,7 @@
     const nu = app.querySelector("#numaralar"); if (nu) nu.onclick = numaralar;
     const bu = app.querySelector("#buyut"); if (bu) bu.onclick = () => {
       if ((q.tip === "hafiza" || q.tip === "hafizaYok") && !kilitliSimdi() && c.gordu) return;
-      const k = perde(`<div class="pencere buyutec"><div class="satir" style="margin:0 0 10px"><b style="flex:1;font-size:20px">${esc(q.yon)}</b><button class="btn ikincil" style="flex:0 0 auto" id="kapat">Kapat ✕</button></div>${SK.sahne(gorselSatirlar(q))}</div>`);
+      const k = perde(`<div class="pencere buyutec"><div class="satir" style="margin:0 0 10px"><b style="flex:1;font-size:20px">${esc(q.yon)}</b><button class="btn ikincil" style="flex:0 0 auto" id="kapat">Kapat ✕</button></div>${sahneCiz(q)}</div>`);
       k.querySelector("#kapat").onclick = perdeKapat;
     };
     if (!tik) sayacBaslat(); else soruBas = performance.now();
@@ -366,7 +371,7 @@
       ${k.yarida && k.yarida.length ? `<p class="not">Çalışma ${k.yarida.length} kez yarıda bırakılıp devam edildi (sayfa kapalıyken geçen süre sayılmadı).</p>` : ""}
       <h2>Beceriler</h2>${cubuklar(oz.beceri)}
       ${yanlislar.length ? `<h2>Yanlış ve boş soruların açıklamaları</h2><div class="inceleme">${yanlislar.map(c => { const q = SORU[c.soru];
-        return `<div class="inc"><div><b>Soru ${k.cevaplar.indexOf(c) + 1} · ${esc(q.yon)}</b>${q.tip !== "farkli" ? SK.sahne(gorselSatirlar(q)) : ""}<p>${c.secilen == null ? "Boş bırakıldı. " : `Senin cevabın ${HARF[c.secilen]}. `}<b>Doğru cevap ${HARF[q.a]}.</b> ${esc(q.ac)}</p></div><div class="dogru-sik">${SK.svg(q.o[q.a])}</div></div>`; }).join("")}</div>` : "<h2>Hiç yanlış yok! 🎉</h2>"}
+        return `<div class="inc"><div><b>Soru ${k.cevaplar.indexOf(c) + 1} · ${esc(q.yon)}</b>${q.tip !== "farkli" ? sahneCiz(q) : ""}<p>${c.secilen == null ? "Boş bırakıldı. " : `Senin cevabın ${HARF[c.secilen]}. `}<b>Doğru cevap ${HARF[q.a]}.</b> ${esc(q.ac)}</p></div><div class="dogru-sik">${SK.svg(q.o[q.a])}</div></div>`; }).join("")}</div>` : "<h2>Hiç yanlış yok! 🎉</h2>"}
       <div class="satir" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn" data-git="ana">Ana sayfa</button><button class="btn ikincil" data-git="rapor">Veli raporu</button></div>
     </div></div>`;
     baglaGit();
