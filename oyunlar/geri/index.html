@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1b2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Geri Dönüyoruz">
+<meta name="description" content="Polvikland · Köpük'le eldeli çıkarma: birlikleri bul, parçala, 10'a geri dön, kalanı çıkar!">
+<title>Polvikland · Köprüden Geri Dönüyoruz</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="gorsel/simge_192.png">
+<link rel="apple-touch-icon" href="gorsel/simge_192.png">
+<link rel="stylesheet" href="css/oyun.css">
+<link rel="stylesheet" href="css/gecis.css">
+<link rel="stylesheet" href="css/geri.css">
+</head>
+<body>
+<!-- Polvikland · Köprüden Geri Dönüyoruz v001 (07.12.2026) – Kitap 2 Tema 4f (s.72–83) eldeli çıkarma oyunu. İnternet, hesap ve kişisel veri gerekmez. -->
+<div id="kap"><div id="sahne">
+  <img id="gol" alt="">
+  <div id="ortu"></div>
+
+  <div id="ust" class="gizli">
+    <div id="yapraklar" aria-label="İlerleme"></div>
+    <div id="soru" aria-live="polite"></div>
+  </div>
+  <div id="kose">
+    <button class="yuvarlak" id="btnCik" aria-label="Oyunlara dön" title="Oyunlara dön (Esc)">🏠</button>
+    <button class="yuvarlak" id="btnMenu" aria-label="Seviyeler" title="Seviyeler">☰</button>
+    <button class="yuvarlak" id="btnSes" aria-label="Sesi aç/kapat" title="Ses">🔊</button>
+    <button class="yuvarlak" id="btnTam" aria-label="Tam ekran" title="Tam ekran">⛶</button>
+  </div>
+
+  <div id="pano" class="gizli">
+    <div id="serit"></div><div id="sure" class="gizli"></div>
+    <div id="gorsel"></div>
+    <div id="denklem" aria-live="polite"></div>
+  </div>
+  <div id="sayilar" class="gizli"></div>
+  <button class="yuvarlak buyuk-yuvarlak gizli" id="ipucu" aria-label="İpucu" title="İpucu">?</button>
+
+  <div id="kopuk" role="img" aria-label="Köpük"></div>
+  <div id="balon" role="status"></div>
+
+  <div class="perde" id="giris">
+    <div class="perde-kopru" aria-hidden="true"><span class="uc mavi">10</span><span class="tabela">↩</span><span class="uc turuncu">4</span></div>
+    <h1>Köprüden Geri Dönüyoruz</h1>
+    <p>Birlikleri bul, sayıyı parçala,<br>10'a geri dön, kalanı çıkar!</p>
+    <button class="buyuk" id="basla">Başla!</button>
+    <div class="alt-not">Polvikland · 1. Sınıf 2. Kitap · Eldeli Çıkarma · reklam yok · hesap yok</div>
+  </div>
+  <div class="perde gizli" id="seviyeler">
+    <h2>Bir seviye seç</h2>
+    <div id="kartlar"></div>
+  </div>
+  <div class="perde gizli" id="bitis">
+    <img src="gorsel/kopuk.png" alt="" class="perde-kopuk">
+    <h1 id="bitisBaslik">Aferin!</h1>
+    <div id="yildizlar"></div>
+    <p id="bitisMetin"></p>
+    <div class="satir">
+      <button class="buyuk ikincil" id="btnOyunlar">🏠 Oyunlar</button>
+      <button class="buyuk ikincil" id="btnSeviyeler">Seviyeler</button>
+      <button class="buyuk" id="btnSonraki">Sonraki seviye</button>
+    </div>
+  </div>
+</div></div>
+
+<div id="cevir" class="gizli">
+  <div class="cevir-ikon">📱↻</div>
+  <p>Daha büyük oynamak için<br>telefonunu <b>yan çevir</b>.</p>
+  <button class="buyuk" id="btnDikey">Böyle devam et</button>
+</div>
+
+<script src="js/ayarlar.js"></script>
+<script src="js/kayit.js"></script>
+<script src="js/uyelik.js"></script>
+<script src="js/ses.js"></script>
+<script src="js/agiz_hece_v2.js"></script><script src="js/agiz_elma_v2.js"></script><script src="js/agiz_geri_v1.js"></script>
+<script src="js/kopuk.js"></script>
+<script src="js/oyun.js"></script>
+</body>
+</html>
