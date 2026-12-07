@@ -1,4 +1,6 @@
-# Polvikland BİLSEM v001 (07.12.2026) – A1 önizleme
+# Polvikland BİLSEM v002 (07.12.2026) – 1.–2. hafta + Zor Sorular
+- v002: 2. hafta (71 soru, her gün 6 zor) · Konu Testleri'nde 'Zor Sorular Meydan Okuması' · köşe işaretleri (ul/ur/dl/dr) · yeni tip grup · tablo ızgara hizası · dosyalara ?v=2 (önbellek)
+
 Plan: `15_BILSEM\00_BILSEM_PLAN_v002.md` (3 aylık program, 1. sınıf, günde 30 dk – kullanıcı seçti).
 - Dosyalar: index.html · css/bilsem.css · js/sekil.js (SVG şekil çizici) · js/sorular_s1_h01.js (1. hafta, 71 özgün soru) · js/uygulama.js
 - Bölümler: sınıf seçimi → ana ekran (Bugünün görevi, 12 haftalık yol haritası, Zekâ Oyunları [yakında], Konu Testleri, Denemeler) → soru ekranı → sonuç → veli raporu (📊).
