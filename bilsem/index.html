@@ -9,7 +9,7 @@
 <title>Polvikland · BİLSEM'e Hazırlık</title>
 <link rel="icon" href="gorsel/simge_192.png">
 <link rel="apple-touch-icon" href="gorsel/simge_192.png">
-<link rel="stylesheet" href="css/bilsem.css?v=8">
+<link rel="stylesheet" href="css/bilsem.css?v=9">
 <style>
   .kapi { max-width: 520px; margin: 8vh auto 0; padding: 0 18px; text-align: center; }
   .kapi img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: var(--golge); }
@@ -22,7 +22,7 @@
 </style>
 </head>
 <body>
-<!-- Polvikland BİLSEM v008 (08.12.2026). İçerik şifreli (icerik.bin); kurs kodu olmadan açılmaz. Kod yalnız bu cihazda hatırlanır; hiçbir yere gönderilmez. -->
+<!-- Polvikland BİLSEM v009 (08.12.2026). İçerik ve sesler şifreli (icerik.bin, ses/*.pvs); kurs kodu olmadan açılmaz. Kod yalnız bu cihazda hatırlanır; hiçbir yere gönderilmez. -->
 <div id="app"><div class="kapi">
   <img src="gorsel/kopuk.jpg" alt="Köpük">
   <h1>BİLSEM'e Hazırlık</h1>
@@ -37,7 +37,7 @@
   var ANAHTAR = "pv_bilsem_kod";
   var temiz = function (k) { return (k || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); };
   var veri = null;
-  function getir() { if (!veri) veri = fetch("icerik.bin?v=8", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("ag"); return r.arrayBuffer(); }); return veri; }
+  function getir() { if (!veri) veri = fetch("icerik.bin?v=9", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("ag"); return r.arrayBuffer(); }); return veri; }
   async function ac(kod) {
     var b = new Uint8Array(await getir());
     if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== "PVB1") throw new Error("bicim");
@@ -47,6 +47,16 @@
     var duz;
     try { duz = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-CBC", iv: iv }, key, sif)); } catch (e) { return false; }
     if (duz.slice(0, 5) !== "PVOK\n") return false;
+    window.PB = window.PB || {};
+    PB.sesYap = function (yol) {
+      var a = new Audio(), dur = false, oynat = a.play.bind(a), durdur = a.pause.bind(a);
+      a.pause = function () { dur = true; durdur(); };
+      a.play = function () { dur = false; return a.src ? oynat() : Promise.resolve(); };
+      fetch(yol + ".pvs?v=1").then(function (r) { if (!r.ok) throw new Error("ses"); return r.arrayBuffer(); }).then(function (buf) {
+        var s = new Uint8Array(buf); return crypto.subtle.decrypt({ name: "AES-CBC", iv: s.slice(4, 20) }, key, s.slice(20));
+      }).then(function (m) { a.src = URL.createObjectURL(new Blob([m], { type: "audio/mpeg" })); if (!dur) oynat().catch(function () {}); }).catch(function () {});
+      return a;
+    };
     document.getElementById("app").innerHTML = "";
     var s = document.createElement("script");
     s.src = URL.createObjectURL(new Blob([duz.slice(5)], { type: "text/javascript" }));
