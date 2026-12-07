@@ -1,0 +1,73 @@
+/* Polvikland · Köprüden Geçiyoruz v001 ekleri (oyun.css'in üstüne). Kitap renkleri: MAVİ = büyük sayı, TURUNCU = gelen sayı / kanka. */
+#pano { top: 136px; height: 610px; }
+#gorsel { top: 84px; height: 380px; gap: 40px; }
+#denklem { bottom: 18px; font-size: 92px; }
+#denklem .kutu { min-width: 120px; height: 104px; line-height: 92px; }
+.kutu.altin { color: #b8860b; border-color: #f0a915; background: #fff7d1; }
+.mavi-y { color: #2a6fe0; } .turuncu-y { color: #e8780f; }
+#sayilar { top: 776px; }
+/* balon şeridi kapatmasın: köprünün kemeri altında, ağacın solunda */
+#balon { left: 760px; top: 532px; max-width: 820px; min-width: 360px; font-size: 38px; padding: 12px 28px; }
+.perde ~ #balon, #balon.ust { top: 150px; left: 50%; }
+
+/* adım şeridi (sabit sıra) */
+#serit { position: absolute; left: 22px; right: 22px; top: 18px; display: flex; gap: 8px; }
+.adim { flex: 1; text-align: center; white-space: nowrap; font-size: 24px; font-weight: 900; padding: 10px 6px; border-radius: 22px;
+  background: #ece8f8; color: #7a7f99; transition: transform .2s, background .2s; }
+.adim.aktif { background: #8b5cf6; color: #fff; transform: scale(1.06); box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+.adim.bitti { background: #d4f2da; color: #2e7d3a; }
+.adim.pasif { opacity: .35; }
+.t-zihin #serit { display: none; }
+
+/* işlemdeki sayılar (① büyük sayıya dokun) */
+.op { width: 140px; height: 124px; border-radius: 26px; border: 6px solid #8b5cf6; background: #fff; color: #23304f; font-size: 92px; font-weight: 900;
+  vertical-align: middle; padding: 0; box-shadow: 0 6px 0 rgba(0,0,0,.18); }
+.op:active { transform: translateY(4px); }
+.op.mavi { background: #2a6fe0; border-color: #2a6fe0; color: #fff; }
+.op.turuncu { background: #f09a1a; border-color: #f09a1a; color: #fff; }
+.op[disabled] { cursor: default; }
+
+/* köprü: tabela + 10 taş + tahta + kemer + kristaller */
+.kopru-alan { position: relative; width: 820px; height: 370px; flex: none; }
+.kemer10 { position: absolute; left: 0; top: 30px; width: 820px; height: 330px; }
+.tabela10 { position: absolute; left: 50%; top: 0; transform: translateX(-50%); background: #fff; border: 6px solid #13879a; border-radius: 18px;
+  color: #13879a; font-size: 50px; font-weight: 900; padding: 0 22px; line-height: 62px; z-index: 2; }
+.tahta { position: absolute; left: 34px; top: 156px; width: 752px; height: 26px; border-radius: 10px; background: #a86b33; box-shadow: inset 0 -6px 0 #7d4c22; }
+.taslar { position: absolute; left: 48px; top: 84px; display: flex; gap: 8px; border-radius: 40px; }
+.tas { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.75); border: 4px dashed #a9b8d8; }
+.tas.mavi { background: radial-gradient(circle at 35% 30%, #a8d0ff, #2a6fe0 60%, #17449a); border: 4px solid #fff; }
+.tas.turuncu { background: radial-gradient(circle at 35% 30%, #ffe0a6, #f09a1a 60%, #b8620a); border: 4px solid #fff; }
+.tas.belir { animation: belir .35s ease-out; }
+.kristaller { position: absolute; left: 0; right: 0; top: 232px; display: flex; justify-content: center; gap: 12px; cursor: pointer; padding: 10px; border-radius: 30px; }
+.kristal { width: 50px; height: 50px; transform: rotate(45deg); border-radius: 10px; background: linear-gradient(135deg, #ffd08a, #f09a1a 55%, #c4660a);
+  border: 3px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,.2); transition: transform .5s ease-in, opacity .5s ease-in; animation: belir .3s ease-out; }
+.kristal.kanka-grup { box-shadow: 0 0 0 6px #ffd75a, 0 4px 8px rgba(0,0,0,.2); }
+.kristal.kalan-grup { filter: saturate(.85); }
+.kristal.ayrik { margin-left: 46px; }
+.kristal.gitti { transform: translateY(-160px) rotate(45deg) scale(.4); opacity: 0; }
+
+/* sayı ağacı (küçük sayı = kanka + kalan) */
+.agac { position: relative; width: 380px; height: 330px; flex: none; }
+.agac-kok { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 120px; height: 120px; border-radius: 50%; color: #fff; font-size: 76px; font-weight: 900;
+  background: radial-gradient(circle at 35% 30%, #ffd08a, #f09a1a 60%, #c4660a); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 12px rgba(0,0,0,.2); }
+.agac-dal { position: absolute; left: 0; top: 112px; width: 380px; height: 110px; }
+.agac-yap { position: absolute; left: 0; right: 0; top: 206px; display: flex; justify-content: space-between; padding: 0 12px; }
+.agac-yap > div { display: flex; flex-direction: column; align-items: center; }
+.agac-yap .kutu { min-width: 116px; height: 100px; line-height: 88px; font-size: 72px; font-weight: 900; }
+.agac-yap .kutu.turuncu-k { color: #e8780f; }
+.agac-yap small { font-size: 28px; font-weight: 800; color: #6a7390; }
+
+.odak { animation: odak 1.4s ease-in-out 2; }
+@keyframes odak { 0%, 100% { box-shadow: 0 0 0 0 rgba(139,92,246,0); } 50% { box-shadow: 0 0 0 12px rgba(139,92,246,.45); } }
+.agac.odak, .taslar.odak, .kristaller.odak { border-radius: 30px; }
+.ornek-cip { position: absolute; left: 10px; top: -6px; background: #e8780f; color: #fff; font-size: 30px; font-weight: 900; padding: 6px 20px; border-radius: 20px; }
+.buyuk.gonder { font-size: 54px; padding: 20px 64px; background: linear-gradient(#ffc36b, #e8780f); }
+.zihin-not { text-align: center; line-height: 1.3; }
+.zihin-not small { font-size: 34px; color: #6a7390; }
+
+/* giriş */
+.perde-kopru .uc.mavi { background: #2a6fe0; } .perde-kopru .uc.turuncu { background: #f09a1a; }
+@media (prefers-reduced-motion: reduce) { .odak, .tas.belir, .kristal { animation: none; } .kristal { transition: none; } }
+.agac { transition: opacity .4s; } .agac.saklı { opacity: 0; }
+#yapraklar.cok { flex-wrap: wrap; width: 250px; gap: 6px; top: 30px; } #yapraklar.cok .yaprak { width: 24px; height: 24px; border-width: 2px; }
+#kose { z-index: 11; } #bitis .satir { gap: 28px; } #bitis .buyuk { font-size: 52px; padding: 22px 50px; }
