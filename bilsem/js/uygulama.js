@@ -79,7 +79,7 @@
       </div>
       <h2>Bölümler</h2>
       <div class="izgara">
-        <button class="kartb kilit" disabled><span class="ik">🎮</span><b>Zekâ Oyunları</b><span>Köpük, Maya ve Polvik ile · yakında</span></button>
+        <button class="kartb" data-git="oyunlar"><span class="ik">🎮</span><b>Zekâ Oyunları</b><span>Köpük, Maya ve Polvik ile · 5 oyun · seviyeler ve yıldızlar</span></button>
         <button class="kartb" data-git="testler"><span class="ik">📝</span><b>Konu Testleri</b><span>5 beceri · 10, 15 ya da 20 soru · açıklamalı</span></button>
         <button class="kartb" data-git="denemeler"><span class="ik">🏁</span><b>BİLSEM Denemeleri</b><span>Süreli · soru numaraları · sonuç raporu</span></button>
       </div>
@@ -387,6 +387,7 @@
         <div class="sayi-kart"><b>${st.dk}</b><span>Toplam dakika</span></div><div class="sayi-kart"><b>🔥 ${st.seri}</b><span>Gün serisi</span></div></div>
       <h2>Beceri başarısı</h2>${Object.keys(top).length ? cubuklar(top) : "<p>Henüz çalışma yok.</p>"}
       <h2>Denemeler</h2>${denemeler.length ? `<table class="liste"><tr><th>Tarih</th><th>Deneme</th><th>D / Y / B</th><th>Oran</th><th>Süre</th></tr>${denemeler.map(o => `<tr><td>${o.tarih}</td><td>${esc(o.ad)}</td><td>${o.ozet.dogru} / ${o.ozet.yanlis} / ${o.ozet.bos}</td><td>%${o.ozet.oran}</td><td>${dkSn(o.sureMs)}</td></tr>`).join("")}</table>` : "<p>Henüz deneme yok.</p>"}
+      ${PB.Oyunlar ? `<h2>Zekâ oyunları</h2><table class="liste"><tr><th>Oyun</th><th>Açılan seviye</th><th>Yıldız</th><th>Oynama</th><th>Son</th></tr>${PB.Oyunlar.ozet().map(g => `<tr><td>${g.ik} ${esc(g.ad)}</td><td>${g.acik} / ${g.seviye}</td><td>⭐ ${g.yildiz} / ${g.seviye * 3}</td><td>${g.oynama}</td><td>${g.son || "–"}</td></tr>`).join("")}</table>` : ""}
       <h2>Son çalışmalar</h2>${V.oturumlar.length ? `<table class="liste"><tr><th>Tarih</th><th>Çalışma</th><th>Doğru</th><th>Oran</th></tr>${V.oturumlar.slice(-10).reverse().map(o => `<tr><td>${o.tarih}</td><td>${esc(o.ad)}</td><td>${o.ozet.dogru}/${o.ozet.toplam}</td><td>%${o.ozet.oran}</td></tr>`).join("")}</table>` : "<p>Henüz çalışma yok.</p>"}
       <p class="not" style="margin-top:20px">Bu veriler yalnız bu cihazda saklanır, hiçbir yere gönderilmez. <button class="btn ikincil" style="min-height:36px;padding:0 12px;font-size:14px" id="verisil">Tüm verileri sil</button></p>
     </div></div>`;
@@ -401,7 +402,11 @@
     const k = perde(`<div class="pencere" role="alertdialog"><p style="font-size:20px;font-weight:700">${esc(metin)}</p><div class="satir"><button class="btn" id="tamam">Tamam</button></div></div>`, !fn);
     k.querySelector("#tamam").onclick = () => { perdeKapat(); if (fn) fn(); };
   }
-  const GIT = { ana: () => { sayacDur(); O = null; klavye = null; anaEkran(); }, program: programEkrani, testler: testlerEkrani, denemeler: denemelerEkrani, rapor: () => { if (O) { soruSuresiEkle(); sayacDur(); O = null; klavye = null; } raporEkrani(); } };
+  const oyunDur = () => { if (PB.Oyunlar) PB.Oyunlar.dur(); };
+  const GIT = { ana: () => { oyunDur(); sayacDur(); O = null; klavye = null; anaEkran(); }, program: programEkrani, testler: testlerEkrani, denemeler: denemelerEkrani,
+    oyunlar: () => PB.Oyunlar.menu(),
+    rapor: () => { oyunDur(); if (O) { soruSuresiEkle(); sayacDur(); O = null; klavye = null; } raporEkrani(); } };
+  if (PB.Oyunlar) PB.Oyunlar.bagla({ app, ust, baglaGit, V: () => V, kaydet });
 
   // doğrulama (geliştirme): her soru çizilebilmeli, şıklar tekrarsız, cevap aralıkta
   (function dogrula() {
