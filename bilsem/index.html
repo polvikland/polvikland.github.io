@@ -37,7 +37,7 @@
   var ANAHTAR = "pv_bilsem_kod";
   var temiz = function (k) { return (k || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); };
   var veri = null;
-  function getir() { if (!veri) veri = fetch("icerik.bin?v=12", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("ag"); return r.arrayBuffer(); }); return veri; }
+  function getir() { if (!veri) veri = fetch("icerik.bin?v=13", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("ag"); return r.arrayBuffer(); }); return veri; }
   async function ac(kod) {
     var b = new Uint8Array(await getir());
     if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== "PVB1") throw new Error("bicim");
