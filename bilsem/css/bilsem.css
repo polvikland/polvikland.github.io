@@ -209,3 +209,29 @@ table.liste th, table.liste td { padding: 10px; text-align: left; border-bottom:
 .ses-b { flex: 0 0 auto; min-width: 48px; height: 48px; border-radius: 50%; background: var(--gunes); box-shadow: 0 3px 0 #d9a100; font-size: 22px; margin-left: auto; }
 .ses-b:active { transform: translateY(2px); box-shadow: none; }
 .ses-b:focus-visible { outline: 4px solid var(--mavi); outline-offset: 2px; }
+
+/* ---------- Robot Kodlama + Küp Sayma (v006) ---------- */
+.robot-kap { display: flex; gap: clamp(12px, 3vw, 32px); align-items: center; justify-content: center; flex-wrap: wrap; width: 100%; }
+.robot-tahta { width: min(46vw, calc(100dvh - 210px), 460px); aspect-ratio: 1; background: #fff; border-radius: 22px; box-shadow: var(--golge); }
+.rob-ic.salla { animation: salla .3s 3; }
+.robot-sag { display: flex; flex-direction: column; gap: 12px; align-items: center; min-width: 0; max-width: 420px; }
+.program { display: flex; flex-wrap: wrap; gap: 6px; min-height: 56px; background: #fff; border-radius: 16px; padding: 8px; box-shadow: var(--golge); width: 100%; align-items: center; }
+.pk { width: 40px; height: 40px; border-radius: 10px; background: var(--mavi); color: #fff; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.pk.bos { background: #eef3fb; color: #9aa6c0; border: 2px dashed #b9c7df; }
+.pk.aktif { background: var(--gunes); color: var(--lacivert); transform: scale(1.12); }
+.program .sinir { margin-left: auto; font-weight: 800; color: #5a6688; }
+.ok-dugmeler { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 64px); gap: 8px; }
+.okb { min-height: 0; padding: 0; font-size: 34px; }
+.ok-U { grid-column: 2; grid-row: 1; } .ok-L { grid-column: 1; grid-row: 2; } .ok-D { grid-column: 2; grid-row: 2; } .ok-R { grid-column: 3; grid-row: 2; }
+.kup-tek { display: flex; gap: clamp(12px, 3vw, 32px); align-items: center; justify-content: center; flex-wrap: wrap; }
+.kup-kutu { background: #fff; border-radius: 22px; box-shadow: var(--golge); border: 4px solid #d6e0f0; padding: 10px; position: relative; }
+.kup-kutu svg { width: 100%; height: 100%; display: block; }
+.kup-kutu.buyuk { width: min(50vw, calc(100dvh - 220px), 440px); aspect-ratio: 1; }
+.kup-kiyas { display: flex; gap: clamp(12px, 3vw, 32px); justify-content: center; flex-wrap: wrap; }
+.kup-kiyas .kup-kutu { width: min(42vw, calc(100dvh - 220px), 380px); aspect-ratio: 1; }
+.kup-kutu.iyi { border-color: var(--yesil); background: #e6f8ea; } .kup-kutu.kotu { border-color: var(--kirmizi); background: #fdeceb; }
+.kup-say { position: absolute; top: 8px; right: 12px; font-size: 30px; font-weight: 900; }
+.sayi-dugme { display: grid; grid-template-columns: repeat(3, 78px); gap: 10px; }
+.sayi-dugme .btn { padding: 0; min-height: 70px; font-size: 30px; }
+.sayi-dugme .btn.yanlis-b { background: #fdeceb; border-color: var(--kirmizi); }
+@media (max-width: 700px) { .robot-tahta { width: min(92vw, calc(100dvh - 380px)); } .kup-kutu.buyuk { width: min(80vw, calc(100dvh - 330px)); } }
