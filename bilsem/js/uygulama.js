@@ -83,12 +83,13 @@
         <button class="kartb" data-git="testler"><span class="ik">📝</span><b>Konu Testleri</b><span>5 beceri · 10, 15 ya da 20 soru · açıklamalı</span></button>
         <button class="kartb" data-git="denemeler"><span class="ik">🏁</span><b>BİLSEM Denemeleri</b><span>Süreli · soru numaraları · sonuç raporu</span></button>
       </div>
-      <p class="not" style="margin-top:22px">Polvikland'ın özgün hazırlık denemeleridir; resmî sınavın birebir kopyası değildir. <button class="btn ikincil" style="min-height:36px;padding:0 12px;font-size:14px" id="sinifDegis">Sınıfı değiştir</button></p>
+      <p class="not" style="margin-top:22px">Polvikland'ın özgün hazırlık denemeleridir; resmî sınavın birebir kopyası değildir. <button class="btn ikincil" style="min-height:36px;padding:0 12px;font-size:14px" id="sesAyar">${V.sesAcik === false ? "🔇 Sesli yönerge: kapalı" : "🔊 Sesli yönerge: açık"}</button> <button class="btn ikincil" style="min-height:36px;padding:0 12px;font-size:14px" id="sinifDegis">Sınıfı değiştir</button></p>
     </div></div>`;
     baglaGit();
     if (A) { app.querySelector("#devam").onclick = () => soruEkrani(); app.querySelector("#sil").onclick = () => onay("Yarım kalan çalışma silinsin mi? Cevaplar kaybolur.", "Sil", () => { V.aktif = null; kaydet(); anaEkran(); }); }
     const bg = app.querySelector("#bugun"); if (siradaki) bg.onclick = () => gunAc(siradaki.gun);
     app.querySelector("#sinifDegis").onclick = () => { V.sinif = 0; kaydet(); sinifEkrani(); };
+    app.querySelector("#sesAyar").onclick = () => { V.sesAcik = V.sesAcik === false; kaydet(); anaEkran(); };
   }
   function program() { return V.sinif === 1 ? PB.PROGRAM_S1 : []; }
   function bugunBitenSayisi() { return Object.values(V.program.gunler).filter(g => g.tarih === bugun()).length; }
@@ -213,7 +214,7 @@
         ${deneme ? `<span class="sure" id="sure"></span><button class="yb" id="numaralar" aria-label="Soru numaraları">☰</button>` : ""}
         ${q.tip !== "farkli" ? `<button class="yb" id="buyut" aria-label="Görseli büyüt" title="Büyüt">🔍</button>` : ""}</header>
       <main class="govde">
-        <div class="yonerge">${zorEtiket}<span>${esc(q.yon)}</span></div>
+        <div class="yonerge">${zorEtiket}<span>${esc(q.yon)}</span>${SES[q.yon] ? `<button class="ses-b" id="sesb" aria-label="Yönergeyi dinle" title="Yönergeyi dinle (S)">🔊</button>` : ""}</div>
         <div class="gorsel" id="gorsel"></div>
         <div class="secenekler${q.o[0].includes("|") && q.o[0].split("|").length > 2 ? " genis" : ""}" id="secenekler" role="radiogroup" aria-label="Cevap şıkları">${q.o.map((t, i) =>
           `<button class="sik${yuvali(q) && !kilitli ? " surukle" : ""}" data-i="${i}" role="radio" aria-checked="${c.secilen === i}" aria-label="Şık ${HARF[i]}"><span class="harf">${HARF[i]}</span>${SK.svg(t)}</button>`).join("")}</div>
@@ -275,14 +276,14 @@
     });
     boya();
     // düğmeler
-    const git = j => { soruSuresiEkle(); O.i = j; kaydet(); soruEkrani(); };
+    const git = j => { sesDur(); soruSuresiEkle(); O.i = j; kaydet(); soruEkrani(); };
     app.querySelector("#onceki").onclick = () => { if (O.i > 0) git(O.i - 1); };
     app.querySelector("#sonraki").onclick = () => {
       if (O.i < n - 1) git(O.i + 1);
       else if (deneme) bitirOnay();
       else { soruSuresiEkle(); oturumBitir(); }
     };
-    app.querySelector("#cik").onclick = () => { soruSuresiEkle(); sayacDur(); O.sonKayit = Date.now(); kaydet(); O = null; anaEkran(); };
+    app.querySelector("#cik").onclick = () => { sesDur(); soruSuresiEkle(); sayacDur(); O.sonKayit = Date.now(); kaydet(); O = null; anaEkran(); };
     const bb = app.querySelector("#bosBirak"); if (bb) bb.onclick = () => { if (c.secilen != null) { c.secilen = null; c.dogru = null; c.degisti++; kaydet(); boya(); } };
     const bt = app.querySelector("#bitir"); if (bt) bt.onclick = bitirOnay;
     const nu = app.querySelector("#numaralar"); if (nu) nu.onclick = numaralar;
@@ -293,16 +294,24 @@
     };
     if (!tik) sayacBaslat(); else soruBas = performance.now();
     sureYaz();
+    // sesli yönerge: soru ilk açıldığında bir kez kendiliğinden, 🔊 ile istendiği kadar
+    const sb = app.querySelector("#sesb");
+    if (sb) { sb.onclick = () => sesCal(SES[q.yon]); const anahtar = O.id + ":" + O.i; if (V.sesAcik !== false && sonCalan !== anahtar) { sonCalan = anahtar; sesCal(SES[q.yon]); } }
     klavye = e => {
       if (katman) { if (e.key === "Escape") perdeKapat(); return; }
       const k = e.key.toLowerCase(), m = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
-      if (k in m && !app.querySelector("#secenekler").classList.contains("gizli")) { sec(m[k]); e.preventDefault(); }
+      if (k === "s" && sb) { sb.click(); e.preventDefault(); }
+      else if (k in m && !app.querySelector("#secenekler").classList.contains("gizli")) { sec(m[k]); e.preventDefault(); }
       else if (e.key === "ArrowRight" || e.key === "Enter") app.querySelector("#sonraki").click();
       else if (e.key === "ArrowLeft") app.querySelector("#onceki").click();
     };
   }
   let klavye = null;
   addEventListener("keydown", e => { if (klavye && O) klavye(e); else if (katman && e.key === "Escape") perdeKapat(); });
+  // sesli yönerge çalar (tek ses; yeni soru eskisini keser)
+  const SES = PB.SES || {}; let ses = null, sonCalan = "";
+  function sesCal(d) { sesDur(); if (!d) return; ses = new Audio("ses/" + d + ".mp3?v=1"); ses.play().catch(() => {}); }
+  function sesDur() { if (ses) { ses.pause(); ses = null; } }
 
   // sürükle-bırak (Pointer Events: parmak, kalem, fare); dokunmak da seçer
   function surukleBagla(b, i, sec) {
@@ -344,7 +353,7 @@
     oz.oran = Math.round(oz.dogru / oz.toplam * 100); return oz;
   }
   function oturumBitir() {
-    sayacDur(); clearTimeout(hafizaZaman); klavye = null;
+    sayacDur(); clearTimeout(hafizaZaman); klavye = null; sesDur();
     const o = V.aktif; if (!o) return anaEkran();
     o.ozet = ozetle(o); o.bitis = new Date().toISOString();
     const kayit = { id: o.id, tur: o.tur, kaynak: o.kaynak, ad: o.ad, basla: o.basla, tarih: bugun(), sureMs: Math.round(o.sureMs), limitMs: o.limitMs, yarida: o.yarida,
@@ -402,7 +411,7 @@
     const k = perde(`<div class="pencere" role="alertdialog"><p style="font-size:20px;font-weight:700">${esc(metin)}</p><div class="satir"><button class="btn" id="tamam">Tamam</button></div></div>`, !fn);
     k.querySelector("#tamam").onclick = () => { perdeKapat(); if (fn) fn(); };
   }
-  const oyunDur = () => { if (PB.Oyunlar) PB.Oyunlar.dur(); };
+  const oyunDur = () => { sesDur(); if (PB.Oyunlar) PB.Oyunlar.dur(); };
   const GIT = { ana: () => { oyunDur(); sayacDur(); O = null; klavye = null; anaEkran(); }, program: programEkrani, testler: testlerEkrani, denemeler: denemelerEkrani,
     oyunlar: () => PB.Oyunlar.menu(),
     rapor: () => { oyunDur(); if (O) { soruSuresiEkle(); sayacDur(); O = null; klavye = null; } raporEkrani(); } };
@@ -420,6 +429,8 @@
       try { q.o.forEach(t => SK.hucre(t)); q.g.forEach(t => SK.hucre(t)); } catch (e) { hata.push(q.id + ": " + e.message); }
       if (["dizi", "tablo"].includes(q.tip) && q.g.filter(t => t === "?").length !== 1) hata.push("yuva " + q.id);
     });
+    const sessiz = [...new Set(PB.SORULAR.filter(q => !SES[q.yon]).map(q => q.yon))];
+    if (sessiz.length) hata.push("sesi olmayan yönerge: " + sessiz.join(" / "));
     const dag = [0, 0, 0, 0]; PB.SORULAR.forEach(q => dag[q.a]++);
     console.log("[BİLSEM] " + PB.SORULAR.length + " soru · cevap dağılımı A/B/C/D: " + dag.join("/") + (hata.length ? " · HATA: " + hata.join(" | ") : " · hata yok"));
     if (hata.length) document.title = "HATA – " + document.title;
