@@ -354,3 +354,11 @@ table.liste th, table.liste td { padding: 10px; text-align: left; border-bottom:
 .bk-yazi b { font-size: clamp(17px, 2vw, 20px); color: var(--lacivert); }
 .bk-yazi small { font-size: 14px; color: #5a6688; line-height: 1.35; }
 .bk-git { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 28px; font-weight: 800; color: var(--bk); }
+/* ---------- v038: Programım + Konu Anlatımı resimli kartlar ---------- */
+.bk-izgara.uc { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1100px) { .bk-izgara.uc { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .bk-izgara.uc { grid-template-columns: 1fr; } }
+.bk-kart { position: relative; }
+.bk-kart:disabled { opacity: .55; cursor: default; transform: none; }
+.bk-kart.cozuldu { outline: 3px solid #2fa84f; outline-offset: -3px; }
+.bk-rozet { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.94); color: #1f7a3a; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
