@@ -342,3 +342,15 @@ table.liste th, table.liste td { padding: 10px; text-align: left; border-bottom:
 .pm { width: 100%; justify-content: flex-start; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pm-alt { display: flex; flex-direction: column; align-items: stretch; }
 @media (max-width: 860px) { .pnl-menu { width: min(290px, 86vw); } }
+/* ---------- v037: Bölümler – 3D karakterli resimli kartlar ---------- */
+.bk-izgara { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(12px, 1.8vw, 20px); }
+@media (max-width: 560px) { .bk-izgara { grid-template-columns: 1fr; } }
+.bk-kart { display: flex; flex-direction: column; padding: 0; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px rgba(27,42,74,.12); text-align: left; transition: transform .15s, box-shadow .15s; }
+.bk-kart:hover, .bk-kart:focus-visible { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(27,42,74,.2); }
+.bk-kart:focus-visible { outline: 4px solid var(--gunes); outline-offset: 3px; }
+.bk-res { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 4px solid var(--bk); }
+.bk-bos { display: flex; align-items: center; justify-content: center; font-size: 56px; background: #eef2fb; }
+.bk-yazi { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 12px 40px 14px 16px; }
+.bk-yazi b { font-size: clamp(17px, 2vw, 20px); color: var(--lacivert); }
+.bk-yazi small { font-size: 14px; color: #5a6688; line-height: 1.35; }
+.bk-git { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 28px; font-weight: 800; color: var(--bk); }
