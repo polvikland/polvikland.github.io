@@ -221,6 +221,36 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .yol li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:9px 14px;border-radius:12px;background:var(--paper)}
 .yol li small{color:var(--soft);font-weight:700}
 .yol .d{font-weight:800;white-space:nowrap;color:var(--soft)}
+/* Koçluk v017: ders programı, denemeler, istatistik */
+.gunsec{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.gunsec label{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;min-height:44px}
+.gunsec input{width:20px;height:20px;accent-color:#2f8a35}
+#pDk{font:inherit;font-weight:800;padding:8px 10px;border-radius:10px;border:2px solid var(--line);margin-left:6px;min-height:44px}
+.prog{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}
+.prog>div{background:var(--paper);border-radius:14px;padding:10px 8px;font-size:13px;border:2px solid transparent;min-height:130px}
+.prog h4{margin:0 0 6px;font-size:15px}.prog ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}.prog li{line-height:1.25}
+.prog .bu{border-color:var(--sun);border-width:3px}.prog .tamam{background:#e6f6e7}.prog .kacti{background:#fdecea}.prog .din{opacity:.7}
+.prog .et{display:inline-block;margin-top:8px;font-weight:800;font-size:12px;border-radius:999px;padding:2px 8px;background:#fff}
+@media(max-width:820px){.prog{grid-template-columns:1fr}.prog>div{min-height:0}}
+.denk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.denk button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;font:inherit;color:inherit}
+.denk button:hover{border-color:var(--link)}.denk b{display:block;font:800 22px/1.2 "Baloo 2",sans-serif}.denk span{color:var(--soft);font-weight:700;font-size:14px}
+.dtop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;font-weight:800;color:var(--soft)}
+.dno{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.dno button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:800;cursor:pointer}
+.dno .cev{background:#dbe9ff;border-color:#9bbcf0}.dno .su{border-color:var(--sun);border-width:3px}
+.opt.sec{outline:3px solid var(--link);background:#eaf2ff}
+.dcev{margin:8px 0 0;padding-left:24px;display:grid;gap:5px;font-size:15px}.dcev .ok b{color:#2f8a35}.dcev .no b{color:#c0392b}
+.dtab{width:100%;margin-top:10px}
+.sayisal.dort{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:600px){.sayisal.dort{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cubuk{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:14px;border-bottom:2px solid var(--line)}
+.cubuk div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.cubuk i{display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:28px;background:#9cc8f5;border-radius:6px 6px 0 0;overflow:hidden}
+.cubuk i em{display:block;width:100%;background:#2f8a35}
+.cubuk.et{border:0;height:auto;margin-top:3px}.cubuk.et small{font-size:11px;color:var(--soft);font-weight:800}
+.lej{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--soft);margin-top:8px}.lej i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.kbar{display:grid;grid-template-columns:minmax(110px,1.3fr) 3fr minmax(70px,auto);gap:12px;align-items:center;margin-top:10px;font-weight:700}
+.kbar .s{height:14px;background:var(--paper);border-radius:999px;overflow:hidden}.kbar .s i{display:block;height:100%;border-radius:999px}.kbar b{text-align:right;font-size:14px}
+@media(max-width:600px){.kbar{grid-template-columns:1fr auto}.kbar .s{grid-column:1/-1;grid-row:2}}
 .yol li.ok .d{color:var(--leaf)}.yol li.simdi{outline:3px solid var(--sun)}.yol li.simdi .d{color:var(--link)}
 .sayac{font:800 clamp(56px,9vw,88px)/1 "Baloo 2",sans-serif;color:var(--link);text-align:center;margin:12px 0 4px;font-variant-numeric:tabular-nums}
 .sure{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
@@ -302,7 +332,7 @@ document.getElementById("app").innerHTML =
   '<p class="lead">Ders testleri, oyunlar, Köpük Koçluk ve BİLSEM hazırlığı için öğretmeninden aldığın kurs kodunu yaz. Kod yalnız bu cihazda hatırlanır.</p>' +
   '<button class="btn sun" type="button" id="kGiris">Kurs koduyla gir →</button></div></section>';
 document.getElementById("yil").textContent = now.getFullYear();
-const ac = () => PVKilit.ac({ bin: "site.bin?v=1", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
+const ac = () => PVKilit.ac({ bin: "site.bin?v=2", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
   acildi: js => { document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); } });
 document.getElementById("kGiris").addEventListener("click", ac);
 if (PVKilit.kodVar()) ac();
