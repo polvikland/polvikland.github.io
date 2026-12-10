@@ -662,6 +662,70 @@ body.p2{background:#0b1838}
 @media(max-width:560px){.p2-tek{grid-template-columns:minmax(0,1fr)}.p2-tek .tahta span{font-size:22px}}
 .p2.sade .p2-tek::before,.p2.sade .p2-tek .ust i{animation:none}
 @media(prefers-reduced-motion:reduce){.p2-tek .tahta span{clip-path:none}}
+/* ================= v007: KURS PLATFORMU teması (html.pvt) – yalnız görünüm, 10.12.2026 =================
+   Platformun kendi CSS değişkenleri koyu masalsı paletle değiştirilir; düzen, dersler, oyunlar, Koçluk, BİLSEM aynen çalışır. */
+:root.pvt{color-scheme:dark!important;--bg:#0b1533;--ink:#f1f5ff;--soft:#b8c5e6;--navy:#1a2f6e;--link:#ffd36b;--sun:#ffc928;--sun2:#ffe27a;--leaf:#6fd67c;--bad:#ff8a7a;--paper:rgba(255,255,255,.06);--card:rgba(20,34,78,.72);--line:rgba(255,255,255,.13)}
+.pvt body{background:#0a1430;background-image:radial-gradient(1100px 700px at 12% -5%,rgba(111,92,255,.30),transparent 60%),radial-gradient(900px 650px at 95% 10%,rgba(63,224,208,.16),transparent 60%),radial-gradient(1000px 800px at 50% 110%,rgba(255,179,71,.12),transparent 60%);background-attachment:fixed}
+.pvt body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 32% 62%,#ffe7a8,transparent),radial-gradient(1.6px 1.6px at 58% 26%,#fff,transparent),radial-gradient(1.1px 1.1px at 76% 72%,#cfe0ff,transparent),radial-gradient(1.3px 1.3px at 88% 34%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 86%,#ffe7a8,transparent),radial-gradient(1px 1px at 46% 92%,#fff,transparent),radial-gradient(1.4px 1.4px at 66% 50%,#fff,transparent)}
+.pvt #app,.pvt footer{position:relative;z-index:1}
+.pvt nav{background:rgba(8,16,42,.78);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pvt nav ul a:hover,.pvt nav ul a[aria-current=page]{background:rgba(255,211,107,.16);color:#ffe7a8}
+.pvt nav ul a.yt{background:linear-gradient(180deg,#ffd75a,#ffb627);color:#2a1a00;box-shadow:0 4px 14px rgba(255,182,39,.35)}
+/* üst sahne */
+.pvt .hero{background:transparent}
+.pvt .scene{position:relative;background:#120f3a;max-height:58vh;aspect-ratio:1600/560}
+.pvt .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,20,48,0) 45%,rgba(10,20,48,.55) 78%,#0a1430 100%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(10,20,48,.45))}
+.pvt .scene img.pvt-sahne{object-position:50% 34%}
+.pvt .intro{position:relative;margin-top:-40px;padding-top:0}
+.pvt .intro .wrap{background:rgba(18,30,72,.62);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:clamp(20px,3vw,34px);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.pvt h1,.pvt .intro h1{background:linear-gradient(180deg,#fff3c4,#ffc94a 60%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(90,50,0,.35))}
+.pvt .intro h1 span{color:#cfe0ff;-webkit-text-fill-color:#cfe0ff}
+.pvt .devam{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+/* bölümler ve geçişler */
+.pvt .wv{display:none}
+.pvt .band,.pvt .paper{background:transparent}
+.pvt .band{position:relative}
+.pvt .band+.band::before,.pvt .wv+.band::before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,211,107,.45),transparent)}
+.pvt h2{color:#fff;text-shadow:0 2px 18px rgba(111,92,255,.35)}
+.pvt .lead,.pvt .note{color:var(--soft)}
+/* kartlar: cam + parıltı */
+.pvt .grade,.pvt .les,.pvt .step,.pvt .kart,.pvt .quiz,.pvt .sor,.pvt .book,.pvt .lk,.pvt .kol,.pvt .denk button{background:linear-gradient(180deg,rgba(32,48,104,.78),rgba(16,28,66,.78));border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pvt .grade,.pvt .les,.pvt .kart,.pvt .quiz,.pvt .sor,.pvt .book{border-radius:24px}
+.pvt .sor{box-shadow:0 18px 40px rgba(0,0,0,.28),0 0 0 1px rgba(255,211,107,.12)}
+.pvt .grade.on{border-color:rgba(255,201,40,.7);box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 36px -8px rgba(255,201,40,.55)}
+.pvt .grade b{color:#ffd36b}
+.pvt .les:hover,.pvt .grade.on:hover,.pvt .lk:hover,.pvt .denk button:hover{border-color:rgba(255,211,107,.6);box-shadow:0 24px 50px rgba(0,0,0,.35),0 0 40px -10px rgba(255,211,107,.6)}
+.pvt .les .pic{background:linear-gradient(135deg,#3b2f8f,#12285e)}
+.pvt .les.done{border:1px solid rgba(255,201,40,.75)}
+.pvt .oyunk{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 50px rgba(0,0,0,.35);background:linear-gradient(120deg,#2a1f7a,#1b3f8f 55%,#127a8a)}
+.pvt .oyunk::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);transition:left .9s ease;pointer-events:none}
+.pvt .oyunk:hover::after{left:120%}
+.pvt .oyunk:hover{transform:translateY(-4px)}
+/* düğmeler */
+.pvt .btn.sun{background:linear-gradient(180deg,#ffd75a,#ffb627);color:#2a1a00;box-shadow:0 5px 0 #c77f00,0 10px 24px rgba(255,182,39,.3)}
+.pvt .btn.sun:hover{filter:brightness(1.06)}
+.pvt .btn.line{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
+.pvt .pill{background:linear-gradient(180deg,#ffd75a,#ffb627);color:#2a1a00}
+.pvt .pill.w{background:rgba(255,255,255,.1);color:var(--soft)}
+/* test ve formlar */
+.pvt .opt,.pvt .cevap input,.pvt .sure button,.pvt .adk input,.pvt #pDk{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.18)}
+.pvt .opt:hover:not(:disabled){border-color:#ffd36b}
+.pvt .opt.sec{background:rgba(255,211,107,.16);outline-color:#ffd36b}
+.pvt .dno button{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.18)}
+.pvt .dno .cev{background:rgba(111,140,255,.3);border-color:rgba(150,175,255,.6)}
+.pvt .prog .tamam{background:rgba(111,214,124,.16)}.pvt .prog .kacti{background:rgba(255,138,122,.15)}.pvt .prog .et{background:rgba(255,255,255,.12);color:var(--ink)}
+.pvt .cubuk.et small[style]{color:#ffd36b!important}
+.pvt .balon{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.pvt .rod{background:#3b5fd0}
+.pvt th{background:rgba(111,92,255,.35)}
+.pvt table{background:var(--card)}
+.pvt .yild li.on{background:linear-gradient(180deg,#ffd75a,#ffb627);box-shadow:0 0 14px rgba(255,201,40,.5)}
+.pvt .toc li,.pvt .soon div{background:rgba(255,255,255,.05)}
+.pvt footer{background:rgba(6,12,32,.9);border-top:1px solid rgba(255,255,255,.08)}
+@media(prefers-reduced-motion:no-preference){.pvt .oyunk,.pvt .lk,.pvt .denk button{transition:transform .25s,box-shadow .25s,border-color .25s}}
+@media(max-width:600px){.pvt .scene{aspect-ratio:16/10}.pvt .intro{margin-top:-24px}.pvt .intro .wrap{border-radius:22px}}
+@media(prefers-reduced-transparency:reduce){.pvt nav,.pvt .intro .wrap,.pvt .grade,.pvt .les,.pvt .kart{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media print{.pvt body{background:#fff}.pvt body::before{display:none}}
 html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -708,7 +772,7 @@ html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{s
 /* Polvikland – herkese açık SİNEMATİK ana sayfa v006 (10.12.2026): Matematik Köyü "5 sihirli durak" kartları (renkli tabela, kara tahta örneği, durak yolu) + v005: büyük dünya kartları, bölüme özgü ışık atmosferi, sade telefon karşılaması.
    Akış: Karşılama → Eğitim dünyaları → BİLSEM Akademisi → Matematik → Koçluk → Çizgi filmler ve oyunlar → Son çağrı.
    Çizgi filmler YouTube'da açık; dersler, oyunlar, Koçluk (platform, site.bin) ve BİLSEM (bilsem/) kurs koduyla açılır.
-   Erişim sistemi değişmedi: PVKilit.ac + site.bin?v=4 (platform v004 = kilit_v004: Polvik Koçluk, BİLSEM "20 dakika"); v007 (10.12.2026): kod kayıtlı olsa da ÖNCE ana sayfa görünür; "Platforma Gir" düğmeleri kodu sormadan platformu açar. Platform adresiyle gelinirse (#sinif-1, #oyunlar…) doğrudan açılır. localStorage'a dokunulmaz. */
+   Erişim sistemi değişmedi: PVKilit.ac + site.bin?v=4 (platform v004 = kilit_v004: Polvik Koçluk, BİLSEM "20 dakika"); v008 (10.12.2026): platform açılınca html.pvt teması (yalnız görünüm; platform kodu aynı) + üst afiş yerine sahne görseli. v007: kod kayıtlı olsa da ÖNCE ana sayfa görünür; "Platforma Gir" düğmeleri kodu sormadan platformu açar. Platform adresiyle gelinirse (#sinif-1, #oyunlar…) doğrudan açılır. localStorage'a dokunulmaz. */
 const V = [
   {n:1, rng:"0'dan 9'a", ttl:"Rakamlar", id:"_jBtubY4I7k", d:"2026-11-17T19:00"},
   {n:2, rng:"10'dan 19'a", ttl:"Onluk ve birlik · Sandık Kaçtı!", id:"veqfzb8GwOE", d:"2026-11-23T17:00"},
@@ -919,7 +983,14 @@ yeniD();
 /* --- Kurs girişi: mevcut kilit; hedef bölüm platformun kendi adresiyle (#sinif-1, #oyunlar, #kocluk) --- */
 const temizle = () => { removeEventListener("scroll", kayDinle); document.body.classList.remove("p2"); nav.classList.remove("kay"); menKapat(); atm.remove(); IO.disconnect(); ATM.disconnect(); };
 const ac = () => PVKilit.ac({ bin: "site.bin?v=4", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
-  acildi: js => { temizle(); document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); } });
+  acildi: js => { temizle(); document.documentElement.classList.add("pvt"); document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); pvtAfis(); } });
+/* v008: platformun eski kanal afişi yerine yeni sahne (yalnız görsel; DOM yeniden çizildikçe tekrar uygulanır) */
+const pvtAfis = () => {
+  const uygula = () => document.querySelectorAll('#app img[src$="hero_banner.jpg"]').forEach(im => {
+    im.src = I5 + "sahne_matematik_1400.webp"; im.srcset = I5 + "sahne_matematik_800.webp 800w, " + I5 + "sahne_matematik_1400.webp 1400w"; im.sizes = "100vw";
+    im.alt = "Polvik, Maya ve Köpük fenerli taş köprüde yürüyor"; im.classList.add("pvt-sahne"); });
+  uygula(); new MutationObserver(uygula).observe(document.getElementById("app"), { childList: true, subtree: true });
+};
 document.querySelectorAll("[data-git]").forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.git); ac(); }));
 document.getElementById("kGiris").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); ac(); });
 const nGir = document.getElementById("nGiris"); if (nGir) nGir.addEventListener("click", e => { e.preventDefault(); menKapat(); history.replaceState(null, "", location.pathname + location.search); ac(); });
