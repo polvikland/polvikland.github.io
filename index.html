@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polvikland Matematik</title>
-<meta name="description" content="Polvikland: 1. sınıf matematiğini 3D çizgi film dersleri, mini testler ve etkinlik kitaplarıyla öğreten eğitim platformu.">
+<title>Polvikland · Matematik, BİLSEM Hazırlık, Öğrenci Koçluğu ve Çizgi Filmler</title>
+<meta name="description" content="Polvikland: öğrenmenin maceraya dönüştüğü dünya. Parmak saymadan zihinden toplama-çıkarma, Sihirli Onluk Köprüsü, BİLSEM hazırlık (zekâ oyunları, konu testleri, denemeler), Köpük öğrenci koçluğu ve eğitici 3D çizgi filmler.">
+<meta property="og:title" content="Polvikland · Öğrenmenin Maceraya Dönüştüğü Dünya">
+<meta property="og:description" content="Matematik, BİLSEM hazırlığı, öğrenci koçluğu ve eğitici çizgi filmler tek bir büyülü dünyada!">
+<meta property="og:image" content="img_v004/zemin_giris_1600.webp">
+<link rel="preload" as="image" href="img_v004/zemin_giris_1600.webp" imagesrcset="img_v004/zemin_giris_900.webp 900w, img_v004/zemin_giris_1600.webp 1600w" imagesizes="100vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -264,6 +268,244 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .ipl{margin:10px 0 0;padding-left:20px}.ipl li{margin:4px 0}
 @media(max-width:900px){.kgrid{grid-template-columns:minmax(0,1fr)}}
 @media print{nav,footer,.btns,.np,#kTest{display:none!important}.band{padding:8px}.kart{break-inside:avoid;border-width:1px}}
+/* ===== Polvikland sinematik ana sayfa v002 (10.12.2026) – yalnız açık tanıtım sayfası; sınıflar p2- önekli ===== */
+/* Açılır menü (≤860 px) – platform açıldıktan sonra da çalışır */
+.p2-men{display:none;align-items:center;justify-content:center;width:48px;height:48px;margin-left:auto;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.p2-men span,.p2-men span::before,.p2-men span::after{display:block;width:22px;height:3px;border-radius:3px;background:currentColor;position:relative;transition:transform .3s,opacity .3s}
+.p2-men span::before,.p2-men span::after{content:"";position:absolute;left:0}
+.p2-men span::before{top:-7px}.p2-men span::after{top:7px}
+nav.ac .p2-men span{background:transparent}nav.ac .p2-men span::before{transform:translateY(7px) rotate(45deg)}nav.ac .p2-men span::after{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1180px){
+  .p2-men{display:inline-flex}
+  nav .wrap{flex-wrap:wrap}
+  nav ul{display:none!important;width:100%;flex-direction:column;gap:2px!important;margin:6px 0 4px!important;padding:8px 0 4px!important;border-top:1px solid rgba(255,255,255,.18)}
+  nav.ac ul{display:flex!important;animation:p2Men .3s ease}
+  nav ul a{width:100%;font-size:17px!important;padding:0 14px!important}
+}
+@keyframes p2Men{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* Ana sayfa açıkken menü: yarı saydam, sabit */
+body.p2 nav{position:fixed;left:0;right:0;top:0;background:rgba(10,24,60,.28);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);transition:background .4s,box-shadow .4s}
+body.p2 nav.kay,body.p2 nav.ac{background:rgba(10,24,60,.86);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+body.p2 nav ul a.p2-giris{background:var(--sun);color:#1d2740}
+body.p2 footer{position:relative;z-index:1}
+body.p2{background:#0b1838}
+
+/* Atmosfer katmanı: bölüm değiştikçe renk yumuşakça değişir */
+.p2-atm{position:fixed;inset:0;z-index:-1;background:var(--atm,#0b1838);transition:background-color 1.2s ease}
+.p2{--gold:#ffc928;--gold2:#ffe9a6;color:#fff;font:17px/1.6 Nunito,system-ui,sans-serif;position:relative;z-index:0}
+.p2 *,.p2 *::before,.p2 *::after{box-sizing:border-box}
+.p2 h1,.p2 h2,.p2 h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+.p2 a{color:inherit}
+.p2-w{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+
+/* Görünce belirme */
+.p2-r{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.p2-r.gor{opacity:1;transform:none}
+.p2-r.g1{transition-delay:.1s}.p2-r.g2{transition-delay:.2s}.p2-r.g3{transition-delay:.3s}.p2-r.g4{transition-delay:.4s}.p2-r.g5{transition-delay:.5s}
+
+/* Düğmeler: kontrollü ışık */
+.p2-b{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:800 17px Nunito,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.p2-b::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s ease}
+.p2-b:hover::after,.p2-b:focus-visible::after{left:120%}
+.p2-b:hover{transform:translateY(-2px)}
+.p2-b.alt{background:linear-gradient(180deg,#ffe27a,#ffc928 55%,#f2a81d);color:#2a1a00;box-shadow:0 6px 0 #b9780c,0 10px 30px rgba(255,201,40,.35)}
+.p2-b.alt:hover{box-shadow:0 8px 0 #b9780c,0 14px 40px rgba(255,201,40,.55)}
+.p2-b.cam{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.7);color:#fff;backdrop-filter:blur(6px)}
+.p2-b.cam:hover{background:rgba(255,255,255,.22)}
+.p2-b:focus-visible,.p2 a:focus-visible,.p2 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.p2-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+
+/* ---------- 1. Karşılama ---------- */
+.p2-gir{position:relative;min-height:max(640px,100svh);overflow:hidden;display:flex;align-items:center;isolation:isolate}
+.p2-gir .zem{position:absolute;inset:-6% -4%;z-index:-3;will-change:transform}
+.p2-gir .zem img{width:100%;height:100%;object-fit:cover;animation:p2Nefes 24s ease-in-out infinite alternate}
+@keyframes p2Nefes{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.2%,-.8%)}}
+.p2-gir .ort{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(9,20,52,.9) 0%,rgba(9,20,52,.72) 40%,rgba(9,20,52,.12) 72%),linear-gradient(0deg,#0b1838 0%,rgba(11,24,56,0) 26%)}
+.p2-bulut{position:absolute;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));filter:blur(6px);opacity:.55;animation:p2Bulut linear infinite}
+@keyframes p2Bulut{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.p2-isik{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.p2-isik i{position:absolute;bottom:-10px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:radial-gradient(circle,#fff7cf,rgba(255,214,90,.0) 70%);box-shadow:0 0 10px 3px rgba(255,220,120,.55);animation:p2Isik var(--t,12s) linear infinite;animation-delay:var(--d,0s);opacity:0}
+@keyframes p2Isik{0%{opacity:0;transform:translate(0,0)}12%{opacity:.9}80%{opacity:.6}100%{opacity:0;transform:translate(var(--x,20px),-92vh)}}
+.p2-gir .ic{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:96px;padding-bottom:64px}
+.p2-logo{height:min(120px,15vh);width:auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4))}
+.p2-gir h1{white-space:nowrap;font-size:clamp(40px,min(6.4vw,12vh),100px);letter-spacing:.02em;margin-top:4px;filter:drop-shadow(0 4px 0 rgba(120,60,0,.55)) drop-shadow(0 16px 30px rgba(0,0,0,.45))}
+.p2-gir h1 span{display:inline-block;background:linear-gradient(180deg,#fff8d9 0%,#ffd85a 45%,#f29a1d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:p2Harf .9s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*.06s + .2s)}
+@keyframes p2Harf{from{opacity:0;transform:translateY(40px) scale(.7)}to{opacity:1;transform:none}}
+.p2-gir .alt{font:800 clamp(24px,3vw,38px)/1.15 "Baloo 2",sans-serif;margin:6px 0 0;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.p2-gir .acik{max-width:560px;font-size:clamp(17px,1.6vw,20px);margin:14px 0 0;color:#e9efff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.p2-kad{position:relative;height:min(70vh,620px);min-height:340px}
+.p2-kad .k{position:absolute;bottom:0;will-change:transform}
+.p2-kad .k img{display:block;height:100%;width:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));animation:p2Sal 5.5s ease-in-out infinite;animation-delay:var(--sd,0s);transform-origin:50% 100%}
+.p2-kad .k::after{content:"";position:absolute;left:14%;right:14%;bottom:-8px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);z-index:-1}
+@keyframes p2Sal{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(.8deg)}}
+.p2-kad .kopuk{left:0;height:58%;--sd:-3s;z-index:2}.p2-kad .polvik{left:26%;height:82%;--sd:-.6s;z-index:1}.p2-kad .maya{right:0;height:62%;--sd:-1.8s}
+.p2-kad .k{animation:p2Gel 1.1s cubic-bezier(.2,.8,.2,1.1) both}.p2-kad .maya{animation-delay:.5s}.p2-kad .polvik{animation-delay:.3s}.p2-kad .kopuk{animation-delay:.7s}
+@keyframes p2Gel{from{opacity:0;transform:translateY(80px) scale(.9)}to{opacity:1;transform:none}}
+.p2-kad .k>div{height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.p2-asagi{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:30px;height:48px;border:3px solid rgba(255,255,255,.75);border-radius:16px}
+.p2-asagi::after{content:"";position:absolute;left:50%;top:8px;width:6px;height:10px;margin-left:-3px;border-radius:3px;background:#fff;animation:p2Asagi 1.8s ease-in-out infinite}
+@keyframes p2Asagi{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+
+/* ---------- Ortak bölüm başlığı ---------- */
+.p2-bol{position:relative;padding:clamp(70px,9vw,120px) 0}
+.p2-ust{display:inline-flex;align-items:center;gap:8px;font:800 14px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--vurgu,#ffc928)}
+.p2-ust::before{content:"";width:28px;height:3px;border-radius:3px;background:currentColor}
+.p2-h2{font-size:clamp(36px,5vw,64px);margin-top:10px}
+.p2-h2 em{font-style:normal;color:var(--vurgu,#ffc928)}
+.p2-lead{max-width:720px;font-size:clamp(17px,1.5vw,20px);color:#dfe6fb;margin:14px 0 0}
+.p2-orta{text-align:center}.p2-orta .p2-lead{margin-left:auto;margin-right:auto}
+
+/* ---------- 2. Eğitim dünyaları (4 kart) ---------- */
+.p2-dun{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
+.p2-dk{position:relative;display:block;text-align:left;min-height:clamp(300px,30vw,380px);border-radius:28px;overflow:hidden;text-decoration:none;color:#fff;isolation:isolate;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.p2-dk>img.z{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.p2-dk::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--t1) 8%,var(--t2) 55%,rgba(0,0,0,0) 100%)}
+.p2-dk:hover,.p2-dk:focus-visible{transform:translateY(-6px) scale(1.015);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.p2-dk:hover>img.z{transform:scale(1.08)}
+.p2-dk .y{position:absolute;left:26px;right:40%;bottom:24px}
+.p2-dk .no{font:800 13px Nunito;letter-spacing:.14em;color:var(--gold2)}
+.p2-dk h3{font-size:clamp(28px,3vw,40px);margin-top:4px;text-shadow:0 3px 12px rgba(0,0,0,.45)}
+.p2-dk p{margin:6px 0 0;font-size:16px;color:#f2f5ff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.p2-dk .git{display:inline-flex;margin-top:12px;font-weight:800;color:var(--gold)}
+.p2-dk .kr{position:absolute;right:10px;bottom:0;height:78%;width:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.p2-dk:hover .kr{transform:translateY(-8px) rotate(-2deg)}
+
+/* ---------- Sahneler (BİLSEM, Matematik, Koçluk, Film) ---------- */
+.p2-ikili{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.p2-ikili.ters>.p2-sah{order:2}
+.p2-sah{position:relative;aspect-ratio:16/9;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12) inset;isolation:isolate}
+.p2-sah>img.z{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;will-change:transform}
+.p2-sah .kr{position:absolute;bottom:0;width:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));will-change:transform}
+.p2-sah .kr img{display:block;height:100%;width:auto;animation:p2Sal 6s ease-in-out infinite;animation-delay:var(--sd,0s);transform-origin:50% 100%}
+.p2-tabela{position:absolute;left:18.5%;right:18.5%;top:29%;height:26%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 clamp(16px,3.1vw,42px)/1 "Baloo 2",sans-serif;color:#ffe9a6;text-shadow:0 0 14px rgba(255,200,80,.9),0 0 34px rgba(255,170,40,.6);letter-spacing:.04em}
+.p2-tabela small{font:800 clamp(9px,1vw,14px) Nunito;letter-spacing:.22em;color:#fff;opacity:.9;margin-top:.4em;text-shadow:none}
+.p2-tabela{animation:p2Parla 3.5s ease-in-out infinite}
+@keyframes p2Parla{50%{text-shadow:0 0 22px rgba(255,214,110,1),0 0 50px rgba(255,170,40,.85)}}
+.p2-cip{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.p2-cip li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-weight:800;font-size:15px;transition:background .3s,transform .3s}
+.p2-cip li:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.p2-say{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.p2-say div{padding:14px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);text-align:center}
+.p2-say b{display:block;font:800 clamp(22px,2.3vw,32px)/1 "Baloo 2";white-space:nowrap;color:var(--vurgu,#ffc928)}
+.p2-say span{font-size:13px;font-weight:700;color:#d9e1f7}
+.p2-not{margin:14px 0 0;font-size:14px;color:#c9d3ee}
+.p2-not b{color:var(--gold2)}
+
+/* Koçluk: masa üstündeki çalışma haritası */
+.p2-harita{position:absolute;left:22%;right:37%;top:30%;padding:2.2% 2.6%;border-radius:14px;background:linear-gradient(180deg,#fffaf0,#f6ead0);color:#3b2a10;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-2deg);font-size:clamp(8px,1vw,13px)}
+.p2-harita h4{margin:0 0 .4em;font:800 1.3em "Baloo 2";color:#2f6b2a}
+.p2-harita .gn{display:grid;grid-template-columns:repeat(7,1fr);gap:4%}
+.p2-harita .gn span{text-align:center;font-weight:800}
+.p2-harita .gn i{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;margin-bottom:2px;background:#e9dfc8;font-style:normal;color:#fff}
+.p2-harita .gn .t i{background:#2f8a35}.p2-harita .gn .d i{background:#ffc928;color:#3b2a10}
+.p2-harita .ck{display:flex;align-items:flex-end;gap:5%;height:3.6em;margin-top:.6em;border-bottom:2px solid #d8c9a6}
+.p2-harita .ck i{flex:1;height:0;border-radius:4px 4px 0 0;background:linear-gradient(0deg,#3fa34d,#8fd48a);transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+.p2-sah.gor .p2-harita .ck i{height:var(--h)}
+.p2-harita small{display:block;margin-top:.4em;color:#7a6845;font-weight:700}
+
+/* Hemen dene (Onluk Köprüsü) */
+.p2-dene{margin-top:48px;padding:clamp(18px,3vw,34px);border-radius:30px;background:rgba(255,255,255,.96);color:#1d2740;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.p2-dene h3{font-size:clamp(26px,3vw,36px);color:#0f3d80}.p2-dene h3 em{font-style:normal;color:#13879a}
+.p2-dene>p{margin:6px 0 16px;color:#4a5878}
+.p2-adim{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 14px;padding:0}
+.p2-adim li{padding:8px 4px;border-radius:12px;background:#eef3fb;text-align:center;font-weight:800;font-size:13px;color:#6a7795;transition:background .4s,color .4s}
+.p2-adim li.on{background:#ffc928;color:#2a1a00}.p2-adim li.ok{background:#2f8a35;color:#fff}
+.p2-isl{text-align:center;font:800 clamp(36px,5vw,54px)/1 "Baloo 2";color:#0f3d80}
+.p2-kopru{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:560px;margin:16px auto 0;padding:10px;border-radius:14px;background:#8a6a45;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
+.p2-kopru i{aspect-ratio:1;border-radius:9px;background:#d9c4a2;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15);transition:background .45s,transform .45s}
+.p2-kopru i.m{background:#2a6fe0;transform:translateY(-3px)}.p2-kopru i.t{background:#ff8a1a;transform:translateY(-3px)}
+.p2-agac{min-height:1.6em;text-align:center;margin-top:10px;font-weight:800;color:#4a5878}
+.p2-soru{text-align:center;font:800 22px Nunito;margin:14px 0 10px}
+.p2-sec{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.p2-sec button{min-width:76px;min-height:60px;border-radius:16px;border:2px solid #d6e0f0;background:#fff;font:800 26px "Baloo 2";color:#0f3d80;cursor:pointer;transition:transform .2s,border-color .2s}
+.p2-sec button:hover{transform:translateY(-3px);border-color:#13879a}
+.p2-sec button.no{border-color:#c4372b;color:#c4372b;animation:p2Tit .4s}
+@keyframes p2Tit{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.p2-dmsg{min-height:1.4em;text-align:center;font-weight:800;color:#c4372b;margin:10px 0 0}
+
+/* Oyun ve film şeritleri */
+.p2-oyn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.p2-oyn div{padding:16px 12px;border-radius:20px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);text-align:center;transition:transform .35s,background .35s}
+.p2-oyn div:hover{transform:translateY(-5px) scale(1.03);background:rgba(255,255,255,.16)}
+.p2-oyn b{display:block;font:800 18px/1.15 "Baloo 2"}
+.p2-oyn span{display:block;font-size:13px;color:#d6def5;margin-top:4px}
+.p2-oyn i{display:block;font-style:normal;font-size:32px}
+.p2-film{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:30px;scrollbar-width:thin}
+.p2-film>*{flex:0 0 clamp(240px,26vw,300px);scroll-snap-align:start}
+.p2-film .les{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;color:#1d2740;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .35s}
+.p2-film .les:hover{transform:translateY(-6px) scale(1.02)}
+.p2-film .pic{position:relative;aspect-ratio:16/9;background:#2a72c9}
+.p2-film .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.p2-film .ph{display:grid;place-items:center;height:100%;font:800 22px "Baloo 2";color:#fff;background:linear-gradient(135deg,#6b2fb0,#ff7a59)}
+.p2-film .pill{position:absolute;right:8px;top:8px;padding:3px 10px;border-radius:999px;background:#ffc928;color:#1d2740;font-weight:800;font-size:12px}
+.p2-film .pill.w{background:#fff}
+.p2-film .t{display:flex;flex-direction:column;gap:2px;padding:12px 14px 16px}
+.p2-film .no{font-weight:800;font-size:13px;color:#2f8a35}.p2-film .rng{font:800 19px "Baloo 2"}.p2-film .ttl{font-size:14px;color:#55607a}
+.p2-fok{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
+.p2-fok button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
+
+/* Son çağrı */
+.p2-son{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:clamp(90px,12vw,150px) 0}
+.p2-son>img.z{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;z-index:-2;will-change:transform}
+.p2-son::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(10,30,60,.55),rgba(8,18,44,.88) 75%)}
+.p2-son .p2-btns{justify-content:center}
+.p2-son .trio{display:flex;justify-content:center;align-items:flex-end;gap:2%;height:clamp(150px,20vw,230px);margin-bottom:18px}
+.p2-son .trio img{height:100%;width:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));animation:p2Sal 5s ease-in-out infinite}
+.p2-son .trio img:nth-child(1){height:78%;animation-delay:-1s}.p2-son .trio img:nth-child(3){height:82%;animation-delay:-2.2s}
+.p2-ig{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.p2-ig a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);text-decoration:none;font-weight:800;font-size:15px}
+.p2-ig a:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- Duyarlı düzen ---------- */
+@media(max-width:980px){
+  .p2-gir .ic{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:96px;padding-bottom:84px}
+  .p2-kad{height:clamp(240px,46vw,380px);min-height:0;max-width:520px;width:100%;margin:0 auto}
+  .p2-ikili,.p2-ikili.ters{grid-template-columns:minmax(0,1fr)}
+  .p2-ikili.ters>.p2-sah{order:0}
+  .p2-oyn{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .p2-dun{grid-template-columns:minmax(0,1fr)}
+  .p2-dk{min-height:300px}
+  .p2-dk .y{right:34%}
+  .p2-say{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p2-oyn{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p2-adim{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.p2-adim li{font-size:10.5px;padding:6px 2px}
+  .p2-sec button{min-width:64px}
+  .p2-gir .ort{background:linear-gradient(0deg,#0b1838 2%,rgba(9,20,52,.55) 45%,rgba(9,20,52,.75) 100%)}
+  .p2-b{width:100%}
+  .p2-harita{left:18%;right:18%;top:24%}
+}
+/* Hareket azaltma ve zayıf cihaz */
+@media(prefers-reduced-motion:reduce){
+  .p2 *,.p2 *::before,.p2 *::after{animation:none!important;transition:none!important}
+  .p2-r{opacity:1;transform:none}
+  .p2-bulut,.p2-isik{display:none}
+}
+.p2.sade .p2-bulut,.p2.sade .p2-isik{display:none}
+.p2.sade .p2-gir .zem img{animation:none}
+
+/* v002b: Matematik Köyü teknik kartları, geniş 5. dünya kartı, Sihirli Matematik Dersleri kitapları */
+.p2-tek{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:40px}
+.p2-tek>div{padding:20px 16px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(127,240,224,.3);transition:transform .35s,background .35s}
+.p2-tek>div:hover{transform:translateY(-6px);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08))}
+.p2-tek i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(127,240,224,.16);font-style:normal;font-size:28px}
+.p2-tek h3{font-size:20px;margin-top:12px;color:#fff}
+.p2-tek p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#d6e6f2}
+.p2-dk.genis{grid-column:1/-1;min-height:clamp(240px,22vw,300px)}
+.p2-dk.genis .y{right:30%}
+.p2-kitap{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;min-height:clamp(300px,34vw,440px)}
+.p2-kitap>img{width:min(40%,230px);height:auto;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.p2-kitap>img:first-child{transform:rotate(-8deg) translateX(14%)}
+.p2-kitap>img:nth-child(2){transform:rotate(6deg) translate(-6%,-6%)}
+.p2-kitap:hover>img:first-child{transform:rotate(-11deg) translate(6%,-4%)}
+.p2-kitap:hover>img:nth-child(2){transform:rotate(9deg) translate(2%,-10%)}
+.p2-kitap .kr{position:absolute;right:2%;bottom:-4%;height:62%}
+.p2-kitap .kr img{height:100%;width:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));animation:p2Sal 6s ease-in-out infinite}
+@media(max-width:1180px){.p2-tek{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.p2-tek{grid-template-columns:minmax(0,1fr)}.p2-dk.genis .y{right:34%}.p2-kitap .kr{height:48%}}
+html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
@@ -279,10 +521,16 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <nav aria-label="Ana menü">
   <div class="wrap">
     <a class="logo" href="#giris" aria-label="Polvikland ana sayfa"><img src="img_v002/logo.png" alt="Polvikland"></a>
-    <ul>
-      <li><a href="./">Çizgi filmler</a></li>
-      <li><a href="#kurs-girisi">Kurs girişi</a></li>
-      <li><a class="yt" href="https://www.youtube.com/@polvikland">YouTube</a></li>
+    <button class="p2-men" type="button" aria-expanded="false" aria-controls="p2ul" aria-label="Menüyü aç"><span></span></button>
+    <ul id="p2ul">
+      <li><a href="#ust">Ana Sayfa</a></li>
+      <li><a href="#d-bilsem">BİLSEM</a></li>
+      <li><a href="#d-mat">Matematik Köyü</a></li>
+      <li><a href="#d-ders">Sihirli Matematik Dersleri</a></li>
+      <li><a href="#d-koc">Koçluk</a></li>
+      <li><a href="#d-film">Çizgi Filmler</a></li>
+      <li><a href="#d-oyun">Oyunlar</a></li>
+      <li><a class="p2-giris" id="nGiris" href="#kurs-girisi">Giriş Yap</a></li>
     </ul>
   </div>
 </nav>
@@ -300,7 +548,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script src="kilit/kilit_v001.js"></script>
 <script>
 {
-/* Polvikland – herkese açık sayfa (08.12.2026): yalnız çizgi filmler (YouTube). Dersler, testler, oyunlar, Koçluk ve BİLSEM kurs koduyla açılır. */
+/* Polvikland – herkese açık SİNEMATİK ana sayfa v003 (10.12.2026).
+   Akış: Karşılama → Eğitim dünyaları → BİLSEM Akademisi → Matematik → Koçluk → Çizgi filmler ve oyunlar → Son çağrı.
+   Çizgi filmler YouTube'da açık; dersler, oyunlar, Koçluk (platform, site.bin) ve BİLSEM (bilsem/) kurs koduyla açılır.
+   Erişim sistemi değişmedi: PVKilit.ac + site.bin?v=3 (platform v003: Polvik Koçluk); kod kayıtlıysa platform doğrudan açılır. localStorage'a dokunulmaz. */
 const V = [
   {n:1, rng:"0'dan 9'a", ttl:"Rakamlar", id:"_jBtubY4I7k", d:"2026-11-17T19:00"},
   {n:2, rng:"10'dan 19'a", ttl:"Onluk ve birlik · Sandık Kaçtı!", id:"veqfzb8GwOE", d:"2026-11-23T17:00"},
@@ -315,26 +566,201 @@ const V = [
 const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const now = new Date(), acik = v => !!(v.id && v.d && new Date(v.d) <= now);
 const ESC = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AZ = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DAR = matchMedia("(max-width: 980px), (pointer: coarse)").matches;
+const SADE = AZ || DAR || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.connection && navigator.connection.saveData);
+const I = "img_v004/";
+const kr = (ad, k, b, ek) => '<img src="' + I + ad + "_" + k + '.webp" srcset="' + I + ad + "_" + k + ".webp " + k + "w, " + I + ad + "_" + b + ".webp " + b + 'w" sizes="(max-width:980px) 40vw, 22vw" alt="' + ek + '" loading="lazy" decoding="async">';
+const KR = {polvik: ["polvik", 360, 640, "Polvik, pilot gözlüklü, kırmızı atkılı turuncu tilki"], maya: ["maya", 280, 480, "Maya, pembe fiyonklu mor kedi, elinde kitap"], kopuk: ["kopuk", 340, 600, "Köpük, ters mavi şapkalı krem renkli yavru köpek"]};
+const krImg = (n, ek) => kr(KR[n][0], KR[n][1], KR[n][2], ek == null ? KR[n][3] : ek);
+const zemin = (ad, alt, yuk) => '<img class="z" src="' + I + ad + '_1400.webp" srcset="' + I + ad + "_800.webp 800w, " + I + ad + '_1400.webp 1400w" sizes="(max-width:980px) 100vw, 55vw" width="1400" height="788" alt="' + alt + '"' + (yuk ? "" : ' loading="lazy"') + ' decoding="async">';
 const kart = v => {
-  const on = acik(v), resim = v.n <= 8 ? '<img src="img_v002/b0' + v.n + '.jpg" alt="Bölüm ' + v.n + ' kapağı" loading="lazy">' : '<div class="ph">' + ESC(v.rng) + "</div>";
+  const on = acik(v), resim = v.n <= 8 ? '<img src="img_v002/b0' + v.n + '.jpg" alt="Bölüm ' + v.n + ' kapağı" loading="lazy" width="640" height="360">' : '<div class="ph">' + ESC(v.rng) + "</div>";
   const ic = '<div class="pic">' + resim + (on ? '<span class="pill">▶ YouTube\'da izle</span>' : '<span class="pill w">' + (v.d ? new Date(v.d).getDate() + " " + AY[new Date(v.d).getMonth()] + "'da" : "Hazırlanıyor") + "</span>") +
     '</div><div class="t"><span class="no">Bölüm ' + v.n + '</span><span class="rng">' + ESC(v.rng) + '</span><span class="ttl">' + ESC(v.ttl) + "</span></div>";
   return on ? '<a class="les" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">' + ic + "</a>" : '<div class="les">' + ic + "</div>";
 };
-document.getElementById("app").innerHTML =
-  '<header class="hero"><div class="scene"><img src="img_v002/hero_banner.jpg" alt="Polvik, Maya ve Köpük Polvikland köyündeki taş köprünün önünde el sallıyor"></div>' +
-  '<div class="intro"><div class="wrap"><div><h1>Polvikland Matematik<span>Çizgi filmlerle matematik</span></h1>' +
-  '<div class="btns"><a class="btn sun" href="https://www.youtube.com/@polvikland" target="_blank" rel="noopener">YouTube kanalımız</a><a class="btn line" href="#kurs-girisi">Kurs öğrencisi girişi</a></div></div>' +
-  '<div><p>Polvik, Maya, Köpük ve Lumi her bölümde bir gizemi sayılarla çözer. Çizgi filmler YouTube\'da herkese açık. Dersler, testler, oyunlar, Koçluk ve BİLSEM hazırlığı Sihirli Matematik kurs öğrencilerine özeldir.</p></div>' +
-  "</div></div></header>" +
-  '<section class="band"><div class="wrap"><h2>Çizgi filmler</h2><p class="lead">1. sınıf matematik bölümleri. Kartlara dokununca YouTube\'da açılır.</p><div class="path">' + V.map(kart).join("") + "</div></div></section>" +
-  '<section class="band paper" id="kurs-girisi"><div class="wrap" style="text-align:center"><h2>Kurs öğrencisi girişi</h2>' +
-  '<p class="lead">Ders testleri, oyunlar, Köpük Koçluk ve BİLSEM hazırlığı için öğretmeninden aldığın kurs kodunu yaz. Kod yalnız bu cihazda hatırlanır.</p>' +
-  '<button class="btn sun" type="button" id="kGiris">Kurs koduyla gir →</button></div></section>';
+const bolumSay = V.filter(acik).length;
+const cip = a => '<ul class="p2-cip">' + a.map((x, i) => '<li class="p2-r g' + (i % 5 + 1) + '">' + ESC(x) + "</li>").join("") + "</ul>";
+const say = a => '<div class="p2-say">' + a.map(([n, e, t], i) => '<div class="p2-r g' + (i + 1) + '"><b data-say="' + n + '" data-ek="' + e + '">' + n.toLocaleString("tr-TR") + e + "</b><span>" + t + "</span></div>").join("") + "</div>";
+const bas = (ust, h, lead, ek) => '<span class="p2-ust p2-r">' + ust + '</span><h2 class="p2-h2 p2-r g1">' + h + "</h2>" + (lead ? '<p class="p2-lead p2-r g2">' + lead + "</p>" : "") + (ek || "");
+const sahne = (z, alt, icerik, sinif) => '<div class="p2-sah p2-r' + (sinif ? " " + sinif : "") + '">' + zemin(z, alt) + icerik + "</div>";
+const kSah = (n, stil, sd) => '<div class="kr" style="' + stil + (sd ? ";--sd:" + sd : "") + '" data-der=".5">' + krImg(n) + "</div>";
+
+const DUN = [
+  {h:"#d-bilsem", z:"zemin_bilsem", no:"01 · BİLSEM AKADEMİSİ", t:"BİLSEM Akademisi", p:"Zekâ oyunları, konu testleri ve denemelerle BİLSEM'e hazırlık.", k:"maya", t1:"rgba(36,14,86,.96)", t2:"rgba(70,30,150,.55)"},
+  {h:"#d-mat", z:"zemin_matematik", no:"02 · POLVİKLAND MATEMATİK KÖYÜ", t:"Polvikland Matematik Köyü", p:"Parmak saymadan zihinden işlem, ritmik sayma, bölme, 99 × 99'a kadar çarpma, denklem ve problem.", k:"kopuk", t1:"rgba(6,60,80,.96)", t2:"rgba(10,110,130,.5)"},
+  {h:"#d-koc", z:"zemin_kocluk", no:"03 · POLVİK KOÇLUK", t:"Polvik Koçluk", p:"Kişisel program, günlük görevler, denemeler ve gelişim takibi.", k:"polvik", t1:"rgba(14,62,30,.96)", t2:"rgba(40,110,40,.45)"},
+  {h:"#d-film", z:"zemin_film", no:"04 · ÇİZGİ FİLMLER VE OYUNLAR", t:"Çizgi Filmler ve Oyunlar", p:"3D çizgi film bölümleri ve karakterli matematik oyunları.", k:"kopuk", t1:"rgba(92,20,70,.96)", t2:"rgba(230,90,60,.45)", ayna:1},
+  {h:"#d-ders", z:"zemin_son", no:"05 · SİHİRLİ MATEMATİK DERSLERİ", t:"Sihirli Matematik Dersleri", p:"Matematik Köyü'ndeki teknikler, Sihirli Matematik derslerinde öğretmenle adım adım.", k:"maya", t1:"rgba(60,36,6,.96)", t2:"rgba(160,100,20,.45)", genis:1}
+];
+const TEK = [
+  ["🖐️", "Parmak saymadan toplama ve çıkarma", "Sayıları parçalayarak ve Sihirli Onluk Köprüsü'yle (“8'in kankası 2”) toplama ve çıkarmayı zihinden yapar; parmakla tek tek saymayı bırakır."],
+  ["🥁", "Ritmik sayma", "İkişer, üçer, beşer, onar… ritimle ileri ve geri sayar; çarpım tablosuna sağlam bir temel kurar."],
+  ["➗", "Bölme işlemi teknikleri", "Bölmeyi adım adım ve kısa yollarla, zihinden yapmayı öğrenir."],
+  ["✖️", "1 × 1'den 99 × 99'a zihinden işlem", "Çarpım tablosundan iki basamaklı çarpmalara kadar işlemleri kâğıt kalemsiz, zihinden yapmayı öğrenir."],
+  ["⚖️", "Denklem kurma ve problem çözme", "Problemi okur, verileni ve isteneni ayırır, denklemi kurar ve adım adım çözer."]
+];
+const OYN = [["🪷", "Nilüfer Zıplama", "Parmak saymadan toplama"], ["🍎", "Elma Tabağı", "Sayıları parçalama"], ["🌉", "Sihirli Onluk Köprüsü", "Ona tamamlama, kankalar"], ["➕", "Köprüden Geçiyoruz", "Eldeli toplama"], ["➖", "Köprüden Geri Dönüyoruz", "Eldeli çıkarma"]];
+const parcacik = n => Array.from({length: n}, () => '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;--s:" + (3 + Math.random() * 6).toFixed(1) + "px;--t:" + (9 + Math.random() * 10).toFixed(1) + "s;--d:-" + (Math.random() * 18).toFixed(1) + "s;--x:" + (Math.random() * 80 - 40).toFixed(0) + 'px"></i>').join("");
+const bulut = () => [[12, 420, 150, 70, -20], [26, 300, 110, 95, -60], [6, 520, 170, 120, -95], [34, 260, 90, 80, -35]].map(([t, w, h, s, d]) => '<div class="p2-bulut" style="top:' + t + "%;width:" + w + "px;height:" + h + "px;animation-duration:" + s + "s;animation-delay:" + d + 's"></div>').join("");
+
+document.body.classList.add("p2");
+const atm = document.createElement("div"); atm.className = "p2-atm"; document.body.prepend(atm);
+document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : "") + '">' +
+  /* 1. Karşılama */
+  '<span id="giris"></span><section class="p2-gir" id="ust" data-atm="#0b1838" aria-label="Karşılama">' +
+  '<div class="zem" data-der=".25"><img src="' + I + 'zemin_giris_1600.webp" srcset="' + I + "zemin_giris_900.webp 900w, " + I + 'zemin_giris_1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Altın kapının ardında çiçekli çayır, şelaleli uçan adalar ve uzakta büyülü bir akademi" fetchpriority="high"></div>' +
+  '<div class="ort"></div>' + (SADE ? "" : bulut() + '<div class="p2-isik" aria-hidden="true">' + parcacik(24) + "</div>") +
+  '<div class="p2-w ic"><div>' +
+  '<img class="p2-logo" src="img_v002/logo.png" alt="Polvikland logosu" width="240" height="120">' +
+  "<h1 aria-label=\"POLVIKLAND\">" + [..."POLVIKLAND"].map((h, i) => '<span style="--i:' + i + '" aria-hidden="true">' + h + "</span>").join("") + "</h1>" +
+  '<p class="alt">Öğrenmenin Maceraya Dönüştüğü Dünya</p>' +
+  '<p class="acik">Matematik, BİLSEM hazırlığı, öğrenci koçluğu ve eğitici çizgi filmler tek bir büyülü dünyada!</p>' +
+  '<div class="p2-btns"><a class="p2-b alt" href="#dunyalar">Keşfetmeye Başla ✨</a><a class="p2-b cam" href="#d-bilsem">BİLSEM Akademisi</a></div></div>' +
+  '<div class="p2-kad" aria-label="Polvik, Maya ve Köpük">' +
+  '<div class="k maya"><div data-fare="14">' + krImg("maya") + '</div></div><div class="k polvik"><div data-fare="22">' + krImg("polvik") + '</div></div><div class="k kopuk"><div data-fare="30">' + krImg("kopuk") + "</div></div></div></div>" +
+  '<a class="p2-asagi" href="#dunyalar" aria-label="Aşağı kaydır"></a></section>' +
+
+  /* 2. Eğitim dünyalarımız */
+  '<section class="p2-bol" id="dunyalar" data-atm="#101b45"><div class="p2-w p2-orta">' +
+  bas("Eğitim dünyalarımız", "Beş büyülü <em>dünya</em>, tek macera", "Her dünyada aynı karakterler, aynı teknikler. Çocuk nereden başlarsa başlasın, yol hep aynı köye çıkar.") +
+  '<div class="p2-dun">' + DUN.map((d, i) => '<a class="p2-dk p2-r g' + (i % 2 + 1) + (d.genis ? " genis" : "") + '" href="' + d.h + '" style="--t1:' + d.t1 + ";--t2:" + d.t2 + '">' +
+    '<img class="z" src="' + I + d.z + '_800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">' +
+    '<div class="y"><span class="no">' + d.no + "</span><h3>" + d.t + "</h3><p>" + d.p + '</p><span class="git">Keşfet →</span></div>' +
+    krImg(d.k, "").replace("<img ", '<img class="kr"' + (d.ayna ? ' style="transform:scaleX(-1)"' : "") + " ") + "</a>").join("") + "</div></div></section>" +
+
+  /* 3. BİLSEM Akademisi */
+  '<section class="p2-bol" id="d-bilsem" data-atm="#231255" style="--vurgu:#ffd36b"><div class="p2-w p2-ikili">' +
+  sahne("zemin_bilsem", "Yeşil kristalli büyülü akademi kapısı, ardında uçan adalar", '<div class="p2-tabela" aria-hidden="true">BİLSEM AKADEMİSİ<small>POLVİKLAND</small></div>' + kSah("polvik", "left:1%;height:64%", "-1s")) +
+  "<div>" + bas("BİLSEM Akademisi", "Zekâya açılan <em>büyülü kapı</em>", "Polvik kapıda bekliyor: her gün 30 dakikalık programla görsel mantık, uzamsal düşünme, dikkat ve hafıza.") +
+  cip(["Görsel mantık", "Örüntüler", "Ayna ve simetri", "Uzamsal düşünme", "Dikkat ve hafıza", "Zekâ oyunları", "Konu testleri", "Denemeler"]) +
+  say([[20, "", "zekâ oyunu"], [2700, "+", "özgün soru"], [12, "", "haftalık program"], [18, "", "konu anlatımı"]]) +
+  '<p class="p2-not p2-r"><b>1. sınıf programı hazır.</b> 2. ve 3. sınıf hazırlanıyor. Sorular Polvikland\'ın özgün sorularıdır; sesli yönergeler ve veli raporu vardır.</p>' +
+  '<div class="p2-btns p2-r"><a class="p2-b alt" href="bilsem/">BİLSEM Dünyasına Gir →</a></div></div></div></section>' +
+
+  /* 4. Matematik */
+  '<section class="p2-bol" id="d-mat" data-atm="#07344a" style="--vurgu:#7ff0e0"><div class="p2-w"><div class="p2-ikili ters">' +
+  sahne("zemin_matematik", "Çiçekli ormanda taş köprü, yanında Polvik", kSah("kopuk", "right:22%;height:46%", "-2s") + kSah("maya", "right:3%;height:52%", "-.5s")) +
+  "<div>" + bas("Polvikland Matematik Köyü", "Kâğıt kalemsiz, <em>zihinden</em> matematik", "Matematik Köyü'nde çocuk işlemi ezberlemez, zihninde kurar. Toplamadan denkleme kadar her teknik adım adım; çizgi film, kitap ve oyunlarla pekişir.") +
+  '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" data-git="sinif-1">Matematik Köyü\'ne Gir →</button><a class="p2-b cam" href="#d-ders">Sihirli Matematik Dersleri</a></div></div></div>' +
+  '<div class="p2-tek">' + TEK.map(([e, t, a], i) => '<div class="p2-r g' + (i % 5 + 1) + '"><i aria-hidden="true">' + e + "</i><h3>" + t + "</h3><p>" + a + "</p></div>").join("") + "</div>" +
+  '<div class="p2-dene p2-r" id="d-dene"><h3>Hemen dene: <em>Sihirli Onluk Köprüsü</em></h3><p>Parmak saymadan, kitaptaki sırayla çöz. Yanlışta ipucu yok, bir daha düşün!</p><div id="apDk" aria-live="polite"></div></div></div></section>' +
+
+  /* 5. Koçluk */
+  '<section class="p2-bol" id="d-koc" data-atm="#0e3a24" style="--vurgu:#ffd36b"><div class="p2-w p2-ikili">' +
+  sahne("zemin_kocluk", "Göl kenarında çiçekler arasında tahta çalışma masası",
+    '<div class="p2-harita" aria-label="Örnek görünüm: haftalık çalışma haritası"><h4>Bu haftaki yolum</h4><div class="gn">' + ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map((g, i) => '<span class="' + (i < 3 ? "t" : i === 3 ? "d" : "") + '"><i>' + (i < 3 ? "✓" : i === 3 ? "★" : "") + "</i>" + g + "</span>").join("") + '</div><div class="ck">' + [40, 70, 55, 90, 65, 30, 80].map(h => '<i style="--h:' + h + '%"></i>').join("") + "</div><small>Örnek görünüm</small></div>" +
+    kSah("polvik", "left:0;height:68%", "-1.2s") + kSah("kopuk", "right:20%;height:44%", "-2.5s") + kSah("maya", "right:1%;height:58%", "-.3s"), "kocS") +
+  "<div>" + bas("Polvik Koçluk", "Her gün biraz daha <em>ileri</em>", "Polvik Koçluk tanışma testiyle başlar, çocuğa göre haftalık program kurar ve her gün 3 küçük görev verir.") +
+  cip(["Kişisel çalışma planı", "Günlük görevler", "Hedefler ve yol haritası", "Gelişim takibi", "Mini ve genel denemeler", "Otomatik koç: Polvik", "Kursta öğretmen desteği", "Veli raporu"]) +
+  '<p class="p2-not p2-r">Hesap açmak gerekmez; ilerleme yalnız çocuğun kendi cihazında tutulur.</p>' +
+  '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" data-git="kocluk">Koçluk Sistemini Keşfet →</button></div></div></div></section>' +
+
+  /* 5b. Sihirli Matematik Dersleri */
+  '<section class="p2-bol" id="d-ders" data-atm="#3a2408" style="--vurgu:#ffd36b"><div class="p2-w p2-ikili ters">' +
+  '<div class="p2-kitap p2-r"><img src="img_v002/kitap_kapak.jpg" alt="Polvikland Matematik 1. Sınıf 1. Kitap kapağı" loading="lazy" width="620" height="877"><img src="img_v002/kitap2_kapak.jpg" alt="Matematiğin Sihirli Yolları kitap kapağı" loading="lazy" width="620" height="877">' +
+  '<div class="kr">' + krImg("maya") + "</div></div>" +
+  "<div>" + bas("Sihirli Matematik Dersleri", "Tekniklerin <em>öğretmenle</em> öğrenildiği yer", "Polvikland, Sihirli Matematik kurslarının (Maltepe ve Bostancı) çocuklar için kurduğu dünyadır. Matematik Köyü'ndeki teknikler derslerde öğretmenle, adım adım öğretilir; çizgi film, kitap, oyun ve Polvik Koçluk ile evde pekişir.") +
+  cip(["Parmak saymadan toplama ve çıkarma", "Ritmik sayma", "Bölme teknikleri", "1 × 1'den 99 × 99'a zihinden işlem", "Denklem ve problem çözme", "BİLSEM hazırlık"]) +
+  '<p class="p2-not p2-r">Kurs öğrencileri kurs koduyla Polvikland\'daki bütün derslere, oyunlara, Polvik Koçluk\'a ve BİLSEM Akademisi\'ne girer. Ders saatleri ve kayıt bilgisi için Instagram\'dan yazabilirsiniz.</p>' +
+  '<div class="p2-btns p2-r"><a class="p2-b alt" href="https://www.instagram.com/sihirlimatematikmaltepe/" target="_blank" rel="noopener">Maltepe · bilgi al</a><a class="p2-b alt" href="https://www.instagram.com/sihirlimatematikbostanci/" target="_blank" rel="noopener">Bostancı · bilgi al</a></div></div></div></section>' +
+
+  /* 6. Çizgi filmler ve oyunlar */
+  '<section class="p2-bol" id="d-film" data-atm="#3a1240" style="--vurgu:#ffb36b"><div class="p2-w"><div class="p2-ikili ters">' +
+  sahne("zemin_film", "Gün batımında gülen, çiçekli büyülü macera kapısı", kSah("maya", "left:5%;height:50%", "-.8s") + kSah("polvik", "right:25%;height:62%", "-2s") + kSah("kopuk", "right:4%;height:50%", "-1.4s")) +
+  "<div>" + bas("Çizgi filmler ve oyunlar", "Macera kapısı <em>açıldı!</em>", "Her bölümde bir gizem, her oyunda yeni bir rekor. Çizgi filmler YouTube'da herkese açık ve ücretsiz.") +
+  cip(["Eğitici çizgi filmler", "Matematik maceraları", "Karakterli zekâ oyunları", "“Sen söyle!” anları", "Oyunla öğrenme"]) +
+  '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" data-git="oyunlar">Macerayı Başlat →</button><a class="p2-b cam" href="https://www.youtube.com/@polvikland" target="_blank" rel="noopener">YouTube kanalı</a></div></div></div>' +
+  '<h3 class="p2-h2 p2-r" style="font-size:clamp(28px,3.4vw,42px);margin-top:64px">Polvikland çizgi filmleri <span style="color:var(--vurgu)">· ' + bolumSay + ' bölüm</span></h3>' +
+  '<div class="p2-fok"><button type="button" data-y="-1" aria-label="Önceki bölümler">←</button><button type="button" data-y="1" aria-label="Sonraki bölümler">→</button></div>' +
+  '<div class="p2-film" id="apFilm">' + V.map(kart).join("") + "</div>" +
+  '<h3 class="p2-h2 p2-r" id="d-oyun" style="font-size:clamp(28px,3.4vw,42px);margin-top:56px">Oyunlar</h3>' +
+  '<div class="p2-oyn">' + OYN.map(([e, t, s], i) => '<div class="p2-r g' + (i + 1) + '"><i aria-hidden="true">' + e + "</i><b>" + t + "</b><span>" + s + "</span></div>").join("") + "</div>" +
+  '<p class="p2-not p2-r">Matematik oyunlarının yanında BİLSEM Akademisi\'nde <b>20 zekâ oyunu</b> var: ayna, katlama, küp, hafıza, terazi ve daha fazlası.</p></div></section>' +
+
+  /* 7. Son çağrı */
+  '<section class="p2-son" id="kurs-girisi" data-atm="#0b1838">' + zemin("zemin_son", "", false).replace('alt=""', 'alt="" aria-hidden="true"') +
+  '<div class="p2-w"><div class="trio p2-r">' + krImg("maya", "") + krImg("polvik", "") + krImg("kopuk", "") + "</div>" +
+  '<h2 class="p2-h2 p2-r g1">Sen de <em>POLVIKLAND</em> macerasına katıl!</h2>' +
+  '<p class="p2-lead p2-r g2" style="margin-left:auto;margin-right:auto">Çizgi filmler herkese açık. Dersler, oyunlar, Polvik Koçluk ve BİLSEM Akademisi Sihirli Matematik kurs öğrencilerine kurs koduyla açılır. Üyelik ve ödeme yok; kodu öğretmeninden alırsın.</p>' +
+  '<div class="p2-btns p2-r g3"><button class="p2-b alt" type="button" id="kGiris">Kurs koduyla giriş yap →</button><a class="p2-b cam" href="#d-film">Çizgi filmleri izle</a></div>' +
+  '<div class="p2-ig p2-r g4"><a href="https://www.instagram.com/sihirlimatematikmaltepe/" target="_blank" rel="noopener">Kurs bilgisi · Maltepe</a><a href="https://www.instagram.com/sihirlimatematikbostanci/" target="_blank" rel="noopener">Kurs bilgisi · Bostancı</a><a href="https://www.instagram.com/polvikland/" target="_blank" rel="noopener">@polvikland</a></div></div></section></div>';
 document.getElementById("yil").textContent = now.getFullYear();
-const ac = () => PVKilit.ac({ bin: "site.bin?v=2", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
-  acildi: js => { document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); } });
-document.getElementById("kGiris").addEventListener("click", ac);
+
+/* --- Menü: yarı saydam, kaydırınca koyulaşır; telefonda açılır --- */
+const nav = document.querySelector("nav"), men = nav.querySelector(".p2-men");
+const navKay = () => nav.classList.toggle("kay", scrollY > 30);
+const menKapat = () => { nav.classList.remove("ac"); if (men) { men.setAttribute("aria-expanded", "false"); men.setAttribute("aria-label", "Menüyü aç"); } };
+if (men && !men.dataset.bagli) {
+  men.dataset.bagli = "1";
+  men.addEventListener("click", () => { const a = !nav.classList.contains("ac"); nav.classList.toggle("ac", a); men.setAttribute("aria-expanded", a); men.setAttribute("aria-label", a ? "Menüyü kapat" : "Menüyü aç"); });
+  nav.addEventListener("click", e => { if (e.target.closest("ul a")) menKapat(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("ac")) { menKapat(); men.focus(); } });
+}
+
+/* --- Görünce belirme + sayaçlar + atmosfer --- */
+const sayYaz = el => { const n = +el.dataset.say, ek = el.dataset.ek || "", b0 = performance.now(), T = AZ ? 1 : 1500;
+  const adim = t => { const p = Math.min(1, (t - b0) / T); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString("tr-TR") + ek; if (p < 1) requestAnimationFrame(adim); };
+  requestAnimationFrame(adim); };
+const IO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add("gor"); if (e.target.dataset.say) sayYaz(e.target); IO.unobserve(e.target); }), {threshold: .15, rootMargin: "0px 0px -6% 0px"});
+document.querySelectorAll(".p2-r,.p2-sah,[data-say]").forEach(el => IO.observe(el));
+const ATM = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) atm.style.setProperty("--atm", e.target.dataset.atm); }), {rootMargin: "-45% 0px -50% 0px"});
+document.querySelectorAll("[data-atm]").forEach(s => ATM.observe(s));
+
+/* --- Paralaks (yalnız masaüstü, hareket azaltma kapalıyken) --- */
+let rafVar = 0;
+const der = [...document.querySelectorAll(".p2-gir .zem,.p2-sah>img.z,.p2-son>img.z")];
+const kayCiz = () => { rafVar = 0; navKay(); if (SADE) return;
+  const H = innerHeight;
+  der.forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
+    const p = (r.top + r.height / 2 - H / 2) / H; el.style.transform = el.parentElement.classList.contains("p2-gir") ? "translate3d(0," + (scrollY * .25).toFixed(1) + "px,0)" : "translate3d(0," + (p * -40).toFixed(1) + "px,0)"; }); };
+const kayDinle = () => { if (!rafVar) rafVar = requestAnimationFrame(kayCiz); };
+addEventListener("scroll", kayDinle, {passive: true}); kayCiz();
+const gir = document.getElementById("ust"), fare = [...gir.querySelectorAll("[data-fare]")];
+const fareDinle = e => { if (SADE) return; const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  fare.forEach(el => { const d = +el.dataset.fare; el.style.transform = "translate3d(" + (-x * d).toFixed(1) + "px," + (-y * d * .4).toFixed(1) + "px,0)"; }); };
+gir.addEventListener("pointermove", fareDinle);
+
+/* --- Çizgi film şeridi --- */
+const film = document.getElementById("apFilm");
+document.querySelectorAll(".p2-fok button").forEach(b => b.addEventListener("click", () => film.scrollBy({left: +b.dataset.y * film.clientWidth * .8, behavior: AZ ? "auto" : "smooth"})));
+
+/* --- Hemen dene: Sihirli Onluk Köprüsü (kitaptaki sıra; cevabı ele veren mesaj yok) --- */
+const IN = {6:"'nın", 7:"'nin", 8:"'in", 9:"'un"}, YI = {2:"'yi", 3:"'ü", 4:"'ü", 5:"'i", 6:"'yı", 7:"'yi", 8:"'i", 9:"'u"};
+const ADIM = ["Büyük sayı", "Kankasını bul", "Parçala", "Köprüye gönder", "Kalanı ekle"];
+const karis = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dk = document.getElementById("apDk");
+let D;
+const yeniD = () => { const a = 6 + Math.floor(Math.random() * 4); const b = 11 - a + Math.floor(Math.random() * (2 * a - 11)); D = {a, b, ka: 10 - a, r: b - (10 - a), sira: Math.random() < .5 ? [a, b] : [b, a], s: 0}; dCiz(); };
+const dCiz = () => {
+  const {a, b, ka, r, s, sira} = D;
+  const kop = Array.from({length: 10}, (_, i) => '<i class="' + (s >= 1 && i < a ? "m" : s >= 2 && i >= a ? "t" : "") + '"></i>').join("");
+  const sor = [["Hangisi büyük sayı?", sira, a], [a + IN[a] + " kankası kaç?", karis([ka - 1, ka, ka + 1].filter(x => x > 0)), ka],
+    [b + YI[b] + " " + ka + " ve kaça parçalarız?", karis([r - 1, r, r + 1].filter(x => x > 0)), r], ["Köprü 10 oldu! 10 + " + r + " = ?", karis([9 + r, 10 + r, 11 + r]), 10 + r]][s];
+  const adimNo = [0, 1, 2, 4][s] ?? 5;
+  dk.innerHTML = '<ol class="p2-adim">' + ADIM.map((t, i) => '<li class="' + (i < adimNo || s > 3 ? "ok" : i === adimNo ? "on" : "") + '">' + (i + 1) + ". " + t + "</li>").join("") + "</ol>" +
+    '<div class="p2-isl">' + sira[0] + " + " + sira[1] + " = " + (s > 3 ? '<span style="color:#2f8a35">' + (a + b) + "</span>" : "?") + "</div>" +
+    '<div class="p2-kopru" role="img" aria-label="10 taşlı köprü">' + kop + "</div>" +
+    '<div class="p2-agac">' + (s >= 3 ? b + " = " + ka + " + " + r + (s > 3 ? " · " + a + " + " + ka + " = 10 · 10 + " + r + " = " + (a + b) : "") : "") + "</div>" +
+    (s <= 3 ? '<p class="p2-soru">' + sor[0] + '</p><div class="p2-sec">' + sor[1].map(x => '<button type="button" data-x="' + x + '">' + x + "</button>").join("") + "</div>"
+      : '<p class="p2-soru">Harika! Parmak saymadan, zihinden çözdün. 🎉</p><div class="p2-sec"><button type="button" id="apYeni" style="min-width:200px;font-size:22px">Bir soru daha</button></div>') +
+    '<p class="p2-dmsg"></p>';
+  dk.querySelectorAll(".p2-sec button[data-x]").forEach(btn => btn.addEventListener("click", () => {
+    if (+btn.dataset.x === sor[2]) { D.s++; dCiz(); if (D.s > 3 && window.confetti && !AZ) confetti({particleCount: 90, spread: 70, origin: {y: .7}}); }
+    else { btn.classList.add("no"); dk.querySelector(".p2-dmsg").textContent = "Bir daha düşün!"; }
+  }));
+  const yb = document.getElementById("apYeni"); if (yb) yb.addEventListener("click", yeniD);
+};
+yeniD();
+
+/* --- Kurs girişi: mevcut kilit; hedef bölüm platformun kendi adresiyle (#sinif-1, #oyunlar, #kocluk) --- */
+const temizle = () => { removeEventListener("scroll", kayDinle); document.body.classList.remove("p2"); nav.classList.remove("kay"); menKapat(); atm.remove(); IO.disconnect(); ATM.disconnect(); };
+const ac = () => PVKilit.ac({ bin: "site.bin?v=3", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
+  acildi: js => { temizle(); document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); } });
+document.querySelectorAll("[data-git]").forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.git); ac(); }));
+document.getElementById("kGiris").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); ac(); });
+const nGir = document.getElementById("nGiris"); if (nGir) nGir.addEventListener("click", e => { e.preventDefault(); menKapat(); history.replaceState(null, "", location.pathname + location.search); ac(); });
 if (PVKilit.kodVar()) ac();
 }
 </script>
