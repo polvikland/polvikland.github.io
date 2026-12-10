@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap");
 /* Polvikland BİLSEM v001 – tablet + bilgisayar, yatay + dikey; yatay kaydırma yok */
 :root { --lacivert: #1b2a4a; --gunes: #ffc93c; --gok: #e9f4ff; --yesil: #2fa84f; --kirmizi: #e5322a; --mavi: #2a6fe0; --kart: #fff; --golge: 0 6px 18px rgba(27,42,74,.14); }
 * { box-sizing: border-box; }
@@ -362,3 +363,28 @@ table.liste th, table.liste td { padding: 10px; text-align: left; border-bottom:
 .bk-kart:disabled { opacity: .55; cursor: default; transform: none; }
 .bk-kart.cozuldu { outline: 3px solid #2fa84f; outline-offset: -3px; }
 .bk-rozet { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.94); color: #1f7a3a; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+
+/* ================= v014 AYDINLIK TEMA (10.12.2026) – platformla aynı renkler: parlak mavi şerit, güneş sarısı, beyaz kartlar, Baloo 2 başlıklar ================= */
+body { background: #eef7ff; background-image: radial-gradient(900px 600px at 6% -10%, rgba(255,214,90,.40), transparent 62%), radial-gradient(800px 600px at 100% 0%, rgba(120,200,255,.40), transparent 60%), radial-gradient(900px 700px at 50% 115%, rgba(140,230,160,.32), transparent 62%), linear-gradient(180deg, #e3f2ff 0%, #f7fbff 50%, #fff8e6 100%); }
+h1, h2, h3, .ust-bar .bas, .kartb b { font-family: "Baloo 2", "Nunito", "Segoe UI", system-ui, sans-serif; letter-spacing: .01em; }
+h1, h2 { color: #0f3d80; }
+.ust-bar { background: linear-gradient(90deg, #1559c4, #1f7fd6 55%, #18a0b8); box-shadow: 0 6px 18px rgba(21,89,196,.22); position: relative; z-index: 2; }
+.ust-bar .bas { font-weight: 800; }
+.yb { background: rgba(255,255,255,.22); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+.yb:hover { background: rgba(255,255,255,.32); }
+.etiket { background: #1f7fd6; }
+.balon { border: 3px solid #ffe08a; box-shadow: 0 6px 0 rgba(255,201,40,.30), 0 12px 26px rgba(21,89,196,.10); }
+.kartb { border: 2px solid #d9e6f7; box-shadow: 0 10px 24px rgba(21,89,196,.10); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.kartb:not(.kilit):hover { transform: translateY(-3px); border-color: #ffc928; box-shadow: 0 16px 32px rgba(255,180,40,.25); }
+.kartb.buyuk { border: 3px solid #f0c040; }
+.cip { border: 2px solid #e6eefa; }
+.hafta, .gorsel { border: 2px solid #e1ebf8; }
+.btn { box-shadow: 0 5px 0 #d99a00; }
+.btn.mavi { background: linear-gradient(180deg, #2f86f0, #1f6fd6); box-shadow: 0 5px 0 #1453a8; }
+/* yan menü: beyaz yerine yumuşak gökyüzü, seçili öğe güneş sarısı */
+.pnl-menu { background: linear-gradient(180deg, #ffffff 0%, #f3f9ff 100%); box-shadow: 2px 0 0 #e3edf9; }
+.pm:hover { background: #fff6d6; }
+.pnl-ic { background: transparent; }
+.pm.secili { background: linear-gradient(90deg, #ffe58a, #fff3c4); color: #0f3d80; box-shadow: 0 3px 0 #f0c040; }
+.pm.secili .pm-s, .pm.grup.ici-secili .pm-s { color: #e07b00; }
+@media (prefers-reduced-motion: reduce) { .kartb { transition: none; } .kartb:not(.kilit):hover { transform: none; } }
