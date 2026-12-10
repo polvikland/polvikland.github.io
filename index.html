@@ -662,69 +662,70 @@ body.p2{background:#0b1838}
 @media(max-width:560px){.p2-tek{grid-template-columns:minmax(0,1fr)}.p2-tek .tahta span{font-size:22px}}
 .p2.sade .p2-tek::before,.p2.sade .p2-tek .ust i{animation:none}
 @media(prefers-reduced-motion:reduce){.p2-tek .tahta span{clip-path:none}}
-/* ================= v007: KURS PLATFORMU teması (html.pvt) – yalnız görünüm, 10.12.2026 =================
-   Platformun kendi CSS değişkenleri koyu masalsı paletle değiştirilir; düzen, dersler, oyunlar, Koçluk, BİLSEM aynen çalışır. */
-:root.pvt{color-scheme:dark!important;--bg:#0b1533;--ink:#f1f5ff;--soft:#b8c5e6;--navy:#1a2f6e;--link:#ffd36b;--sun:#ffc928;--sun2:#ffe27a;--leaf:#6fd67c;--bad:#ff8a7a;--paper:rgba(255,255,255,.06);--card:rgba(20,34,78,.72);--line:rgba(255,255,255,.13)}
-.pvt body{background:#0a1430;background-image:radial-gradient(1100px 700px at 12% -5%,rgba(111,92,255,.30),transparent 60%),radial-gradient(900px 650px at 95% 10%,rgba(63,224,208,.16),transparent 60%),radial-gradient(1000px 800px at 50% 110%,rgba(255,179,71,.12),transparent 60%);background-attachment:fixed}
-.pvt body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 32% 62%,#ffe7a8,transparent),radial-gradient(1.6px 1.6px at 58% 26%,#fff,transparent),radial-gradient(1.1px 1.1px at 76% 72%,#cfe0ff,transparent),radial-gradient(1.3px 1.3px at 88% 34%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 86%,#ffe7a8,transparent),radial-gradient(1px 1px at 46% 92%,#fff,transparent),radial-gradient(1.4px 1.4px at 66% 50%,#fff,transparent)}
+/* ================= v008: KURS PLATFORMU AYDINLIK tema (html.pvt) – 10.12.2026 =================
+   Kullanıcı: "renk çok koyu, biraz daha iç açıcı olsun". Gökyüzü mavisi + güneş sarısı + çimen yeşili; beyaz kartlar.
+   Yalnız görünüm; açık ana sayfa (p2-) DEĞİŞMEZ. */
+:root.pvt{color-scheme:light!important;--bg:#ffffff;--ink:#1d2a4d;--soft:#566282;--navy:#0f3d80;--link:#0f5bc4;--sun:#ffc928;--sun2:#ffe27a;--leaf:#2f9a3c;--bad:#d4412f;--paper:#f0f7ff;--card:#ffffff;--line:#d9e6f7}
+.pvt body{background:#eef7ff;background-image:radial-gradient(900px 600px at 8% -8%,rgba(255,214,90,.45),transparent 62%),radial-gradient(800px 600px at 100% 6%,rgba(120,200,255,.45),transparent 60%),radial-gradient(900px 700px at 50% 112%,rgba(140,230,160,.35),transparent 62%),linear-gradient(180deg,#e3f2ff 0%,#f7fbff 45%,#fff8e6 100%);background-attachment:fixed;color:var(--ink)}
+/* uçuşan renkli konfeti noktaları (durağan) */
+.pvt body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:radial-gradient(5px 5px at 8% 22%,#ffc928,transparent),radial-gradient(4px 4px at 26% 70%,#ff8fb8,transparent),radial-gradient(5px 5px at 47% 14%,#6fc3ff,transparent),radial-gradient(4px 4px at 68% 58%,#7fdc8a,transparent),radial-gradient(5px 5px at 86% 30%,#b48cff,transparent),radial-gradient(4px 4px at 92% 82%,#ffb347,transparent),radial-gradient(4px 4px at 16% 90%,#6fc3ff,transparent)}
 .pvt #app,.pvt footer{position:relative;z-index:1}
-.pvt nav{background:rgba(8,16,42,.78);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.pvt nav ul a:hover,.pvt nav ul a[aria-current=page]{background:rgba(255,211,107,.16);color:#ffe7a8}
-.pvt nav ul a.yt{background:linear-gradient(180deg,#ffd75a,#ffb627);color:#2a1a00;box-shadow:0 4px 14px rgba(255,182,39,.35)}
-/* üst sahne */
-.pvt .hero{background:transparent}
-.pvt .scene{position:relative;background:#120f3a;max-height:58vh;aspect-ratio:1600/560}
-.pvt .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,20,48,0) 45%,rgba(10,20,48,.55) 78%,#0a1430 100%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(10,20,48,.45))}
+/* menü: parlak mavi şerit */
+.pvt nav{background:linear-gradient(90deg,#1559c4,#1f7fd6 55%,#18a0b8);box-shadow:0 6px 20px rgba(21,89,196,.25);color:#fff}
+.pvt nav ul a{color:#fff}
+.pvt nav ul a:hover,.pvt nav ul a[aria-current=page]{background:rgba(255,255,255,.22);color:#fff}
+.pvt nav ul a.yt{background:var(--sun);color:#1d2740;box-shadow:0 3px 0 #c8920a}
+/* üst sahne: karanlık örtü yok, altta yumuşak geçiş */
+.pvt .hero{background:transparent;color:var(--ink)}
+.pvt .scene{position:relative;background:#8fd0ff;max-height:58vh;aspect-ratio:1600/560}
+.pvt .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(238,247,255,0) 62%,rgba(238,247,255,.85) 92%,#eef7ff 100%)}
 .pvt .scene img.pvt-sahne{object-position:50% 34%}
-.pvt .intro{position:relative;margin-top:-40px;padding-top:0}
-.pvt .intro .wrap{background:rgba(18,30,72,.62);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:clamp(20px,3vw,34px);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.pvt h1,.pvt .intro h1{background:linear-gradient(180deg,#fff3c4,#ffc94a 60%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(90,50,0,.35))}
-.pvt .intro h1 span{color:#cfe0ff;-webkit-text-fill-color:#cfe0ff}
-.pvt .devam{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
-/* bölümler ve geçişler */
+.pvt .intro{position:relative;margin-top:-46px;padding-top:0}
+.pvt .intro .wrap{background:#fff;border:3px solid #ffe08a;border-radius:28px;padding:clamp(20px,3vw,34px);box-shadow:0 14px 0 rgba(255,201,40,.35),0 24px 50px rgba(21,89,196,.14)}
+.pvt h1,.pvt .intro h1{color:#0f3d80}
+.pvt .intro h1 span{color:#f08a00}
+.pvt .intro p{color:var(--soft)}
+.pvt .devam{background:#fff6d6;border:2px dashed #ffc928;color:var(--ink)}
+.pvt .devam a{color:#0f5bc4}
+/* bölümler */
 .pvt .wv{display:none}
 .pvt .band,.pvt .paper{background:transparent}
 .pvt .band{position:relative}
-.pvt .band+.band::before,.pvt .wv+.band::before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,211,107,.45),transparent)}
-.pvt h2{color:#fff;text-shadow:0 2px 18px rgba(111,92,255,.35)}
+.pvt .band:nth-of-type(even){background:rgba(255,255,255,.55)}
+.pvt h2{color:#0f3d80}
 .pvt .lead,.pvt .note{color:var(--soft)}
-/* kartlar: cam + parıltı */
-.pvt .grade,.pvt .les,.pvt .step,.pvt .kart,.pvt .quiz,.pvt .sor,.pvt .book,.pvt .lk,.pvt .kol,.pvt .denk button{background:linear-gradient(180deg,rgba(32,48,104,.78),rgba(16,28,66,.78));border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* kartlar: beyaz, yuvarlak, renkli gölge */
+.pvt .grade,.pvt .les,.pvt .step,.pvt .kart,.pvt .quiz,.pvt .sor,.pvt .book,.pvt .lk,.pvt .kol{background:#fff;border:2px solid var(--line);box-shadow:0 10px 26px rgba(21,89,196,.10)}
 .pvt .grade,.pvt .les,.pvt .kart,.pvt .quiz,.pvt .sor,.pvt .book{border-radius:24px}
-.pvt .sor{box-shadow:0 18px 40px rgba(0,0,0,.28),0 0 0 1px rgba(255,211,107,.12)}
-.pvt .grade.on{border-color:rgba(255,201,40,.7);box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 36px -8px rgba(255,201,40,.55)}
-.pvt .grade b{color:#ffd36b}
-.pvt .les:hover,.pvt .grade.on:hover,.pvt .lk:hover,.pvt .denk button:hover{border-color:rgba(255,211,107,.6);box-shadow:0 24px 50px rgba(0,0,0,.35),0 0 40px -10px rgba(255,211,107,.6)}
-.pvt .les .pic{background:linear-gradient(135deg,#3b2f8f,#12285e)}
-.pvt .les.done{border:1px solid rgba(255,201,40,.75)}
-.pvt .oyunk{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 50px rgba(0,0,0,.35);background:linear-gradient(120deg,#2a1f7a,#1b3f8f 55%,#127a8a)}
-.pvt .oyunk::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);transition:left .9s ease;pointer-events:none}
+.pvt .sor{box-shadow:0 10px 0 #ffe08a,0 18px 36px rgba(21,89,196,.10)}
+.pvt .grade.on{border-color:var(--sun);box-shadow:0 8px 0 var(--sun),0 16px 30px rgba(255,180,40,.25)}
+.pvt .grade b{color:#0f5bc4}
+.pvt .grade:nth-child(2) b{color:#2f9a3c}.pvt .grade:nth-child(3) b{color:#e0567f}.pvt .grade:nth-child(4) b{color:#8a5cf0}
+.pvt .les:hover,.pvt .grade.on:hover,.pvt .lk:hover,.pvt .denk button:hover{border-color:#ffc928;box-shadow:0 16px 34px rgba(255,180,40,.30)}
+.pvt .les .pic{background:linear-gradient(135deg,#4fa8ff,#1f7fd6)}
+.pvt .les.done{border:2px solid var(--sun)}
+.pvt .step i{background:var(--sun)}
+.pvt .step:nth-child(2) i{background:#7fdc8a}.pvt .step:nth-child(3) i{background:#8fd0ff}
+/* oyun kartı: gün ışığı renkleri */
+.pvt .oyunk{position:relative;overflow:hidden;border:0;box-shadow:0 14px 34px rgba(255,140,60,.28);background:linear-gradient(120deg,#ff9f43,#ff6fae 55%,#a07cff)}
+.pvt .oyunk::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .9s ease;pointer-events:none}
 .pvt .oyunk:hover::after{left:120%}
 .pvt .oyunk:hover{transform:translateY(-4px)}
+.pvt .oyunk h2{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.18)}.pvt .oyunk p{color:#fff}
 /* düğmeler */
-.pvt .btn.sun{background:linear-gradient(180deg,#ffd75a,#ffb627);color:#2a1a00;box-shadow:0 5px 0 #c77f00,0 10px 24px rgba(255,182,39,.3)}
-.pvt .btn.sun:hover{filter:brightness(1.06)}
-.pvt .btn.line{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
-.pvt .pill{background:linear-gradient(180deg,#ffd75a,#ffb627);color:#2a1a00}
-.pvt .pill.w{background:rgba(255,255,255,.1);color:var(--soft)}
-/* test ve formlar */
-.pvt .opt,.pvt .cevap input,.pvt .sure button,.pvt .adk input,.pvt #pDk{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.18)}
-.pvt .opt:hover:not(:disabled){border-color:#ffd36b}
-.pvt .opt.sec{background:rgba(255,211,107,.16);outline-color:#ffd36b}
-.pvt .dno button{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.18)}
-.pvt .dno .cev{background:rgba(111,140,255,.3);border-color:rgba(150,175,255,.6)}
-.pvt .prog .tamam{background:rgba(111,214,124,.16)}.pvt .prog .kacti{background:rgba(255,138,122,.15)}.pvt .prog .et{background:rgba(255,255,255,.12);color:var(--ink)}
-.pvt .cubuk.et small[style]{color:#ffd36b!important}
-.pvt .balon{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
-.pvt .rod{background:#3b5fd0}
-.pvt th{background:rgba(111,92,255,.35)}
-.pvt table{background:var(--card)}
-.pvt .yild li.on{background:linear-gradient(180deg,#ffd75a,#ffb627);box-shadow:0 0 14px rgba(255,201,40,.5)}
-.pvt .toc li,.pvt .soon div{background:rgba(255,255,255,.05)}
-.pvt footer{background:rgba(6,12,32,.9);border-top:1px solid rgba(255,255,255,.08)}
+.pvt .btn.sun{background:linear-gradient(180deg,#ffe06a,#ffc928);color:#2a1a00;box-shadow:0 5px 0 #d99a00}
+.pvt .btn.sun:hover{filter:brightness(1.05)}
+.pvt .btn.line{color:#0f3d80;border-color:#0f3d80;background:#fff}
+.pvt .oyunk .btn.line,.pvt nav .btn.line{color:#fff;border-color:#fff;background:transparent}
+/* tablo ve küçük parçalar */
+.pvt th{background:#1f7fd6;color:#fff}
+.pvt table{background:#fff}
+.pvt .balon{background:#fff;border-color:var(--line)}
+.pvt .yild li.on{background:var(--sun);border-color:#d99a00}
+.pvt .toc li,.pvt .soon div{background:var(--paper)}
+.pvt footer{background:#0f3d80;color:#dfe9fb;border-top:6px solid #ffc928}
 @media(prefers-reduced-motion:no-preference){.pvt .oyunk,.pvt .lk,.pvt .denk button{transition:transform .25s,box-shadow .25s,border-color .25s}}
 @media(max-width:600px){.pvt .scene{aspect-ratio:16/10}.pvt .intro{margin-top:-24px}.pvt .intro .wrap{border-radius:22px}}
-@media(prefers-reduced-transparency:reduce){.pvt nav,.pvt .intro .wrap,.pvt .grade,.pvt .les,.pvt .kart{-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media print{.pvt body{background:#fff}.pvt body::before{display:none}}
 html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
