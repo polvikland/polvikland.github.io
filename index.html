@@ -727,6 +727,8 @@ body.p2{background:#0b1838}
 @media(prefers-reduced-motion:no-preference){.pvt .oyunk,.pvt .lk,.pvt .denk button{transition:transform .25s,box-shadow .25s,border-color .25s}}
 @media(max-width:600px){.pvt .scene{aspect-ratio:16/10}.pvt .intro{margin-top:-24px}.pvt .intro .wrap{border-radius:22px}}
 @media print{.pvt body{background:#fff}.pvt body::before{display:none}}
+/* v009: tıklanır Koçluk çipleri */
+.p2-cip-git li{padding:0;border-color:rgba(255,201,40,.45)}.p2-cip-git button{font:inherit;color:inherit;background:none;border:0;padding:8px 14px;cursor:pointer;border-radius:999px;display:inline-flex;gap:6px;align-items:center}.p2-cip-git button span{color:var(--gold,#ffc928);transition:transform .25s}.p2-cip-git li:hover button span{transform:translateX(3px)}.p2-cip-git button:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
 html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -804,6 +806,10 @@ const kart = v => {
 };
 const bolumSay = V.filter(acik).length;
 const cip = a => '<ul class="p2-cip">' + a.map((x, i) => '<li class="p2-r g' + (i % 5 + 1) + '">' + ESC(x) + "</li>").join("") + "</ul>";
+/* v009 (11.12.2026): Koçluk çipleri tıklanır → Koçluk açılır, ilgili bölüme kayar ve parlar. "@id" = ana sayfadaki bölüm. */
+const KOC_HEDEF = [["Kişisel çalışma planı", "#prog"], ["Günlük görevler", ".gorev"], ["Hedefler ve yol haritası", ".yol"], ["Gelişim takibi", "#istatistik"],
+  ["Mini ve genel denemeler", "#denemeler"], ["Otomatik koç: Polvik", ".soran"], ["Kursta öğretmen desteği", "@d-ders"], ["Veli raporu", "#kRap"]];
+const cipKoc = () => '<ul class="p2-cip p2-cip-git">' + KOC_HEDEF.map(([x], i) => '<li class="p2-r g' + (i % 5 + 1) + '"><button type="button" data-koc="' + i + '">' + ESC(x) + ' <span aria-hidden="true">→</span></button></li>').join("") + "</ul>";
 const say = a => '<div class="p2-say">' + a.map(([n, e, t], i) => '<div class="p2-r g' + (i + 1) + '"><b data-say="' + n + '" data-ek="' + e + '">' + n.toLocaleString("tr-TR") + e + "</b><span>" + t + "</span></div>").join("") + "</div>";
 const bas = (ust, h, lead, ek) => '<span class="p2-ust p2-r">' + ust + '</span><h2 class="p2-h2 p2-r g1">' + h + "</h2>" + (lead ? '<p class="p2-lead p2-r g2">' + lead + "</p>" : "") + (ek || "");
 /* v004: bölüm ilk karelerinden sahneler (karakterler sahnenin içinde, yapıştırma yok) */
@@ -880,7 +886,7 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   '<div class="p2-sahk p2-r">' + sahne5("sahne_kocluk", "Polvik çimenlerde diz çökmüş, elinde kalemle haritaya yol çiziyor; Maya ve Köpük heyecanla izliyor", '<span class="p2-yildiz" aria-hidden="true">★</span><div class="p2-huzme sicak" aria-hidden="true"></div>' + kivilcim(8), "sK") +
     '<div class="p2-harita" aria-label="Örnek görünüm: haftalık çalışma haritası"><h4>Bu haftaki yolum</h4><div class="gn">' + ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map((g, i) => '<span class="' + (i < 3 ? "t" : i === 3 ? "d" : "") + '"><i>' + (i < 3 ? "✓" : i === 3 ? "★" : "") + "</i>" + g + "</span>").join("") + '</div><div class="ck">' + [40, 70, 55, 90, 65, 30, 80].map(h => '<i style="--h:' + h + '%"></i>').join("") + "</div><small>Örnek görünüm</small></div></div>" +
   "<div>" + bas("Polvik Koçluk", "Her gün biraz daha <em>ileri</em>", "Polvik Koçluk tanışma testiyle başlar, çocuğa göre haftalık program kurar ve her gün 3 küçük görev verir.") +
-  cip(["Kişisel çalışma planı", "Günlük görevler", "Hedefler ve yol haritası", "Gelişim takibi", "Mini ve genel denemeler", "Otomatik koç: Polvik", "Kursta öğretmen desteği", "Veli raporu"]) +
+  cipKoc() +
   '<p class="p2-not p2-r">Hesap açmak gerekmez; ilerleme yalnız çocuğun kendi cihazında tutulur.</p>' +
   '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" data-git="kocluk">Koçluk Sistemini Keşfet →</button></div></div></div></section>' +
 
@@ -993,6 +999,32 @@ const pvtAfis = () => {
   uygula(); new MutationObserver(uygula).observe(document.getElementById("app"), { childList: true, subtree: true });
 };
 document.querySelectorAll("[data-git]").forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.git); ac(); }));
+/* v009: Koçluk çipleri */
+let kocIzle = 0;
+const kocBul = () => {
+  clearInterval(kocIzle); let n = 0;
+  kocIzle = setInterval(() => {
+    if (++n > 720) { clearInterval(kocIzle); return; }            // kod yazılıyorsa 3 dakikaya kadar bekle
+    const k = document.getElementById("koc"); if (location.hash !== "#kocluk" || !k || !k.innerHTML) return;
+    clearInterval(kocIzle);
+    const h = sessionStorage.getItem("pv_koc_hedef"); sessionStorage.removeItem("pv_koc_hedef"); if (!h) return;
+    let el = document.querySelector("#koc " + h), not = "";
+    if (el && h !== ".soran") el = el.closest(".kart") || el;
+    if (!el) { const b = document.getElementById("kBasla"); el = b && (b.closest(".kart") || b); not = "Önce kısa tanışma testini çözelim; sonra Polvik bu bölümü senin için hazırlar."; }
+    if (!el) return;
+    if (not) { const p = document.createElement("p"); p.className = "note"; p.style.cssText = "margin:10px 0 0;font-weight:800;color:#b45309"; p.textContent = "🦊 " + not; el.appendChild(p); }
+    setTimeout(() => {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.style.transition = "box-shadow .4s"; el.style.boxShadow = "0 0 0 4px #ffc928, 0 0 28px rgba(255,201,40,.75)";
+      setTimeout(() => { el.style.boxShadow = ""; }, 3200);
+    }, 350);
+  }, 250);
+};
+document.querySelectorAll("[data-koc]").forEach(b => b.addEventListener("click", () => {
+  const h = KOC_HEDEF[+b.dataset.koc][1];
+  if (h[0] === "@") { const e = document.getElementById(h.slice(1)); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  sessionStorage.setItem("pv_koc_hedef", h); history.replaceState(null, "", "#kocluk"); ac(); kocBul();
+}));
 document.getElementById("kGiris").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); ac(); });
 const nGir = document.getElementById("nGiris"); if (nGir) nGir.addEventListener("click", e => { e.preventDefault(); menKapat(); history.replaceState(null, "", location.pathname + location.search); ac(); });
 if (PVKilit.kodVar()) {
