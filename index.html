@@ -729,6 +729,22 @@ body.p2{background:#0b1838}
 @media print{.pvt body{background:#fff}.pvt body::before{display:none}}
 /* v009: tıklanır Koçluk çipleri */
 .p2-cip-git li{padding:0;border-color:rgba(255,201,40,.45)}.p2-cip-git button{font:inherit;color:inherit;background:none;border:0;padding:8px 14px;cursor:pointer;border-radius:999px;display:inline-flex;gap:6px;align-items:center}.p2-cip-git button span{color:var(--gold,#ffc928);transition:transform .25s}.p2-cip-git li:hover button span{transform:translateX(3px)}.p2-cip-git button:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
+/* v011: Koçluk genel ders programı, testler ve denemeler */
+.gorev small.sa{display:inline-block;margin-left:6px;color:var(--soft);font-weight:800}
+.gorev small.kn{color:var(--soft);font-weight:700}
+.gunsec.pg button{font:inherit;font-weight:800;color:inherit;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.gunsec.pg button[aria-pressed=true]{background:#ffe9a8;border-color:#ffc928}
+.pduz{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.pduz li{display:grid;grid-template-columns:minmax(150px,1.2fr) 100px minmax(140px,2fr) auto;gap:8px;align-items:center;background:var(--paper);border-radius:14px;padding:8px}
+.pduz select,.pduz input,#pSa,#pSin,.adk select{font:700 16px Nunito,sans-serif;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:4px 10px;background:#fff;color:var(--ink);box-sizing:border-box}
+.pduz select,.pduz input{width:100%}
+.pduz .pbtn{display:flex;gap:6px}.pduz .pbtn button{min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:900;cursor:pointer;color:inherit}
+.pduz .pbtn button:disabled{opacity:.4;cursor:default}
+@media(max-width:640px){.pduz li{grid-template-columns:1fr 100px}.pduz input{grid-column:1/-1}.pduz .pbtn{grid-column:1/-1;justify-content:flex-end}}
+.prog li small{color:var(--soft)}
+.yakin{background:#fff8e1;border:2px dashed #ffc928;border-radius:14px;padding:12px 14px;font-weight:700;color:#5a4300;margin:8px 0 0}
+.dyb{width:100%;border-collapse:collapse;margin-top:12px}.dyb th,.dyb td{padding:8px;text-align:center}.dyb td:first-child,.dyb th:first-child{text-align:left}.dyb tbody tr:nth-child(even){background:var(--paper)}
+.dbad{display:inline-block;margin:12px 0 0;padding:4px 12px;border-radius:999px;background:#e8f1ff;font-weight:800;font-size:14px}
 html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -807,7 +823,7 @@ const kart = v => {
 const bolumSay = V.filter(acik).length;
 const cip = a => '<ul class="p2-cip">' + a.map((x, i) => '<li class="p2-r g' + (i % 5 + 1) + '">' + ESC(x) + "</li>").join("") + "</ul>";
 /* v009 (11.12.2026): Koçluk çipleri tıklanır → Koçluk açılır, ilgili bölüme kayar ve parlar. "@id" = ana sayfadaki bölüm. */
-const KOC_HEDEF = [["Kişisel çalışma planı", "#prog"], ["Günlük görevler", ".gorev"], ["Hedefler ve yol haritası", ".yol"], ["Gelişim takibi", "#istatistik"],
+const KOC_HEDEF = [["Kişisel çalışma planı", "#prog"], ["Günlük görevler", "#bugun"], ["Hedefler ve yol haritası", "#hedef"], ["Gelişim takibi", "#istatistik"],
   ["Mini ve genel denemeler", "#denemeler"], ["Otomatik koç: Polvik", ".soran"], ["Kursta öğretmen desteği", "@d-ders"], ["Veli raporu", "#kRap"]];
 const cipKoc = () => '<ul class="p2-cip p2-cip-git">' + KOC_HEDEF.map(([x], i) => '<li class="p2-r g' + (i % 5 + 1) + '"><button type="button" data-koc="' + i + '">' + ESC(x) + ' <span aria-hidden="true">→</span></button></li>').join("") + "</ul>";
 const say = a => '<div class="p2-say">' + a.map(([n, e, t], i) => '<div class="p2-r g' + (i + 1) + '"><b data-say="' + n + '" data-ek="' + e + '">' + n.toLocaleString("tr-TR") + e + "</b><span>" + t + "</span></div>").join("") + "</div>";
@@ -885,7 +901,7 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   '<section class="p2-bol" id="d-koc" data-atm="#0e3a24" data-i1="#7ddc6a" data-i2="#ffd36b" style="--vurgu:#ffd36b"><div class="p2-w p2-ikili">' +
   '<div class="p2-sahk p2-r">' + sahne5("sahne_kocluk", "Polvik çimenlerde diz çökmüş, elinde kalemle haritaya yol çiziyor; Maya ve Köpük heyecanla izliyor", '<span class="p2-yildiz" aria-hidden="true">★</span><div class="p2-huzme sicak" aria-hidden="true"></div>' + kivilcim(8), "sK") +
     '<div class="p2-harita" aria-label="Örnek görünüm: haftalık çalışma haritası"><h4>Bu haftaki yolum</h4><div class="gn">' + ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map((g, i) => '<span class="' + (i < 3 ? "t" : i === 3 ? "d" : "") + '"><i>' + (i < 3 ? "✓" : i === 3 ? "★" : "") + "</i>" + g + "</span>").join("") + '</div><div class="ck">' + [40, 70, 55, 90, 65, 30, 80].map(h => '<i style="--h:' + h + '%"></i>').join("") + "</div><small>Örnek görünüm</small></div></div>" +
-  "<div>" + bas("Polvik Koçluk", "Her gün biraz daha <em>ileri</em>", "Polvik Koçluk tanışma testiyle başlar, çocuğa göre haftalık program kurar ve her gün 3 küçük görev verir.") +
+  "<div>" + bas("Polvik Koçluk", "Her gün biraz daha <em>ileri</em>", "Polvik Koçluk 1–4. sınıf için günlük ders programı hazırlar: Türkçe, Matematik, Hayat Bilgisi, Fen ve Sosyal. Çalışmayı ders ders takip eder; testler ve denemelerle gelişimi analiz eder.") +
   cipKoc() +
   '<p class="p2-not p2-r">Hesap açmak gerekmez; ilerleme yalnız çocuğun kendi cihazında tutulur.</p>' +
   '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" data-git="kocluk">Koçluk Sistemini Keşfet →</button></div></div></div></section>' +
@@ -989,7 +1005,7 @@ yeniD();
 
 /* --- Kurs girişi: mevcut kilit; hedef bölüm platformun kendi adresiyle (#sinif-1, #oyunlar, #kocluk) --- */
 const temizle = () => { removeEventListener("scroll", kayDinle); document.body.classList.remove("p2"); nav.classList.remove("kay"); menKapat(); atm.remove(); IO.disconnect(); ATM.disconnect(); };
-const ac = () => PVKilit.ac({ bin: "site.bin?v=4", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
+const ac = () => PVKilit.ac({ bin: "site.bin?v=5", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
   acildi: js => { temizle(); document.documentElement.classList.add("pvt"); document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); pvtAfis(); } });
 /* v008: platformun eski kanal afişi yerine yeni sahne (yalnız görsel; DOM yeniden çizildikçe tekrar uygulanır) */
 const pvtAfis = () => {
@@ -1010,7 +1026,7 @@ const kocBul = () => {
     const h = sessionStorage.getItem("pv_koc_hedef"); sessionStorage.removeItem("pv_koc_hedef"); if (!h) return;
     let el = document.querySelector("#koc " + h), not = "";
     if (el && h !== ".soran") el = el.closest(".kart") || el;
-    if (!el) { const b = document.getElementById("kBasla"); el = b && (b.closest(".kart") || b); not = "Önce kısa tanışma testini çözelim; sonra Polvik bu bölümü senin için hazırlar."; }
+    if (!el) { const b = document.getElementById("kBasla"); el = b && (b.closest(".kart") || b); not = "Önce sınıfını seç ve koçluğu başlat; sonra Polvik bu bölümü senin için hazırlar."; }
     if (!el) return;
     if (not) { const p = document.createElement("p"); p.className = "note"; p.style.cssText = "margin:10px 0 0;font-weight:800;color:#b45309"; p.textContent = "🦊 " + not; el.appendChild(p); }
     setTimeout(() => {
