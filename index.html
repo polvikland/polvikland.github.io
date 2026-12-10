@@ -634,6 +634,34 @@ body.p2{background:#0b1838}
   .p2-sahk{margin-bottom:14%}
   .p2-sahk .p2-harita{width:44%;right:2%;bottom:-22%;font-size:12px}
 }
+/* ================= v005: Matematik Köyü "5 sihirli durak" kartları (10.12.2026) ================= */
+.p2-yolb{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-top:60px}
+.p2-yolb span{font:800 clamp(24px,2.4vw,34px)/1.1 "Baloo 2",sans-serif;color:#fff}
+.p2-yolb small{font-weight:800;font-size:15px;color:#9fe9df}
+.p2-tek{list-style:none;padding:0;position:relative;margin-top:22px;gap:18px}
+.p2-tek::before{content:"";position:absolute;left:3%;right:3%;top:44px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(255,211,107,.85) 0 12px,transparent 12px 24px);animation:p2Yol 1.4s linear infinite}
+@keyframes p2Yol{to{background-position:24px 0}}
+.p2-tek>li{position:relative;z-index:1;display:flex;flex-direction:column;padding:0 0 20px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 20%,#0b2a3a) 0%,#0a2232 75%);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.p2-tek>li.p2-r{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.p2-tek>li.gor:hover{transform:translateY(-10px) rotate(-.6deg);box-shadow:0 28px 60px rgba(0,0,0,.45),0 0 44px -6px var(--c)}
+.p2-tek .ust{position:relative;height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:radial-gradient(130% 150% at 85% 0%,color-mix(in srgb,var(--c) 92%,#fff),color-mix(in srgb,var(--c) 50%,#0b2a3a));overflow:hidden}
+.p2-tek .ust::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .9s ease}
+.p2-tek>li:hover .ust::after{left:130%}
+.p2-tek .no{position:relative;z-index:1;font:800 12px Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.28);padding:6px 11px;border-radius:999px}
+.p2-tek .ust i{position:relative;z-index:1;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;margin:0;background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 8px 20px rgba(0,0,0,.25);font-style:normal;font-size:31px;animation:p2Zipla 3.6s ease-in-out infinite;animation-delay:calc(var(--n) * -.7s)}
+@keyframes p2Zipla{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-5deg)}}
+.p2-tek .tahta{margin:14px 14px 0;padding:12px 8px 9px;border-radius:12px;background:linear-gradient(180deg,#2d4b3f,#20392f);border:4px solid #9a6732;box-shadow:inset 0 2px 10px rgba(0,0,0,.45),0 4px 0 #6d4521;text-align:center;color:#f4f7ef}
+.p2-tek .tahta span{display:block;font:700 clamp(17px,1.45vw,21px)/1.25 "Baloo 2",sans-serif;letter-spacing:.02em;text-shadow:0 0 6px rgba(255,255,255,.3);white-space:nowrap;clip-path:inset(0 100% 0 0);transition:clip-path 1.3s steps(16) .35s}
+.p2-tek .tahta em{font-style:normal;color:color-mix(in srgb,var(--c) 70%,#fff)}
+.p2-tek .tahta small{display:block;margin-top:3px;font:700 12px Nunito,sans-serif;letter-spacing:.08em;color:rgba(244,247,239,.7)}
+.p2-tek>li.gor .tahta span{clip-path:inset(0 0 0 0)}
+.p2-tek h3{font-size:19px;line-height:1.2;margin:16px 16px 0;color:#fff}
+.p2-tek p{margin:8px 16px 0;font-size:14.5px;line-height:1.5;color:#d6e6f2}
+@media(max-width:1180px){.p2-tek::before{display:none}.p2-tek{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.p2-tek{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.p2-tek{grid-template-columns:minmax(0,1fr)}.p2-tek .tahta span{font-size:22px}}
+.p2.sade .p2-tek::before,.p2.sade .p2-tek .ust i{animation:none}
+@media(prefers-reduced-motion:reduce){.p2-tek .tahta span{clip-path:none}}
 html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -677,10 +705,10 @@ html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{s
 <script src="kilit/kilit_v001.js"></script>
 <script>
 {
-/* Polvikland – herkese açık SİNEMATİK ana sayfa v005 (10.12.2026): v004 + büyük dünya kartları, bölüme özgü ışık atmosferi, sade telefon karşılaması.
+/* Polvikland – herkese açık SİNEMATİK ana sayfa v006 (10.12.2026): Matematik Köyü "5 sihirli durak" kartları (renkli tabela, kara tahta örneği, durak yolu) + v005: büyük dünya kartları, bölüme özgü ışık atmosferi, sade telefon karşılaması.
    Akış: Karşılama → Eğitim dünyaları → BİLSEM Akademisi → Matematik → Koçluk → Çizgi filmler ve oyunlar → Son çağrı.
    Çizgi filmler YouTube'da açık; dersler, oyunlar, Koçluk (platform, site.bin) ve BİLSEM (bilsem/) kurs koduyla açılır.
-   Erişim sistemi değişmedi: PVKilit.ac + site.bin?v=3 (platform v003: Polvik Koçluk); kod kayıtlıysa platform doğrudan açılır. localStorage'a dokunulmaz. */
+   Erişim sistemi değişmedi: PVKilit.ac + site.bin?v=4 (platform v004 = kilit_v004: Polvik Koçluk, BİLSEM "20 dakika"); kod kayıtlıysa platform doğrudan açılır. localStorage'a dokunulmaz. */
 const V = [
   {n:1, rng:"0'dan 9'a", ttl:"Rakamlar", id:"_jBtubY4I7k", d:"2026-11-17T19:00"},
   {n:2, rng:"10'dan 19'a", ttl:"Onluk ve birlik · Sandık Kaçtı!", id:"veqfzb8GwOE", d:"2026-11-23T17:00"},
@@ -726,12 +754,13 @@ const DUN = [
   {h:"#d-film", z:"zemin_film", no:"04 · ÇİZGİ FİLMLER VE OYUNLAR", t:"Çizgi Filmler ve Oyunlar", p:"3D çizgi film bölümleri ve karakterli matematik oyunları.", k:"kopuk", t1:"rgba(92,20,70,.96)", t2:"rgba(230,90,60,.45)", ayna:1},
   {h:"#d-ders", z:"zemin_son", no:"05 · SİHİRLİ MATEMATİK DERSLERİ", t:"Sihirli Matematik Dersleri", p:"Matematik Köyü'ndeki teknikler, Sihirli Matematik derslerinde öğretmenle adım adım.", k:"maya", t1:"rgba(60,36,6,.96)", t2:"rgba(160,100,20,.45)", genis:1}
 ];
+/* [simge, başlık, açıklama, kara tahta örneği, tahta alt yazısı, renk] – örnekler yalnız işlem; teknik ayrıntısı içermez */
 const TEK = [
-  ["🖐️", "Parmak saymadan toplama ve çıkarma", "Sayıları parçalayarak ve Sihirli Onluk Köprüsü'yle (“8'in kankası 2”) toplama ve çıkarmayı zihinden yapar; parmakla tek tek saymayı bırakır."],
-  ["🥁", "Ritmik sayma", "İkişer, üçer, beşer, onar… ritimle ileri ve geri sayar; çarpım tablosuna sağlam bir temel kurar."],
-  ["➗", "Bölme işlemi teknikleri", "Bölmeyi adım adım ve kısa yollarla, zihinden yapmayı öğrenir."],
-  ["✖️", "1 × 1'den 99 × 99'a zihinden işlem", "Çarpım tablosundan iki basamaklı çarpmalara kadar işlemleri kâğıt kalemsiz, zihinden yapmayı öğrenir."],
-  ["⚖️", "Denklem kurma ve problem çözme", "Problemi okur, verileni ve isteneni ayırır, denklemi kurar ve adım adım çözer."]
+  ["🖐️", "Parmak saymadan toplama ve çıkarma", "Sayıları parçalayarak ve Sihirli Onluk Köprüsü'yle (“8'in kankası 2”) toplama ve çıkarmayı zihinden yapar; parmakla tek tek saymayı bırakır.", "8 + 5 = <em>13</em>", "parmak yok!", "#ff9f43"],
+  ["🥁", "Ritmik sayma", "İkişer, üçer, beşer, onar… ritimle ileri ve geri sayar; çarpım tablosuna sağlam bir temel kurar.", "3 · 6 · 9 · <em>12</em>", "ritimle ileri", "#ff6fae"],
+  ["➗", "Bölme işlemi teknikleri", "Bölmeyi adım adım ve kısa yollarla, zihinden yapmayı öğrenir.", "48 ÷ 6 = <em>8</em>", "zihinden", "#a07cff"],
+  ["✖️", "1 × 1'den 99 × 99'a zihinden işlem", "Çarpım tablosundan iki basamaklı çarpmalara kadar işlemleri kâğıt kalemsiz, zihinden yapmayı öğrenir.", "99 × 99 = <em>9801</em>", "kâğıt kalemsiz", "#4fa8ff"],
+  ["⚖️", "Denklem kurma ve problem çözme", "Problemi okur, verileni ve isteneni ayırır, denklemi kurar ve adım adım çözer.", "□ + 7 = 15", "□ = 8 · denklemi kur", "#3fcf8e"]
 ];
 const OYN = [["🪷", "Nilüfer Zıplama", "Parmak saymadan toplama"], ["🍎", "Elma Tabağı", "Sayıları parçalama"], ["🌉", "Sihirli Onluk Köprüsü", "Ona tamamlama, kankalar"], ["➕", "Köprüden Geçiyoruz", "Eldeli toplama"], ["➖", "Köprüden Geri Dönüyoruz", "Eldeli çıkarma"]];
 const parcacik = n => Array.from({length: n}, () => '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;--s:" + (3 + Math.random() * 6).toFixed(1) + "px;--t:" + (9 + Math.random() * 10).toFixed(1) + "s;--d:-" + (Math.random() * 18).toFixed(1) + "s;--x:" + (Math.random() * 80 - 40).toFixed(0) + 'px"></i>').join("");
@@ -766,7 +795,7 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   /* 3. BİLSEM Akademisi */
   '<section class="p2-bol" id="d-bilsem" data-atm="#231255" data-i1="#b07cff" data-i2="#ffcf6b" style="--vurgu:#ffd36b"><div class="p2-w p2-ikili">' +
   sahne5("sahne_bilsem", "Polvik, Maya ve Köpük altın kubbeli büyülü akademinin ışıklı tabelasının önünde sevinçle bakıyor", '<div class="p2-tabela" aria-hidden="true">BİLSEM AKADEMİSİ<small>POLVİKLAND</small></div><div class="p2-isin" aria-hidden="true"></div>' + kivilcim(14), "sB") +
-  "<div>" + bas("BİLSEM Akademisi", "Zekâya açılan <em>büyülü kapı</em>", "Polvik, Maya ve Köpük akademinin kapısında: her gün 30 dakikalık programla görsel mantık, uzamsal düşünme, dikkat ve hafıza.") +
+  "<div>" + bas("BİLSEM Akademisi", "Zekâya açılan <em>büyülü kapı</em>", "Polvik, Maya ve Köpük akademinin kapısında: her gün 20 dakikalık programla görsel mantık, uzamsal düşünme, dikkat ve hafıza.") +
   cip(["Görsel mantık", "Örüntüler", "Ayna ve simetri", "Uzamsal düşünme", "Dikkat ve hafıza", "Zekâ oyunları", "Konu testleri", "Denemeler"]) +
   say([[20, "", "zekâ oyunu"], [2700, "+", "özgün soru"], [12, "", "haftalık program"], [18, "", "konu anlatımı"]]) +
   '<p class="p2-not p2-r"><b>1. sınıf programı hazır.</b> 2. ve 3. sınıf hazırlanıyor. Sorular Polvikland\'ın özgün sorularıdır; sesli yönergeler ve veli raporu vardır.</p>' +
@@ -777,7 +806,8 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   sahne5("sahne_matematik", "Polvik, Maya ve Köpük fenerli büyülü taş köprüde yan yana yürüyor", '<div class="p2-huzme" aria-hidden="true"></div>' + kivilcim(10), "sM") +
   "<div>" + bas("Polvikland Matematik Köyü", "Kâğıt kalemsiz, <em>zihinden</em> matematik", "Matematik Köyü'nde çocuk işlemi ezberlemez, zihninde kurar. Toplamadan denkleme kadar her teknik adım adım; çizgi film, kitap ve oyunlarla pekişir.") +
   '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" data-git="sinif-1">Matematik Köyü\'ne Gir →</button><a class="p2-b cam" href="#d-ders">Sihirli Matematik Dersleri</a></div></div></div>' +
-  '<div class="p2-tek">' + TEK.map(([e, t, a], i) => '<div class="p2-r g' + (i % 5 + 1) + '"><i aria-hidden="true">' + e + "</i><h3>" + t + "</h3><p>" + a + "</p></div>").join("") + "</div>" +
+  '<div class="p2-yolb p2-r"><span>Köyün 5 sihirli durağı</span><small>Basitten zora, adım adım</small></div>' +
+  '<ol class="p2-tek">' + TEK.map(([e, t, a, o, k, c], i) => '<li class="p2-r g' + (i % 5 + 1) + '" style="--c:' + c + ";--n:" + i + '"><div class="ust"><b class="no">' + (i + 1) + '. durak</b><i aria-hidden="true">' + e + '</i></div><div class="tahta" role="img" aria-label="Örnek: ' + o.replace(/<[^>]+>/g, "") + '"><span>' + o + "</span><small>" + k + "</small></div><h3>" + t + "</h3><p>" + a + "</p></li>").join("") + "</ol>" +
   '<div class="p2-dene p2-r" id="d-dene"><h3>Hemen dene: <em>Sihirli Onluk Köprüsü</em></h3><p>Parmak saymadan, kitaptaki sırayla çöz. Yanlışta ipucu yok, bir daha düşün!</p><div id="apDk" aria-live="polite"></div></div></div></section>' +
 
   /* 5. Koçluk */
@@ -888,7 +918,7 @@ yeniD();
 
 /* --- Kurs girişi: mevcut kilit; hedef bölüm platformun kendi adresiyle (#sinif-1, #oyunlar, #kocluk) --- */
 const temizle = () => { removeEventListener("scroll", kayDinle); document.body.classList.remove("p2"); nav.classList.remove("kay"); menKapat(); atm.remove(); IO.disconnect(); ATM.disconnect(); };
-const ac = () => PVKilit.ac({ bin: "site.bin?v=3", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
+const ac = () => PVKilit.ac({ bin: "site.bin?v=4", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
   acildi: js => { temizle(); document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); } });
 document.querySelectorAll("[data-git]").forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.git); ac(); }));
 document.getElementById("kGiris").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); ac(); });
