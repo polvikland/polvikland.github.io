@@ -708,7 +708,7 @@ html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{s
 /* Polvikland – herkese açık SİNEMATİK ana sayfa v006 (10.12.2026): Matematik Köyü "5 sihirli durak" kartları (renkli tabela, kara tahta örneği, durak yolu) + v005: büyük dünya kartları, bölüme özgü ışık atmosferi, sade telefon karşılaması.
    Akış: Karşılama → Eğitim dünyaları → BİLSEM Akademisi → Matematik → Koçluk → Çizgi filmler ve oyunlar → Son çağrı.
    Çizgi filmler YouTube'da açık; dersler, oyunlar, Koçluk (platform, site.bin) ve BİLSEM (bilsem/) kurs koduyla açılır.
-   Erişim sistemi değişmedi: PVKilit.ac + site.bin?v=4 (platform v004 = kilit_v004: Polvik Koçluk, BİLSEM "20 dakika"); kod kayıtlıysa platform doğrudan açılır. localStorage'a dokunulmaz. */
+   Erişim sistemi değişmedi: PVKilit.ac + site.bin?v=4 (platform v004 = kilit_v004: Polvik Koçluk, BİLSEM "20 dakika"); v007 (10.12.2026): kod kayıtlı olsa da ÖNCE ana sayfa görünür; "Platforma Gir" düğmeleri kodu sormadan platformu açar. Platform adresiyle gelinirse (#sinif-1, #oyunlar…) doğrudan açılır. localStorage'a dokunulmaz. */
 const V = [
   {n:1, rng:"0'dan 9'a", ttl:"Rakamlar", id:"_jBtubY4I7k", d:"2026-11-17T19:00"},
   {n:2, rng:"10'dan 19'a", ttl:"Onluk ve birlik · Sandık Kaçtı!", id:"veqfzb8GwOE", d:"2026-11-23T17:00"},
@@ -923,7 +923,14 @@ const ac = () => PVKilit.ac({ bin: "site.bin?v=4", baslik: "Polvikland kurs giri
 document.querySelectorAll("[data-git]").forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.git); ac(); }));
 document.getElementById("kGiris").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); ac(); });
 const nGir = document.getElementById("nGiris"); if (nGir) nGir.addEventListener("click", e => { e.preventDefault(); menKapat(); history.replaceState(null, "", location.pathname + location.search); ac(); });
-if (PVKilit.kodVar()) ac();
+if (PVKilit.kodVar()) {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h && !document.getElementById(h)) ac();            /* platform bölüm adresi → doğrudan platform */
+  else {
+    if (nGir) nGir.textContent = "Platforma Gir";
+    const kg = document.getElementById("kGiris"); if (kg) kg.textContent = "Platforma devam et →";
+  }
+}
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" async></script>
