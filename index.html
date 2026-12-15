@@ -790,7 +790,8 @@ html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{s
 {
 /* Polvikland – herkese açık SİNEMATİK ana sayfa v006 (10.12.2026): Matematik Köyü "5 sihirli durak" kartları (renkli tabela, kara tahta örneği, durak yolu) + v005: büyük dünya kartları, bölüme özgü ışık atmosferi, sade telefon karşılaması.
    Akış: Karşılama → Eğitim dünyaları → BİLSEM Akademisi → Matematik → Koçluk → Çizgi filmler ve oyunlar → Son çağrı.
-   v016 (14.12.2026): site.bin?v=10 = platform kilit_v012 (3. sınıf 154 test: kesir ek testleri; işlemlerde şekilli bilinmeyenler).
+   v017 (15.12.2026): site.bin?v=11 = platform kilit_v013 (Testler ve Koçluk: 4. sınıf eklendi – testler/sinif4.bin ayrı şifreli, 6 ünite 166 test, 4 şık).
+v016 (14.12.2026): site.bin?v=10 = platform kilit_v012 (3. sınıf 154 test: kesir ek testleri; işlemlerde şekilli bilinmeyenler).
 v015 (14.12.2026): site.bin?v=9 = platform kilit_v011 (Testler ve Koçluk: 2. VE 3. sınıf; 3. sınıf testler/sinif3.bin ayrı şifreli, 143 test).
 v014 (14.12.2026): site.bin?v=8 = platform kilit_v008 (testlerde Köpük balonundan "Hav!" kaldırıldı; başka değişiklik yok).
 v013 (13.12.2026): site.bin?v=7 = platform kilit_v007 (menüde Testler, #testler; Koçluk sınıfından bağımsız).
@@ -1010,7 +1011,7 @@ yeniD();
 
 /* --- Kurs girişi: mevcut kilit; hedef bölüm platformun kendi adresiyle (#sinif-1, #oyunlar, #kocluk) --- */
 const temizle = () => { removeEventListener("scroll", kayDinle); document.body.classList.remove("p2"); nav.classList.remove("kay"); menKapat(); atm.remove(); IO.disconnect(); ATM.disconnect(); };
-const ac = () => PVKilit.ac({ bin: "site.bin?v=10", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
+const ac = () => PVKilit.ac({ bin: "site.bin?v=11", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
   acildi: js => { temizle(); document.documentElement.classList.add("pvt"); document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); pvtAfis(); } });
 /* v008: platformun eski kanal afişi yerine yeni sahne (yalnız görsel; DOM yeniden çizildikçe tekrar uygulanır) */
 const pvtAfis = () => {
