@@ -1012,7 +1012,7 @@ yeniD();
 
 /* --- Kurs girişi: mevcut kilit; hedef bölüm platformun kendi adresiyle (#sinif-1, #oyunlar, #kocluk) --- */
 const temizle = () => { removeEventListener("scroll", kayDinle); document.body.classList.remove("p2"); nav.classList.remove("kay"); menKapat(); atm.remove(); IO.disconnect(); ATM.disconnect(); };
-const ac = () => PVKilit.ac({ bin: "site.bin?v=17", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
+const ac = () => PVKilit.ac({ bin: "site.bin?v=18", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
   acildi: js => { temizle(); document.documentElement.classList.add("pvt"); document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); pvtAfis(); } });
 /* v008: platformun eski kanal afişi yerine yeni sahne (yalnız görsel; DOM yeniden çizildikçe tekrar uygulanır) */
 const pvtAfis = () => {
