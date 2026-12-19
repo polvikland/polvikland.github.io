@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Polvikland Farm · Hayvan yürüyüş denemesi</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #c7e0f4; font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  #sahne { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .panel { position: fixed; left: 12px; top: 12px; background: rgba(255, 252, 240, .93); border-radius: 14px; padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); font-size: 14px; max-width: min(640px, calc(100vw - 48px)); }
+  .panel h1 { font-size: 16px; margin: 0 0 6px; color: #2d4a1e; }
+  .panel.kapali .icerik { display: none; }
+  .satir { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 5px 0; }
+  .satir b { min-width: 62px; color: #555; font-weight: 600; }
+  button { border: 0; border-radius: 9px; padding: 6px 11px; background: #e7eadf; cursor: pointer; font: inherit; min-height: 36px; }
+  button.secili { background: #2f7d3a; color: #fff; }
+  #gizle { float: right; margin-left: 8px; }
+  #durum { position: fixed; left: 12px; bottom: 12px; background: rgba(255, 252, 240, .93); border-radius: 10px; padding: 7px 11px; font-size: 13px; color: #333; }
+  #sonuc { position: fixed; right: 12px; bottom: 12px; margin: 0; background: rgba(255,255,255,.9); border-radius: 10px; padding: 6px 10px; font-size: 12px; }
+  #sonuc:empty { display: none; }
+  #atif { position: fixed; right: 10px; top: 8px; font-size: 11px; color: #34495e; background: rgba(255,255,255,.7); border-radius: 6px; padding: 2px 6px; }
+  .not { font-size: 12px; color: #666; margin-top: 4px; }
+</style>
+</head>
+<body>
+<canvas id="sahne"></canvas>
+<div class="panel" id="panel">
+  <button id="gizle" type="button">Gizle</button>
+  <h1>Çiftlik · hayvan yürüyüş denemesi</h1>
+  <div class="icerik">
+  <div class="satir"><b>Kamera</b>
+    <button data-kamera="yakin">Yakın</button><button data-kamera="yan">Yan</button><button data-kamera="uzak">Uzak</button><button data-kamera="oyun">Oyun açısı</button><button data-kamera="genel">Genel</button></div>
+  <div class="satir"><b>Hayvan</b> <span id="hayvanlar" class="satir" style="margin:0"></span></div>
+  <div class="satir"><b>Davranış</b>
+    <button data-durum="serbest">Serbest</button><button data-durum="yuru">Yürü</button><button data-durum="bak">Dur-bak</button><button data-durum="otla">Otla</button><button data-durum="su">Su iç</button><button data-durum="dinlen">Dinlen</button></div>
+  <div class="satir"><b>Zaman</b> <input id="hiz" type="range" min="0.1" max="2" step="0.05" value="1">
+    <label><input id="iskelet" type="checkbox"> iskelet</label> <label><input id="iz" type="checkbox"> basma izleri</label></div>
+  <div class="not">Test sayfası · oyuna bağlı değil</div>
+  </div>
+</div>
+<div id="atif">3D: Meshy (CC BY 4.0)</div>
+<div id="durum">yükleniyor…</div>
+<pre id="sonuc"></pre>
+<script>
+  document.getElementById("gizle").addEventListener("click", function () {
+    var p = document.getElementById("panel"); p.classList.toggle("kapali");
+    this.textContent = p.classList.contains("kapali") ? "Aç" : "Gizle";
+  });
+  if (window.innerWidth < 700) { document.getElementById("panel").classList.add("kapali"); document.getElementById("gizle").textContent = "Aç"; }
+</script>
+<script src="model_inek_v007.js" charset="utf-8"></script>
+<script src="model_buzagi_v007.js" charset="utf-8"></script>
+<script src="model_koyun_v007.js" charset="utf-8"></script>
+<script src="model_ceylan_v008.js" charset="utf-8"></script>
+<script src="model_keci_v001.js" charset="utf-8"></script>
+<script src="yuruyus_v004.js" charset="utf-8"></script>
+</body>
+</html>
