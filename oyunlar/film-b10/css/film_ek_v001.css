@@ -1,0 +1,19 @@
+/* Polvikland interaktif film – film oynatıcısı ve giriş ekranı eki v001 (film_v001.css'ten sonra yüklenir) */
+[hidden]{display:none!important}
+#film{position:absolute;inset:0}
+.fvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
+.fvid.fgor{visibility:visible}
+.fara{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:26px 14px 10px;background:linear-gradient(transparent,#0009);opacity:0;transition:opacity .25s;z-index:3}
+#film:hover .fara,#film:focus-within .fara,.fdurdu .fara{opacity:1}
+.fara button{min-width:52px;height:48px;border-radius:99px;background:#fffd;font-size:20px;font-weight:800;padding:0 14px;white-space:nowrap}
+.fcub{flex:1;height:10px;border-radius:9px;background:#fff6;overflow:hidden}
+.fcub i{display:block;height:100%;width:0;background:#ffc928}
+#giris{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3cqmin;background-position:center;background-size:cover;z-index:4}
+[data-ekran=giris] #giris{display:flex}
+[data-ekran=giris] .fara,[data-ekran=oyun] .fara,[data-ekran=son] .fara{display:none}
+#giris h1{color:#fff;font-size:clamp(30px,10cqmin,90px);line-height:1.1;text-align:center;text-shadow:0 4px 0 #2b2350,0 0 18px #2b2350}
+#giris button,#hata button{position:static;translate:none;background:#ffc928;font-size:clamp(18px,4.4cqmin,40px);font-weight:800;padding:.5em 1.2em;border-radius:99px;box-shadow:0 6px 0 #d99a00}
+#giris button.ikinci{background:#fffaf0;box-shadow:0 5px 0 #c9bfe6;font-size:clamp(16px,3.4cqmin,30px)}
+#hata{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#2b2350ee;color:#fff;font-size:22px;font-weight:700;text-align:center;z-index:6}
+@media(orientation:portrait){[data-ekran=giris] #sahne{width:100vw;height:100vh;height:100dvh}}
+[data-ekran=film] #ses{right:auto;left:10px}  /* sağ üstte filigran var */

@@ -1,0 +1,80 @@
+/* Polvikland interaktif film v001 */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#2b2350;font-family:"Baloo 2","Nunito","Segoe UI",sans-serif;color:#2c2350;display:grid;place-items:center;overflow:hidden}
+#sahne{position:relative;container-type:size;width:min(100vw,177.78vh);height:min(100vh,56.25vw);background:#000;overflow:hidden}
+#film{width:100%;height:100%;object-fit:contain;display:block}
+#oyun,#son{position:absolute;inset:0;display:none}
+[data-ekran=oyun] #oyun{display:grid}
+[data-ekran=son] #son{display:flex}
+[data-ekran=oyun] #etiket,[data-ekran=son] #etiket{display:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px;border-radius:14px}
+#etiket{position:absolute;left:12px;bottom:10px;background:#0009;color:#fff;font-size:13px;padding:4px 10px;border-radius:8px}
+#etiket:empty{display:none}
+#basla{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#ffc928;font-size:clamp(20px,4cqmin,40px);font-weight:800;padding:.6em 1.2em;border-radius:99px;box-shadow:0 6px 0 #d99a00}
+#ses{position:absolute;right:10px;top:10px;width:46px;height:46px;font-size:22px;background:#fff9;border-radius:50%;z-index:5}
+#oyun{background:url(../gorsel/zemin.jpg) center/cover;grid-template-rows:auto auto auto 1fr auto;justify-items:center;padding:1.5cqh 2cqw;animation:gel .5s}
+@keyframes gel{from{opacity:0}}
+#yildizlar{display:flex;gap:.8cqmin;padding-right:0}
+#yildizlar img{width:7.5cqmin;height:7.5cqmin}
+#yildizlar .yandi{animation:yan .8s}
+@keyframes yan{40%{scale:1.9;rotate:25deg}}
+#ad{font-weight:800;color:#fff;font-size:4.6cqmin;text-shadow:0 2px 6px #2b2350aa}
+#islem{background:#fffaf0;border-radius:3cqmin;padding:0 4cqmin;font-size:9cqmin;line-height:1.35;font-weight:800;box-shadow:0 .7cqmin 0 #e5cfa0;white-space:nowrap}
+#islem:empty{visibility:hidden}
+#islem .eksik{color:#e2571e}#islem .bulundu{color:#1c8f45;display:inline-block;animation:yan .7s}
+.alan{align-self:stretch;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;gap:4cqw}
+.kilit button{cursor:default}
+.elim{height:100%;aspect-ratio:320/440;max-width:44cqw;border-radius:4cqmin;transition:scale .15s}
+.elim img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px #2b235055)}
+@media(hover:hover){.alan:not(.kilit) .elim:hover{scale:1.05}}
+.elim:active{scale:.96}
+.elim.kapandi{opacity:.55;transition:opacity .4s}
+.salla{animation:salla .45s}
+@keyframes salla{20%,60%{translate:-10px}40%,80%{translate:10px}}
+.alan.o-balon{flex-direction:column;gap:1.5cqmin}
+.balonlar{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5cqmin}
+.balon{width:14cqmin;height:18cqmin;position:relative;animation:sal 2.4s var(--g) ease-in-out infinite alternate}
+@keyframes sal{to{translate:0 -1.4cqmin}}
+.balon i{position:absolute;inset:0 0 2.6cqmin;border-radius:50% 50% 48% 48%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 28%,#fff 0 7%,#fff6 14%,transparent 32%),var(--r);box-shadow:inset -1.2cqmin -1.6cqmin 2.5cqmin #0003}
+.balon:after{content:"";position:absolute;left:50%;bottom:0;height:2.8cqmin;width:2px;background:#fff}
+.balon.secili i{outline:1.1cqmin solid #fff;outline-offset:.5cqmin}
+.balon.uctu{animation:uc .6s forwards}
+@keyframes uc{to{translate:0 -60cqh;opacity:0}}
+.balon.kaldi i{box-shadow:0 0 0 1cqmin #ffe04a,0 0 4cqmin #ffe04a}
+.tamam{white-space:nowrap;background:#35b558;color:#fff;font-weight:800;font-size:5cqmin;padding:.2em 1.2em;border-radius:99px;box-shadow:0 .7cqmin 0 #1f8a3d}
+.tamam:disabled{background:#9d97b8;box-shadow:0 .7cqmin 0 #7d779a;cursor:default}
+.tuslar{display:grid;grid-template-columns:repeat(9,auto);gap:1.6cqmin}
+.tus{width:9.5cqmin;height:12cqmin;min-width:34px;min-height:44px;background:#fff;border-radius:2.4cqmin;font-size:7cqmin;font-weight:800;box-shadow:0 .8cqmin 0 #c9bfe6}
+.tus:active{translate:0 .5cqmin}
+.tus.dogru{background:#35b558;color:#fff}
+#alt{width:100%;display:flex;align-items:flex-end;gap:1.5cqmin;height:25cqmin}
+#polvik{height:100%;margin-bottom:-1.5cqh}
+#konus{align-self:center;background:#fff;border-radius:3cqmin;padding:1.8cqmin 3cqmin;font-size:clamp(15px,4.3cqmin,40px);font-weight:700;line-height:1.25;max-width:75%;box-shadow:0 4px 14px #2b235033}
+#konus:empty{display:none}
+#konus[data-tur=ipucu]{background:#fff1c9}
+#konus[data-tur=ovgu]{background:#d9f8df}
+.zip{animation:zip .3s}
+@keyframes zip{from{scale:.85}}
+.odul{background:#fffaf0;border-radius:4cqmin;padding:3cqmin 7cqmin;text-align:center;font-size:4.5cqmin;font-weight:700}
+.odul .buyuk{font-size:7cqmin;font-weight:800}
+#son{background:url(../gorsel/zemin.jpg) center/cover;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:auto;padding:10px}
+#sonuc{text-align:center;background:#fffaf0;border-radius:18px;padding:10px 26px;font-size:18px}
+#tablo{background:#ffffffe8;border-radius:12px;border-collapse:collapse;font-size:14px}
+#tablo td,#tablo th{padding:3px 14px;text-align:center}
+.dugmeler{display:flex;gap:12px}
+.dugmeler button{background:#ffc928;font-weight:800;padding:10px 18px;border-radius:99px}
+#sifirla{background:#ffffffd0!important}
+/* dik telefon: oyun ekranı bütün boyu kullanır, film 16:9 kalır */
+@media(orientation:portrait){
+  [data-ekran=oyun] #sahne,[data-ekran=son] #sahne{width:100vw;height:100vh;height:100dvh}
+  #oyun{padding-top:64px}
+  #yildizlar img{width:9cqw;height:9cqw}
+  .alan{gap:1cqw}.elim{height:auto;width:46cqw;max-width:none}
+  .balon{width:23cqw;height:29cqw}
+  .tuslar{grid-template-columns:repeat(3,1fr);gap:3cqw}.tus{width:22cqw;height:18cqw;font-size:11cqw}
+  #islem{font-size:14cqw}.tamam{font-size:8cqw}#ad{font-size:6.5cqw}
+  #alt{height:38cqw}#konus{max-width:60%;font-size:max(16px,4.6cqw)}#polvik{margin-bottom:-1.5cqh;margin-left:-4cqw}
+}
+@media(prefers-reduced-motion:reduce){.balon{animation:none}}
