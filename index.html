@@ -745,6 +745,8 @@ body.p2{background:#0b1838}
 .yakin{background:#fff8e1;border:2px dashed #ffc928;border-radius:14px;padding:12px 14px;font-weight:700;color:#5a4300;margin:8px 0 0}
 .dyb{width:100%;border-collapse:collapse;margin-top:12px}.dyb th,.dyb td{padding:8px;text-align:center}.dyb td:first-child,.dyb th:first-child{text-align:left}.dyb tbody tr:nth-child(even){background:var(--paper)}
 .dbad{display:inline-block;margin:12px 0 0;padding:4px 12px;border-radius:999px;background:#e8f1ff;font-weight:800;font-size:14px}
+/* v030: çiftlik görseli kırpılmadan */.p2-sah.sC>img.z{inset:0;height:100%;transform:none!important}
+/* v028: aynı sıradaki düğmeler eş boy */.p2-btns{align-items:center}.p2-btns button.p2-b.cam{min-height:0;padding-top:12px;padding-bottom:12px;line-height:1.5}
 html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -765,7 +767,7 @@ html{scroll-padding-top:76px}@media(prefers-reduced-motion:no-preference){html{s
     <ul id="p2ul">
       <li><a href="#ust">Ana Sayfa</a></li>
       <li><a href="#d-bilsem">BİLSEM</a></li>
-      <li><a href="#d-mat">Matematik Köyü</a></li>
+      <li><a href="#d-mat">Matematik Çiftlik Köyü</a></li>
       <li><a href="#d-ders">Sihirli Matematik Dersleri</a></li>
       <li><a href="#d-koc">Koçluk</a></li>
       <li><a href="#d-film">Çizgi Filmler</a></li>
@@ -808,7 +810,10 @@ const V = [
   {n:6, rng:"70'ten 100'e", ttl:"Onluklarla yüze · Yüzün Büyük Kapısı", id:"_-84xbEtnBs", d:"2026-12-05T17:00"},
   {n:7, rng:"100'den 999'a", ttl:"Yüzlük, onluk, birlik · Uçan Adaların Sırrı", id:"E9YbVY1J8oU", d:"2026-12-07T17:00"},
   {n:8, rng:"Binden trilyona", ttl:"Bin, milyon, milyar · Dört Sihirli Nokta", id:"dTggBpu1OPs", d:"2026-12-09T17:00"},
-  {n:9, rng:"Bir Adım İleri!", ttl:"Parmakla saymadan toplama · Sihirli Nilüfer Gölü", id:"", d:""}
+  {n:9, rng:"Bir Adım İleri!", ttl:"Parmakla saymadan toplama · Sihirli Nilüfer Gölü", id:"YnNhe5jL7Vw", d:"2026-12-24T17:00"},
+  {n:10, rng:"2'den 6'ya parçalama", ttl:"Sayıları parçalama · Sihirli Parmaklar", id:"NEzJM89eozo", d:"2026-12-28T17:00"},
+  {n:11, rng:"7, 8, 9 parçalama", ttl:"Sayıları parçalama · Köpük Uçuyor!", id:"nAQOE2e8MC8", d:"2027-01-04T17:00"},
+  {n:12, rng:"10'un arkadaşları", ttl:"10'a tamamlama · Sihirli Onluk Köprüsü", id:"eEwKlZQGCvw", d:"2027-01-11T17:00"}
 ];
 const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const now = new Date(), acik = v => !!(v.id && v.d && new Date(v.d) <= now);
@@ -822,8 +827,8 @@ const KR = {polvik: ["polvik", 360, 640, "Polvik, pilot gözlüklü, kırmızı 
 const krImg = (n, ek) => kr(KR[n][0], KR[n][1], KR[n][2], ek == null ? KR[n][3] : ek);
 const zemin = (ad, alt, yuk) => '<img class="z" src="' + I + ad + '_1400.webp" srcset="' + I + ad + "_800.webp 800w, " + I + ad + '_1400.webp 1400w" sizes="(max-width:980px) 100vw, 55vw" width="1400" height="788" alt="' + alt + '"' + (yuk ? "" : ' loading="lazy"') + ' decoding="async">';
 const kart = v => {
-  const on = acik(v), resim = v.n <= 8 ? '<img src="img_v002/b0' + v.n + '.jpg" alt="Bölüm ' + v.n + ' kapağı" loading="lazy" width="640" height="360">' : '<div class="ph">' + ESC(v.rng) + "</div>";
-  const ic = '<div class="pic">' + resim + (on ? '<span class="pill">▶ YouTube\'da izle</span>' : '<span class="pill w">' + (v.d ? new Date(v.d).getDate() + " " + AY[new Date(v.d).getMonth()] + "'da" : "Hazırlanıyor") + "</span>") +
+  const on = acik(v), resim = v.n <= 12 ? '<img src="img_v002/b' + String(v.n).padStart(2, "0") + '.jpg" alt="Bölüm ' + v.n + ' kapağı" loading="lazy" width="640" height="360">' : '<div class="ph">' + ESC(v.rng) + "</div>";
+  const ic = '<div class="pic">' + resim + (on ? '<span class="pill">▶ YouTube\'da izle</span>' : '<span class="pill w">' + (v.d ? new Date(v.d).getDate() + " " + AY[new Date(v.d).getMonth()] + "'" + ["ta","ta","ta","da","ta","da","da","ta","de","de","da","ta"][new Date(v.d).getMonth()] : "Hazırlanıyor") + "</span>") +
     '</div><div class="t"><span class="no">Bölüm ' + v.n + '</span><span class="rng">' + ESC(v.rng) + '</span><span class="ttl">' + ESC(v.ttl) + "</span></div>";
   return on ? '<a class="les" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">' + ic + "</a>" : '<div class="les">' + ic + "</div>";
 };
@@ -843,10 +848,10 @@ const kSah = (n, stil, sd) => '<div class="kr" style="' + stil + (sd ? ";--sd:" 
 
 const DUN = [
   {h:"#d-bilsem", z:"zemin_bilsem", no:"01 · BİLSEM AKADEMİSİ", t:"BİLSEM Akademisi", p:"Zekâ oyunları, konu testleri ve denemelerle BİLSEM'e hazırlık.", k:"maya", t1:"rgba(36,14,86,.96)", t2:"rgba(70,30,150,.55)"},
-  {h:"#d-mat", z:"zemin_matematik", no:"02 · POLVİKLAND MATEMATİK KÖYÜ", t:"Polvikland Matematik Köyü", p:"Parmak saymadan zihinden işlem, ritmik sayma, bölme, 99 × 99'a kadar çarpma, denklem ve problem.", k:"kopuk", t1:"rgba(6,60,80,.96)", t2:"rgba(10,110,130,.5)"},
+  {h:"#d-mat", z:"sahne_ciftlik", yol:"img_v005/", no:"02 · MATEMATİK ÇİFTLİK KÖYÜ", t:"Matematik Çiftlik Köyü", p:"Çocuğun kendi kurduğu çiftlik: çalıştıkça altın kazanır, eker, besler, büyütür.", k:"kopuk", t1:"rgba(22,58,14,.96)", t2:"rgba(40,96,24,.35)"},
   {h:"#d-koc", z:"zemin_kocluk", no:"03 · POLVİK KOÇLUK", t:"Polvik Koçluk", p:"Kişisel program, günlük görevler, denemeler ve gelişim takibi.", k:"polvik", t1:"rgba(14,62,30,.96)", t2:"rgba(40,110,40,.45)"},
   {h:"#d-film", z:"zemin_film", no:"04 · ÇİZGİ FİLMLER VE OYUNLAR", t:"Çizgi Filmler ve Oyunlar", p:"3D çizgi film bölümleri ve karakterli matematik oyunları.", k:"kopuk", t1:"rgba(92,20,70,.96)", t2:"rgba(230,90,60,.45)", ayna:1},
-  {h:"#d-ders", z:"zemin_son", no:"05 · SİHİRLİ MATEMATİK DERSLERİ", t:"Sihirli Matematik Dersleri", p:"Matematik Köyü'ndeki teknikler, Sihirli Matematik derslerinde öğretmenle adım adım.", k:"maya", t1:"rgba(60,36,6,.96)", t2:"rgba(160,100,20,.45)", genis:1}
+  {h:"#d-ders", z:"zemin_son", no:"05 · SİHİRLİ MATEMATİK DERSLERİ", t:"Sihirli Matematik Dersleri", p:"Parmak saymadan zihinden işlem, ritmik sayma, bölme, çarpma ve problem: öğretmenle adım adım.", k:"maya", t1:"rgba(60,36,6,.96)", t2:"rgba(160,100,20,.45)", genis:1}
 ];
 /* [simge, başlık, açıklama, kara tahta örneği, tahta alt yazısı, renk] – örnekler yalnız işlem; teknik ayrıntısı içermez */
 const TEK = [
@@ -873,7 +878,7 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   '<p class="alt">Öğrenmenin Maceraya Dönüştüğü Dünya</p>' +
   '<p class="acik">Matematik, BİLSEM hazırlığı, öğrenci koçluğu ve eğitici çizgi filmler tek bir büyülü dünyada!</p>' +
   '<div class="p2-btns"><a class="p2-b alt" href="#dunyalar">Keşfetmeye Başla ✨</a><a class="p2-b cam" href="#d-bilsem">BİLSEM Akademisi</a></div></div>' +
-  '<div class="p2-kis" role="navigation" aria-label="Eğitim dünyaları">' + [["#d-bilsem", "🏰", "BİLSEM"], ["#d-mat", "🌉", "Matematik Köyü"], ["#d-koc", "🗺️", "Polvik Koçluk"], ["#d-ders", "📚", "Sihirli Matematik"], ["#d-film", "🎬", "Çizgi Filmler"]].map(([h, e, a], i) => '<a href="' + h + '" style="--i:' + i + '"><i aria-hidden="true">' + e + '</i>' + a + '</a>').join("") + '</div>' +
+  '<div class="p2-kis" role="navigation" aria-label="Eğitim dünyaları">' + [["#d-bilsem", "🏰", "BİLSEM"], ["#d-mat", "🚜", "Matematik Çiftlik Köyü"], ["#d-koc", "🗺️", "Polvik Koçluk"], ["#d-ders", "📚", "Sihirli Matematik"], ["#d-film", "🎬", "Çizgi Filmler"]].map(([h, e, a], i) => '<a href="' + h + '" style="--i:' + i + '"><i aria-hidden="true">' + e + '</i>' + a + '</a>').join("") + '</div>' +
   '<div class="p2-kad" aria-label="Polvik, Maya ve Köpük"><div class="p2-zem" aria-hidden="true"></div>' +
   '<div class="k maya"><div data-fare="14">' + krImg("maya") + '</div></div><div class="k polvik"><div data-fare="22">' + krImg("polvik") + '</div></div><div class="k kopuk"><div data-fare="30">' + krImg("kopuk") + "</div></div></div></div>" +
   '<div class="p2-on" aria-hidden="true"></div><a class="p2-asagi" href="#dunyalar" aria-label="Aşağı kaydır"></a></section>' +
@@ -882,7 +887,7 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   '<section class="p2-bol" id="dunyalar" data-atm="#101b45" data-i1="#6f8cff" data-i2="#ffcf6b"><div class="p2-w p2-orta">' +
   bas("Eğitim dünyalarımız", "Beş büyülü <em>dünya</em>, tek macera", "Her dünyada aynı karakterler, aynı teknikler. Çocuk nereden başlarsa başlasın, yol hep aynı köye çıkar.") +
   '<div class="p2-dun">' + DUN.map((d, i) => '<a class="p2-dk p2-r g' + (i % 2 + 1) + (d.genis ? " genis" : "") + '" href="' + d.h + '" style="--t1:' + d.t1 + ";--t2:" + d.t2 + '">' +
-    '<img class="z" src="' + I + d.z + '_800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">' +
+    '<img class="z" src="' + (d.yol || I) + d.z + '_800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">' +
     '<div class="y"><span class="no">' + d.no + "</span><h3>" + d.t + "</h3><p>" + d.p + '</p><span class="git">Keşfet →</span></div>' +
     krImg(d.k, "").replace("<img ", '<img class="kr"' + (d.ayna ? ' style="transform:scaleX(-1)"' : "") + " ") + "</a>").join("") + "</div></div></section>" +
 
@@ -895,14 +900,13 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   '<p class="p2-not p2-r"><b>1. sınıf programı hazır.</b> 2. ve 3. sınıf hazırlanıyor. Sorular Polvikland\'ın özgün sorularıdır; sesli yönergeler ve veli raporu vardır.</p>' +
   '<div class="p2-btns p2-r"><a class="p2-b alt" href="bilsem/">BİLSEM Dünyasına Gir →</a></div></div></div></section>' +
 
-  /* 4. Matematik */
-  '<section class="p2-bol" id="d-mat" data-atm="#07344a" data-i1="#3fe0d0" data-i2="#ffd36b" style="--vurgu:#7ff0e0"><div class="p2-w"><div class="p2-ikili ters">' +
-  sahne5("sahne_matematik", "Polvik, Maya ve Köpük fenerli büyülü taş köprüde yan yana yürüyor", '<div class="p2-huzme" aria-hidden="true"></div>' + kivilcim(10), "sM") +
-  "<div>" + bas("Polvikland Matematik Köyü", "Kâğıt kalemsiz, <em>zihinden</em> matematik", "Matematik Köyü'nde çocuk işlemi ezberlemez, zihninde kurar. Toplamadan denkleme kadar her teknik adım adım; çizgi film, kitap ve oyunlarla pekişir.") +
-  '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" data-git="sinif-1">Matematik Köyü\'ne Gir →</button><a class="p2-b cam" href="#d-ders">Sihirli Matematik Dersleri</a></div></div></div>' +
-  '<div class="p2-yolb p2-r"><span>Köyün 5 sihirli durağı</span><small>Basitten zora, adım adım</small></div>' +
-  '<ol class="p2-tek">' + TEK.map(([e, t, a, o, k, c], i) => '<li class="p2-r g' + (i % 5 + 1) + '" style="--c:' + c + ";--n:" + i + '"><div class="ust"><b class="no">' + (i + 1) + '. durak</b><i aria-hidden="true">' + e + '</i></div><div class="tahta" role="img" aria-label="Örnek: ' + o.replace(/<[^>]+>/g, "") + '"><span>' + o + "</span><small>" + k + "</small></div><h3>" + t + "</h3><p>" + a + "</p></li>").join("") + "</ol>" +
-  '<div class="p2-dene p2-r" id="d-dene"><h3>Hemen dene: <em>Sihirli Onluk Köprüsü</em></h3><p>Parmak saymadan, kitaptaki sırayla çöz. Yanlışta ipucu yok, bir daha düşün!</p><div id="apDk" aria-live="polite"></div></div></div></section>' +
+  /* 4. Matematik Çiftlik Köyü (v027) */
+  '<section class="p2-bol" id="d-mat" data-atm="#123a14" data-i1="#a6e05a" data-i2="#ffd36b" style="--vurgu:#ffd36b"><div class="p2-w"><div class="p2-ikili ters">' +
+  '<div class="p2-sah p2-r sC"><img class="z" src="img_v005/sahne_ciftlik_ekip_1400.webp" srcset="img_v005/sahne_ciftlik_ekip_800.webp 800w, img_v005/sahne_ciftlik_ekip_1400.webp 1400w" sizes="(max-width:980px) 100vw, 55vw" width="1400" height="788" alt="Maya, Polvik, Alman kurdu, Köpük ve turuncu kedi çiftlikte yan yana; arkada kırmızı çatılı ev ve domates tarlası" loading="lazy" decoding="async"></div>' +
+  "<div>" + bas("Matematik Çiftlik Köyü", "Burası senin <em>kendi çiftliğin</em>", "Her çocuk çiftliğini kendisi kurar ve adını kendisi koyar. Testleri çözdükçe altın kazanır; tarlasını eker, hayvanlarını besler, Polvik, Maya ve Köpük'le çiftliğini büyütür.") +
+  cip(["Çiftliğine adını ver", "Ek, sula, hasat et", "Hayvanlarını büyüt", "Ürünlerini pazarda sat", "Test çöz, altın kazan", "Dostlarını çağır"]) +
+  '<p class="p2-not p2-r">Altın yalnız çalışarak kazanılır; satın alınmaz. Çiftlik, Polvik Koçluk\'taki profile bağlıdır ve çocuğun kendi cihazında saklanır.</p>' +
+  '<div class="p2-btns p2-r"><a class="p2-b alt" href="ciftlik/">Çiftliğime Gir →</a><button class="p2-b cam" type="button" data-git="kocluk">Test çöz, altın kazan</button></div></div></div></div></section>' +
 
   /* 5. Koçluk */
   '<section class="p2-bol" id="d-koc" data-atm="#0e3a24" data-i1="#7ddc6a" data-i2="#ffd36b" style="--vurgu:#ffd36b"><div class="p2-w p2-ikili">' +
@@ -914,13 +918,16 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" data-git="kocluk">Koçluk Sistemini Keşfet →</button></div></div></div></section>' +
 
   /* 5b. Sihirli Matematik Dersleri */
-  '<section class="p2-bol" id="d-ders" data-atm="#3a2408" data-i1="#ffb347" data-i2="#ff7a59" style="--vurgu:#ffd36b"><div class="p2-w p2-ikili ters">' +
+  '<section class="p2-bol" id="d-ders" data-atm="#3a2408" data-i1="#ffb347" data-i2="#ff7a59" style="--vurgu:#ffd36b"><div class="p2-w"><div class="p2-ikili ters">' +
   '<div class="p2-kitap p2-r"><img src="img_v002/kitap_kapak.jpg" alt="Polvikland Matematik 1. Sınıf 1. Kitap kapağı" loading="lazy" width="620" height="877"><img src="img_v002/kitap2_kapak.jpg" alt="Matematiğin Sihirli Yolları kitap kapağı" loading="lazy" width="620" height="877">' +
   '<div class="kr">' + krImg("maya") + "</div></div>" +
-  "<div>" + bas("Sihirli Matematik Dersleri", "Tekniklerin <em>öğretmenle</em> öğrenildiği yer", "Polvikland, Sihirli Matematik kurslarının (Maltepe ve Bostancı) çocuklar için kurduğu dünyadır. Matematik Köyü'ndeki teknikler derslerde öğretmenle, adım adım öğretilir; çizgi film, kitap, oyun ve Polvik Koçluk ile evde pekişir.") +
+  "<div>" + bas("Sihirli Matematik Dersleri", "Tekniklerin <em>öğretmenle</em> öğrenildiği yer", "Polvikland, Sihirli Matematik kurslarının (Maltepe ve Bostancı) çocuklar için kurduğu dünyadır. Çocuk işlemi ezberlemez, zihninde kurar: teknikler derslerde öğretmenle, adım adım öğretilir; çizgi film, kitap, oyun ve Polvik Koçluk ile evde pekişir.") +
   cip(["Parmak saymadan toplama ve çıkarma", "Ritmik sayma", "Bölme teknikleri", "1 × 1'den 99 × 99'a zihinden işlem", "Denklem ve problem çözme", "BİLSEM hazırlık"]) +
   '<p class="p2-not p2-r">Kurs öğrencileri kurs koduyla Polvikland\'daki bütün derslere, oyunlara, Polvik Koçluk\'a ve BİLSEM Akademisi\'ne girer. Ders saatleri ve kayıt bilgisi için Instagram\'dan yazabilirsiniz.</p>' +
-  '<div class="p2-btns p2-r"><a class="p2-b alt" href="https://www.instagram.com/sihirlimatematikmaltepe/" target="_blank" rel="noopener">Maltepe · bilgi al</a><a class="p2-b alt" href="https://www.instagram.com/sihirlimatematikbostanci/" target="_blank" rel="noopener">Bostancı · bilgi al</a></div></div></div></section>' +
+  '<div class="p2-btns p2-r"><a class="p2-b alt" href="https://www.instagram.com/sihirlimatematikmaltepe/" target="_blank" rel="noopener">Maltepe · bilgi al</a><a class="p2-b alt" href="https://www.instagram.com/sihirlimatematikbostanci/" target="_blank" rel="noopener">Bostancı · bilgi al</a><button class="p2-b cam" type="button" data-git="sinif-1">Derslere gir</button></div></div></div>' +
+  '<div class="p2-yolb p2-r"><span>Zihinden matematiğin 5 sihirli durağı</span><small>Basitten zora, adım adım</small></div>' +
+  '<ol class="p2-tek">' + TEK.map(([e, t, a, o, k, c], i) => '<li class="p2-r g' + (i % 5 + 1) + '" style="--c:' + c + ";--n:" + i + '"><div class="ust"><b class="no">' + (i + 1) + '. durak</b><i aria-hidden="true">' + e + '</i></div><div class="tahta" role="img" aria-label="Örnek: ' + o.replace(/<[^>]+>/g, "") + '"><span>' + o + "</span><small>" + k + "</small></div><h3>" + t + "</h3><p>" + a + "</p></li>").join("") + "</ol>" +
+  '<div class="p2-dene p2-r" id="d-dene"><h3>Hemen dene: <em>Sihirli Onluk Köprüsü</em></h3><p>Parmak saymadan, kitaptaki sırayla çöz. Yanlışta ipucu yok, bir daha düşün!</p><div id="apDk" aria-live="polite"></div></div></div></section>' +
 
   /* 6. Çizgi filmler ve oyunlar */
   '<section class="p2-bol" id="d-film" data-atm="#3a1240" data-i1="#ff7ab8" data-i2="#ffb36b" style="--vurgu:#ffb36b"><div class="p2-w"><div class="p2-ikili ters">' +
@@ -1012,7 +1019,7 @@ yeniD();
 
 /* --- Kurs girişi: mevcut kilit; hedef bölüm platformun kendi adresiyle (#sinif-1, #oyunlar, #kocluk) --- */
 const temizle = () => { removeEventListener("scroll", kayDinle); document.body.classList.remove("p2"); nav.classList.remove("kay"); menKapat(); atm.remove(); IO.disconnect(); ATM.disconnect(); };
-const ac = () => PVKilit.ac({ bin: "site.bin?v=20", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
+const ac = () => PVKilit.ac({ bin: "site.bin?v=21", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
   acildi: js => { temizle(); document.documentElement.classList.add("pvt"); document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); pvtAfis(); } });
 /* v008: platformun eski kanal afişi yerine yeni sahne (yalnız görsel; DOM yeniden çizildikçe tekrar uygulanır) */
 const pvtAfis = () => {
