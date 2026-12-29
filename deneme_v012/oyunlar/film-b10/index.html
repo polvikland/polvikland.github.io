@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="../../deneme.js"></script><base href="../../../oyunlar/film-b10/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sihirli Parmaklar – interaktif film</title>
+<link rel="stylesheet" href="css/film_v001.css"><link rel="stylesheet" href="css/film_ek_v001.css">
+<style>.donus{display:inline-block;text-decoration:none;font:inherit;font-weight:900;color:#fff;background:#2e7d32;border-radius:999px;padding:12px 22px}.donus[hidden]{display:none}</style>
+</head>
+<body data-ekran="giris">
+<main id="sahne">
+  <div id="film"></div>
+  <div id="etiket"></div>
+  <section id="giris" style="background-image:url(gorsel/zemin.jpg)"><h1>Sihirli Parmaklar</h1><button id="devam" hidden>▶ Kaldığın yerden devam et</button><button id="basla">▶ Çizgi filmi başlat</button><button id="oyunaGec" class="ikinci" hidden>⭐ Oyuna geç</button></section>
+  <section id="oyun">
+    <div id="yildizlar"></div>
+    <div id="ad"></div>
+    <div id="islem"></div>
+    <div id="alan" class="alan"></div>
+    <div id="alt"><img id="polvik" src="gorsel/polvik_0.png" alt="Polvik"><p id="konus" role="status"></p></div>
+  </section>
+  <section id="son"><div id="sonuc"></div><table id="tablo"></table><div class="dugmeler"><a id="donus" class="donus" hidden>← Görevlerime dön</a><button id="tekrar">↻ Tekrar izle</button><button id="sifirla">Denemeyi sıfırla</button></div></section>
+  <div id="hata" hidden><p>Film yüklenemedi. İnternetini kontrol et.</p><button id="hataTekrar">↻ Yeniden dene</button></div>
+  <button id="ses" aria-label="Sesi kapat">🔊</button>
+</main>
+<script src="../../kilit/kilit_v002.js"></script>
+<script>PVKilit.ac({ bin: "film_v005.bin", baslik: "Sihirli Parmaklar", gorsel: "../../img_v002/kopuk.jpg", geri: "../../deneme_v012/" });</script>
+</body>
+</html>
