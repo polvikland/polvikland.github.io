@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<script src="../deneme.js"></script><base href="../../ciftlik/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2f5d25">
+<title>Matematik Çiftlik Köyü · Polvikland</title>
+<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none}body{background:#2f5d25}#koy{height:100%}</style>
+</head>
+<body>
+<div id="koy"></div>
+<!-- Yükleme ekranı v001 (29.12.2026): şifreli paket inmeden ÖNCE görünür. Yalnız mevcut karakter çizimleri (iki yürüyüş karesi). window.PVYukleme: ilerle(0-1) · ac() · kapat(). Kurs kodu penceresi bunun üstünde açılır. -->
+<style>
+#pv-yukleme{position:fixed;inset:0;z-index:2147482000;overflow:hidden;background:linear-gradient(180deg,#8fd3f7 0%,#d8f1fb 46%,#fff3cf 62%);font-family:Nunito,'Segoe UI',system-ui,sans-serif;text-align:center;transition:opacity .4s ease;user-select:none;-webkit-user-select:none}
+#pv-yukleme.git{opacity:0;pointer-events:none}
+#pv-yukleme[hidden]{display:none}
+#pv-yukleme i{position:absolute;display:block}
+.py-gunes{right:9%;top:7%;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#fff6b8 0 35%,#ffd23f 70%);box-shadow:0 0 0 14px rgba(255,220,90,.28),0 0 0 30px rgba(255,220,90,.15);animation:pyNefes 3s ease-in-out infinite}
+.py-bulut{width:96px;height:30px;border-radius:30px;background:#fff;opacity:.9;box-shadow:24px -16px 0 2px #fff,50px -8px 0 -2px #fff;animation:pyBulut 26s linear infinite}
+.py-tepe{left:-20%;width:140%;border-radius:50% 50% 0 0/100% 100% 0 0}
+.py-logo{position:absolute;left:50%;top:max(5%,env(safe-area-inset-top));transform:translateX(-50%);width:min(74vw,400px,58vh);height:auto}
+.py-ad{position:absolute;left:0;right:0;top:calc(max(5%,env(safe-area-inset-top)) + min(37vw,200px,29vh) + 6px);margin:0;font-size:clamp(23px,6.4vw,38px);line-height:1.1;font-weight:900;color:#0f3d80;text-shadow:0 2px 0 #fff,0 0 12px #fff}
+.py-yol{left:0;right:0;bottom:15%;height:17%;background:#e2bd7f;border-top:7px solid #a9d25e;border-bottom:9px solid #6cab3a;box-sizing:border-box}
+.py-tas{inset:0;background-image:radial-gradient(ellipse 13px 5px at 30px 28%,#c99f5c 96%,transparent),radial-gradient(ellipse 9px 4px at 120px 66%,#cfa766 96%,transparent),radial-gradient(ellipse 11px 4px at 196px 40%,#f0d29c 96%,transparent);background-size:240px 100%;animation:pyYol 2.1s linear infinite}
+.py-ot{left:0;right:0;height:26px;background:radial-gradient(ellipse 7px 20px at 12px 100%,#5fa835 98%,transparent),radial-gradient(ellipse 6px 15px at 24px 100%,#7cc44a 98%,transparent),radial-gradient(circle 5px at 86px 12px,#fff 98%,transparent),radial-gradient(circle 5px at 160px 14px,#ff9fb8 98%,transparent),radial-gradient(ellipse 6px 17px at 122px 100%,#5fa835 98%,transparent);background-size:190px 26px;animation:pyOt 1.66s linear infinite}
+.py-kisi{position:absolute;bottom:20%;height:min(29vh,48vw,300px);aspect-ratio:816/1024;transform:translateX(-50%)}
+.py-kisi::after{content:"";position:absolute;left:18%;right:14%;bottom:-3%;height:8%;border-radius:50%;background:rgba(70,45,10,.24)}
+.py-kisi img{position:absolute;z-index:1;left:0;bottom:0;height:100%;width:100%;object-fit:contain;animation:pyKare .56s steps(1) infinite}
+.py-kisi b{position:absolute;z-index:1;inset:0;animation:pySek .28s ease-in-out infinite alternate}
+.py-kisi img+img{animation-name:pyKare2}
+.py-alt{position:absolute;left:0;right:0;bottom:max(2.2%,env(safe-area-inset-bottom));padding:0 6vw}
+.py-yazi{min-height:26px;font-size:clamp(17px,4.6vw,22px);font-weight:900;color:#fff;text-shadow:0 2px 3px rgba(30,70,10,.65)}
+.py-cubuk{position:relative;margin:7px auto 0;width:min(84vw,460px);height:20px;border-radius:20px;background:rgba(255,255,255,.88);border:3px solid #fff;box-shadow:0 3px 8px rgba(30,60,10,.3);overflow:hidden}
+.py-cubuk span{display:block;height:100%;width:100%;border-radius:20px;transform-origin:0 50%;transform:scaleX(.03);background:repeating-linear-gradient(115deg,#ffb52e 0 14px,#ff9d1c 14px 28px);transition:transform .35s ease-out}
+.py-tekrar{margin-top:9px;min-height:48px;padding:0 22px;border:0;border-radius:16px;background:#ffc928;color:#1b2a4a;font:900 19px Nunito,'Segoe UI',sans-serif;cursor:pointer}
+@keyframes pyNefes{50%{transform:scale(1.06)}}
+@keyframes pyBulut{from{transform:translateX(105vw)}to{transform:translateX(-60vw)}}
+@keyframes pyYol{to{background-position-x:-240px}}
+@keyframes pyOt{to{background-position-x:-190px}}
+@keyframes pyKare{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes pyKare2{0%{opacity:0}50%,100%{opacity:1}}
+@keyframes pySek{from{transform:translateY(0)}to{transform:translateY(-3.2%)}}
+@media (max-height:520px){.py-ad{font-size:20px}.py-kisi{height:42vh}.py-yol{bottom:19%}.py-kisi{bottom:24%}}
+@media (prefers-reduced-motion:reduce){#pv-yukleme *{animation:none!important}.py-kisi img+img{opacity:0}.py-bulut{left:12%}}
+</style>
+<div id="pv-yukleme" role="status" aria-live="polite" aria-label="Matematik Çiftlik Köyü açılıyor">
+<i class="py-gunes"></i><i class="py-bulut" style="top:12%;animation-delay:-5s"></i><i class="py-bulut" style="top:30%;animation-delay:-17s;scale:.7"></i>
+<i class="py-tepe" style="bottom:20%;height:30%;background:#a8d879"></i><i class="py-tepe" style="bottom:4%;left:-55%;height:42%;background:#8cc95a"></i><i style="left:0;right:0;bottom:0;height:30%;background:linear-gradient(#7dbd48,#4f9430)"></i>
+<img class="py-logo" src="../deneme_v012/ciftlik/gorsel/polvikland_logo_A1_tabela_v001.webp" alt="Polvikland" width="640" height="320">
+<p class="py-ad">Matematik Çiftlik Köyü</p>
+<i class="py-yol"><i class="py-tas"></i></i>
+<div class="py-kisi" style="left:19%;animation-delay:0s"><b style="animation-delay:-.1s"><img src="gorsel/p3_kopuk_yuru_bos_1.webp" alt=""><img src="gorsel/p3_kopuk_yuru_bos_2.webp" alt=""></b></div>
+<div class="py-kisi" style="left:50%"><b><img src="gorsel/p3_maya_yuru_bos_1.webp" alt=""><img src="gorsel/p3_maya_yuru_bos_2.webp" alt=""></b></div>
+<div class="py-kisi" style="left:81%"><b style="animation-delay:-.2s"><img src="gorsel/p3_polvik_yuru_bos_1.webp" alt=""><img src="gorsel/p3_polvik_yuru_bos_2.webp" alt=""></b></div>
+<i class="py-ot" style="bottom:13.6%"></i>
+<div class="py-alt"><div class="py-yazi">Çiftliğe gidiyoruz…</div><div class="py-cubuk"><span></span></div></div>
+</div>
+<script>
+window.PVYukleme=(function(){"use strict";
+var el=document.getElementById("pv-yukleme"),yz=el.querySelector(".py-yazi"),cb=el.querySelector(".py-cubuk span"),alt=el.querySelector(".py-alt"),oran=.03,bas=Date.now(),acik=true,sira=0,z,dug=null;
+var S=["Çiftliğe gidiyoruz…","Tarlaları hazırlıyoruz…","Sepetleri alıyoruz…","Kapıyı açıyoruz…"];
+function yaz(o){oran=Math.max(oran,Math.min(1,o));cb.style.transform="scaleX("+oran.toFixed(3)+")"}
+function tik(){var g=Date.now()-bas;if(oran<.4)yaz(oran+(.4-oran)*.07);
+ if(g>12000){yz.textContent="İnternet biraz yavaş. Az kaldı!";if(g>40000&&!dug){dug=document.createElement("button");dug.className="py-tekrar";dug.textContent="Yeniden dene";dug.onclick=function(){location.reload()};alt.appendChild(dug)}}
+ else{var k=Math.min(S.length-1,Math.floor(g/1500));if(k!==sira){sira=k;yz.textContent=S[k]}}}
+function basla(){clearInterval(z);z=setInterval(tik,250)}basla();
+return{ilerle:yaz,
+ ac:function(){if(acik)return;acik=true;oran=.03;bas=Date.now();sira=0;yz.textContent=S[0];el.hidden=false;el.classList.remove("git");delete el.dataset.bitti;yaz(.1);basla()},
+ kapat:function(){if(!acik)return;acik=false;clearInterval(z);yaz(1);el.dataset.bitti="1";el.classList.add("git");if(dug){dug.remove();dug=null}setTimeout(function(){if(!acik)el.hidden=true},420)}};
+})();
+</script>
+<script src="../kilit/kilit_v002.js"></script>
+<script>PVKilit.ac({ bin: "../deneme_v012/ciftlik/ciftlik_v011.bin", baslik: "Matematik Çiftlik Köyü", gorsel: "../img_v002/kopuk.jpg", geri: "../deneme_v012/" });</script>
+</body>
+</html>
