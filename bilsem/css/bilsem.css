@@ -388,3 +388,40 @@ h1, h2 { color: #0f3d80; }
 .pm.secili { background: linear-gradient(90deg, #ffe58a, #fff3c4); color: #0f3d80; box-shadow: 0 3px 0 #f0c040; }
 .pm.secili .pm-s, .pm.grup.ici-secili .pm-s { color: #e07b00; }
 @media (prefers-reduced-motion: reduce) { .kartb { transition: none; } .kartb:not(.kilit):hover { transform: none; } }
+/* v080 (css v15): dik telefonda şıklardaki şekiller büyür */
+@media (max-width: 620px) and (orientation: portrait) {
+  .secenekler { gap: 8px; }
+  .sik { padding: 30px 5px 6px; }
+  .secenekler.ikili { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .secenekler.ikili .sik { height: clamp(72px, 12vh, 110px); padding: 6px 6px 6px 34px; }
+  .secenekler.uzun { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .secenekler.uzun .sik { height: clamp(52px, 8.4vh, 78px); min-height: 52px; padding: 4px 8px 4px 40px; }
+  .secenekler.uzun .sik .harf { top: 50%; transform: translateY(-50%); }
+  .farkli-mod .secenekler.uzun .sik { height: clamp(70px, 15vh, 130px); }
+  .farkli-mod .secenekler.ikili .sik { height: clamp(90px, 20vh, 170px); }
+}
+@media (max-width: 620px) and (orientation: portrait) and (max-height: 720px) { .secenekler.genis:not(.uzun):not(.ikili) .sik { height: clamp(72px, 13vh, 96px); min-height: 72px; padding: 4px 6px 4px 34px; } .yonerge { font-size: 17px; } }
+
+/* v081 (css v16): küçük ekranda cevaptan sonra çizim kaybolmasın – soru alanı kaydırılır, çizimin en az yüksekliği korunur (terazi önerisi ChatGPT v008 incelemesi; bütün türlere genellendi) */
+@media (max-width: 620px) and (orientation: portrait) {
+  .soru-ekran .govde { overflow-y: auto; -webkit-overflow-scrolling: touch; grid-template-rows: auto minmax(200px, 1fr) auto auto; }
+  .soru-ekran .govde.tip-terazi { grid-template-rows: auto minmax(280px, 1fr) auto auto; }
+  .soru-ekran.farkli-mod .govde { grid-template-rows: auto minmax(min-content, 1fr) auto; }
+  .govde .yonerge .etiket { display: none; }
+  .soru-ekran .ust-bar .ilerleme { display: none; }
+  .soru-ekran .ust-bar .bas { font-size: 15px; line-height: 1.15; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
+/* yatay telefon */
+@media (orientation: landscape) and (max-height: 560px) {
+  .soru-ekran .govde { overflow-y: auto; -webkit-overflow-scrolling: touch; gap: 8px; padding-top: 8px; padding-bottom: 8px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "yon yon" "gorsel sik" "acik acik"; grid-template-rows: auto minmax(170px, 1fr) auto; }
+  .soru-ekran .secenekler { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 8px; }
+  .soru-ekran .secenekler.uzun { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .soru-ekran .sik { aspect-ratio: auto; height: clamp(64px, 20vh, 110px); min-height: 0; max-height: none; }
+  .soru-ekran .secenekler.uzun .sik { height: clamp(38px, 11vh, 60px); padding: 2px 8px 2px 40px; }
+  .soru-ekran.farkli-mod .govde { grid-template-columns: 1fr; grid-template-areas: "yon" "sik" "acik"; grid-template-rows: auto minmax(min-content, 1fr) auto; }
+  .soru-ekran.farkli-mod .secenekler { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .soru-ekran .ust-bar { padding-top: 4px; padding-bottom: 4px; }
+  .soru-ekran .ust-bar .yb { height: 40px; }
+  .soru-ekran .alt { padding-top: 5px; padding-bottom: max(5px, env(safe-area-inset-bottom)); }
+  .soru-ekran .alt .btn { min-height: 42px; }
+}
