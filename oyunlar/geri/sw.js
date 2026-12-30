@@ -1,5 +1,5 @@
 /* Çevrimdışı önbellek – yalnız http(s)'den açılınca çalışır. Sürüm değişince eski önbellek silinir. */
-const ONBELLEK = "kopruden-geri-donuyoruz-v0.1.0-k1";
+const ONBELLEK = "kopruden-geri-donuyoruz-v0.2.0-k1";
 const DOSYALAR = ["./", "index.html", "oyun.bin", "../../kilit/kilit_v001.js", "css/oyun.css", "css/gecis.css", "css/geri.css", "manifest.webmanifest", "gorsel/gol_1280.jpg", "gorsel/gol_1672.jpg", "gorsel/kopuk.png", "gorsel/simge_192.png", "gorsel/simge_512.png",
   ...[0, 1, 2, 3, 4, 5].map(n => `gorsel/el/el_${n}.png`), ...[4, 5, 6, 9, 11, 12, 13, 14, 15].map(n => `gorsel/poz/poz_${String(n).padStart(2, "0")}.png`),
   "ses/tik.wav", "ses/pop.wav", "ses/ding.wav", "ses/kutlama.wav", "ses/boing.wav", ...["R06", "R07", "G09", "D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "D12", "D13", "D14"].map(k => `ses/kopuk/${k}.mp3`)];
