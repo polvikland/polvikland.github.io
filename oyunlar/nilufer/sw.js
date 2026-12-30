@@ -1,5 +1,5 @@
 /* Çevrimdışı önbellek – yalnız https/http'den açılınca çalışır (file:// değil). Sürüm değişince eski önbellek silinir. */
-const ONBELLEK = "nilufer-ziplama-v0.10.0-k1";
+const ONBELLEK = "nilufer-ziplama-v0.11.0-k1";
 const DOSYALAR = ["./", "index.html", "oyun.bin", "../../kilit/kilit_v001.js", "css/oyun.css", "css/cikis.css", "gorsel/nilufer_0.png", "gorsel/nilufer_1.png", "gorsel/nilufer_2.png", "gorsel/nilufer_3.png", "gorsel/nilufer_4.png",
   "gorsel/sazlik_sol.png", ...Array.from({ length: 20 }, (_, i) => `gorsel/poz/poz_${String(i + 1).padStart(2, "0")}.png`),
   ...Array.from({ length: 16 }, (_, i) => `ses/kopuk/R${String(i + 1).padStart(2, "0")}.mp3`), "gorsel/sazlik_sag.png",
