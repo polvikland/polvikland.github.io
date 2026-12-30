@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<script src="../deneme.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f7fd6">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Polvikland · BİLSEM'e hazırlık – yalnız kurs öğrencileri için (kurs kodu gerekir).">
+<title>Polvikland · BİLSEM'e Hazırlık</title>
+<link rel="icon" href="gorsel/simge_192.png">
+<link rel="apple-touch-icon" href="gorsel/simge_192.png">
+<link rel="stylesheet" href="css/bilsem.css?v=16">
+<style>
+  .kapi { max-width: 520px; margin: 8vh auto 0; padding: 0 18px; text-align: center; }
+  .kapi img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: var(--golge); }
+  .kapi h1 { font-size: 26px; margin: 16px 0 6px; }
+  .kapi p { color: #5a6688; margin: 0 0 18px; }
+  .kapi input { width: 100%; font: inherit; font-size: 24px; font-weight: 800; text-align: center; letter-spacing: 2px; padding: 14px; border-radius: 16px; border: 3px solid #d6e0f0; text-transform: uppercase; }
+  .kapi input:focus { outline: none; border-color: var(--mavi); }
+  .kapi .btn { width: 100%; margin-top: 12px; }
+  .kapi .hata { color: var(--kirmizi); font-weight: 800; min-height: 24px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<!-- Polvikland BİLSEM v009 (08.12.2026). İçerik ve sesler şifreli (icerik.bin, ses/*.pvs); kurs kodu olmadan açılmaz. Kod yalnız bu cihazda hatırlanır; hiçbir yere gönderilmez. -->
+<div id="app"><div class="kapi">
+  <img src="gorsel/kopuk.jpg" alt="Köpük">
+  <h1>BİLSEM'e Hazırlık</h1>
+  <p>Bu bölüm Polvikland kurs öğrencilerine özeldir. Öğretmeninden aldığın <b>kurs kodunu</b> yaz.</p>
+  <form id="kf"><input id="kod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PV-XXXX-XXXX-XXXX" aria-label="Kurs kodu">
+  <button class="btn" id="kb">Giriş ▶</button></form>
+  <div class="hata" id="kh" aria-live="polite"></div>
+</div></div>
+<script>
+(function () {
+  "use strict";
+  var ANAHTAR = "pv_bilsem_kod";
+  var temiz = function (k) { return (k || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); };
+  var veri = null;
+  function getir() { if (!veri) veri = fetch("icerik.bin?v=82", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("ag"); return r.arrayBuffer(); }); return veri; }
+  async function ac(kod) {
+    var b = new Uint8Array(await getir());
+    if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== "PVB1") throw new Error("bicim");
+    var tuz = b.slice(4, 20), iv = b.slice(20, 36), sif = b.slice(36);
+    var ham = await crypto.subtle.importKey("raw", new TextEncoder().encode(kod), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: tuz, iterations: 200000, hash: "SHA-256" }, ham, { name: "AES-CBC", length: 256 }, false, ["decrypt"]);
+    var duz;
+    try { duz = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-CBC", iv: iv }, key, sif)); } catch (e) { return false; }
+    if (duz.slice(0, 5) !== "PVOK\n") return false;
+    window.PB = window.PB || {};
+    PB.sesYap = function (yol) {
+      var a = new Audio(), dur = false, oynat = a.play.bind(a), durdur = a.pause.bind(a);
+      a.pause = function () { dur = true; durdur(); };
+      a.play = function () { dur = false; return a.src ? oynat() : Promise.resolve(); };
+      fetch(yol + ".pvs?v=1").then(function (r) { if (!r.ok) throw new Error("ses"); return r.arrayBuffer(); }).then(function (buf) {
+        var s = new Uint8Array(buf); return crypto.subtle.decrypt({ name: "AES-CBC", iv: s.slice(4, 20) }, key, s.slice(20));
+      }).then(function (m) { a.src = URL.createObjectURL(new Blob([m], { type: "audio/mpeg" })); if (!dur) oynat().catch(function () {}); }).catch(function () {});
+      return a;
+    };
+    document.getElementById("app").innerHTML = "";
+    var s = document.createElement("script");
+    s.src = URL.createObjectURL(new Blob([duz.slice(5)], { type: "text/javascript" }));
+    document.body.appendChild(s);
+    return true;
+  }
+  var f = document.getElementById("kf"), inp = document.getElementById("kod"), h = document.getElementById("kh"), b = document.getElementById("kb");
+  f.onsubmit = async function (e) {
+    e.preventDefault(); var k = temiz(inp.value); if (!k) return;
+    b.disabled = true; h.textContent = "Açılıyor…";
+    try {
+      if (await ac(k)) { try { localStorage.setItem(ANAHTAR, k); } catch (x) {} }
+      else { h.textContent = "Kod yanlış. Öğretmenine sor."; b.disabled = false; inp.select(); }
+    } catch (x) { h.textContent = "Bağlantı sorunu. Sayfayı yenileyip tekrar dene."; b.disabled = false; }
+  };
+  var eski = null; try { eski = localStorage.getItem(ANAHTAR); } catch (x) {}
+  if (eski) { h.textContent = "Açılıyor…"; ac(eski).then(function (ok) { if (!ok) { try { localStorage.removeItem(ANAHTAR); } catch (x) {} h.textContent = "Kurs kodu değişti. Yeni kodu yaz."; } }, function () { h.textContent = "Bağlantı sorunu. Sayfayı yenileyip tekrar dene."; }); }
+  else inp.focus();
+})();
+</script>
+</body>
+</html>
