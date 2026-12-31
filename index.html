@@ -515,6 +515,11 @@ body.p2{background:#0b1838}
 .p2-zem{position:absolute;left:-10%;right:-10%;bottom:-7%;height:20%;background:radial-gradient(ellipse 50% 50% at 50% 55%,rgba(18,10,34,.55),rgba(18,10,34,.18) 60%,transparent 75%),radial-gradient(ellipse 60% 40% at 55% 30%,rgba(255,196,110,.22),transparent 70%);pointer-events:none}
 .p2-on{position:absolute;left:0;right:0;bottom:0;height:18%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 22% 60% at 8% 100%,rgba(255,214,140,.18),transparent 70%),radial-gradient(ellipse 18% 50% at 92% 100%,rgba(200,160,255,.16),transparent 70%),linear-gradient(0deg,rgba(11,24,56,.7),transparent)}
 /* İlk ekranda beş dünyaya kısayol */
+/* Bursluluk Akademisi giriş kartı */
+.p2-burs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center;border-radius:36px;padding:clamp(22px,4vw,52px);padding-bottom:0;background:linear-gradient(120deg,rgba(255,211,107,.2),rgba(111,140,255,.16));border:1px solid rgba(255,211,107,.45);overflow:hidden}
+.p2-burs>div:first-child{padding-bottom:clamp(22px,4vw,52px)}.p2-kupa{position:relative;align-self:end;text-align:center;min-width:0}.p2-kupa img{position:relative;display:block;width:min(100%,420px);height:auto;margin:0 auto -14px;filter:drop-shadow(0 18px 26px rgba(0,0,0,.4))}
+.p2-kupa>i{position:absolute;left:34%;top:-16%;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,130,.7),rgba(255,211,107,.2) 55%,transparent)}
+@media(max-width:980px){.p2-burs{grid-template-columns:minmax(0,1fr)}.p2-burs>div:first-child{padding-bottom:0}.p2-kupa img{width:min(72%,300px)}}
 .p2-kis{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .p2-kis a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;animation:p2Gel .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .08s + 1.1s);transition:background .3s,transform .3s,border-color .3s}
 .p2-kis a:hover,.p2-kis a:focus-visible{background:rgba(255,211,107,.24);border-color:rgba(255,211,107,.7);transform:translateY(-2px)}
@@ -884,7 +889,7 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   '<p class="alt">Öğrenmenin Maceraya Dönüştüğü Dünya</p>' +
   '<p class="acik">Matematik, BİLSEM hazırlığı, öğrenci koçluğu ve eğitici çizgi filmler tek bir büyülü dünyada!</p>' +
   '<div class="p2-btns"><a class="p2-b alt" href="#dunyalar">Keşfetmeye Başla ✨</a><a class="p2-b cam" href="#d-bilsem">BİLSEM Akademisi</a></div></div>' +
-  '<div class="p2-kis" role="navigation" aria-label="Eğitim dünyaları">' + [["#d-bilsem", "🏰", "BİLSEM"], ["#d-mat", "🚜", "Matematik Çiftlik Köyü"], ["#d-koc", "🗺️", "Polvik Koçluk"], ["#d-ders", "📚", "Sihirli Matematik"], ["#d-film", "🎬", "Çizgi Filmler"]].map(([h, e, a], i) => '<a href="' + h + '" style="--i:' + i + '"><i aria-hidden="true">' + e + '</i>' + a + '</a>').join("") + '</div>' +
+  '<div class="p2-kis" role="navigation" aria-label="Eğitim dünyaları">' + [["#d-bilsem", "🏰", "BİLSEM"], ["#d-mat", "🚜", "Matematik Çiftlik Köyü"], ["#d-koc", "🗺️", "Polvik Koçluk"], ["#d-burs", "🏆", "Bursluluk Akademisi"], ["#d-ders", "📚", "Sihirli Matematik"], ["#d-film", "🎬", "Çizgi Filmler"]].map(([h, e, a], i) => '<a href="' + h + '" style="--i:' + i + '"><i aria-hidden="true">' + e + '</i>' + a + '</a>').join("") + '</div>' +
   '<div class="p2-kad" aria-label="Polvik, Maya ve Köpük"><div class="p2-zem" aria-hidden="true"></div>' +
   '<div class="k maya"><div data-fare="14">' + krImg("maya") + '</div></div><div class="k polvik"><div data-fare="22">' + krImg("polvik") + '</div></div><div class="k kopuk"><div data-fare="30">' + krImg("kopuk") + "</div></div></div></div>" +
   '<div class="p2-on" aria-hidden="true"></div><a class="p2-asagi" href="#dunyalar" aria-label="Aşağı kaydır"></a></section>' +
@@ -922,6 +927,14 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   cipKoc() +
   '<p class="p2-not p2-r">Hesap açmak gerekmez; ilerleme yalnız çocuğun kendi cihazında tutulur.</p>' +
   '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" data-git="kocluk">Koçluk Sistemini Keşfet →</button></div></div></div></section>' +
+
+  /* 5a. Bursluluk Akademisi (31.12.2026) */
+  '<section class="p2-bol" id="d-burs" data-atm="#3b2a06" data-i1="#ffd36b" data-i2="#6f8cff" style="--vurgu:#ffd36b"><div class="p2-w"><div class="p2-burs"><div>' +
+    bas("Polvikland Bursluluk Akademisi", "Kupaya giden yol <em>denemeyle</em> başlar", "4. sınıftan 5. sınıfa geçen öğrenciler için özgün bursluluk denemeleri. Önce gerçek sınav gibi süreyle çöz, sonra her sorunun çözümünü incele, yanlışlarını yeniden dene.") +
+    cip(["7 deneme · 140 özgün soru", "Süreli sınav modu", "Çözümlü çalışma modu", "Yanlışlarımı tekrar", "Konu konu gelişim", "Altın ve bilgi yıldızı"]) +
+    '<p class="p2-not p2-r">Şu an yalnız 4. sınıf açık; yeni denemeler ve diğer sınıflar hazırlandıkça eklenecek. Kurs koduyla girilir, ilerleme çocuğun kendi cihazında tutulur.</p>' +
+    '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" id="bursGit">Bursluluk Sınavlarına Git →</button></div></div>' +
+    '<div class="p2-kupa p2-r"><i aria-hidden="true"></i>' + kivilcim(8) + '<img src="bursluluk/polvik_kupa_640.webp" srcset="bursluluk/polvik_kupa_360.webp 360w, bursluluk/polvik_kupa_640.webp 640w" sizes="(max-width:980px) 70vw, 30vw" width="640" height="828" alt="Polvik, elindeki altın kupayı gülerek kaldırıyor" loading="lazy" decoding="async"></div></div></div></section>' +
 
   /* 5b. Sihirli Matematik Dersleri */
   '<section class="p2-bol" id="d-ders" data-atm="#3a2408" data-i1="#ffb347" data-i2="#ff7a59" style="--vurgu:#ffd36b"><div class="p2-w"><div class="p2-ikili ters">' +
@@ -1076,7 +1089,7 @@ mtCiz();
 
 /* --- Kurs girişi: mevcut kilit; hedef bölüm platformun kendi adresiyle (#sinif-1, #oyunlar, #kocluk) --- */
 const temizle = () => { removeEventListener("scroll", kayDinle); document.body.classList.remove("p2"); nav.classList.remove("kay"); menKapat(); atm.remove(); IO.disconnect(); ATM.disconnect(); };
-const ac = () => PVKilit.ac({ bin: "site.bin?v=27", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
+const ac = () => PVKilit.ac({ bin: "site.bin?v=28", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
   acildi: js => { temizle(); document.documentElement.classList.add("pvt"); document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); pvtAfis(); } });
 /* v008: platformun eski kanal afişi yerine yeni sahne (yalnız görsel; DOM yeniden çizildikçe tekrar uygulanır) */
 const pvtAfis = () => {
@@ -1091,8 +1104,8 @@ let kocIzle = 0;
 const kocBul = () => {
   clearInterval(kocIzle); let n = 0;
   kocIzle = setInterval(() => {
-    if (++n > 720) { clearInterval(kocIzle); return; }            // kod yazılıyorsa 3 dakikaya kadar bekle
-    const k = document.getElementById("koc"); if (location.hash !== "#kocluk" || !k || !k.innerHTML) return;
+    if (++n > 720) { clearInterval(kocIzle); sessionStorage.removeItem("pv_koc_hedef"); return; }            // kod yazılıyorsa 3 dakikaya kadar bekle
+    const k = document.getElementById("koc"); if (location.hash !== "#kocluk" || !k || !k.innerHTML || k.querySelector(".pv2secim")) return;   // "Kim çalışıyor?" açıkken hedef saklanır
     clearInterval(kocIzle);
     const h = sessionStorage.getItem("pv_koc_hedef"); sessionStorage.removeItem("pv_koc_hedef"); if (!h) return;
     let el = document.querySelector("#koc " + h), not = "";
@@ -1112,6 +1125,7 @@ document.querySelectorAll("[data-koc]").forEach(b => b.addEventListener("click",
   if (h[0] === "@") { const e = document.getElementById(h.slice(1)); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   sessionStorage.setItem("pv_koc_hedef", h); history.replaceState(null, "", "#kocluk"); ac(); kocBul();
 }));
+const bursGit = document.getElementById("bursGit"); if (bursGit) bursGit.addEventListener("click", () => { sessionStorage.setItem("pv_koc_hedef", "#bursV2"); history.replaceState(null, "", "#kocluk"); ac(); kocBul(); });
 document.getElementById("kGiris").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); ac(); });
 const nGir = document.getElementById("nGiris"); if (nGir) nGir.addEventListener("click", e => { e.preventDefault(); menKapat(); history.replaceState(null, "", location.pathname + location.search); ac(); });
 if (PVKilit.kodVar()) {
