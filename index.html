@@ -933,7 +933,7 @@ document.getElementById("app").innerHTML = '<div class="p2' + (SADE ? " sade" : 
   /* 5a. Bursluluk Akademisi (31.12.2026) */
   '<section class="p2-bol" id="d-burs" data-atm="#3b2a06" data-i1="#ffd36b" data-i2="#6f8cff" style="--vurgu:#ffd36b"><div class="p2-w"><div class="p2-burs"><div>' +
     bas("Polvikland Bursluluk Akademisi", "Kupaya giden yol <em>denemeyle</em> başlar", "4. sınıftan 5. sınıfa geçen öğrenciler için özgün bursluluk denemeleri. Önce gerçek sınav gibi süreyle çöz, sonra her sorunun çözümünü incele, yanlışlarını yeniden dene.") +
-    cip(["7 deneme · 140 özgün soru", "Süreli sınav modu", "Çözümlü çalışma modu", "Yanlışlarımı tekrar", "Konu konu gelişim", "Altın ve bilgi yıldızı"]) +
+    cip(["25 deneme · 500 özgün soru", "Süreli sınav modu", "Çözümlü çalışma modu", "Yanlışlarımı tekrar", "Konu konu gelişim", "Altın ve bilgi yıldızı"]) +
     '<p class="p2-not p2-r">Şu an yalnız 4. sınıf açık; yeni denemeler ve diğer sınıflar hazırlandıkça eklenecek. Kurs koduyla girilir, ilerleme çocuğun kendi cihazında tutulur.</p>' +
     '<div class="p2-btns p2-r"><button class="p2-b alt" type="button" id="bursGit">Bursluluk Sınavlarına Git →</button></div></div>' +
     '<div class="p2-kupa p2-r"><i aria-hidden="true"></i>' + kivilcim(8) + '<img src="bursluluk/polvik_kupa_640.webp" srcset="bursluluk/polvik_kupa_360.webp 360w, bursluluk/polvik_kupa_640.webp 640w" sizes="(max-width:980px) 70vw, 30vw" width="640" height="828" alt="Polvik, elindeki altın kupayı gülerek kaldırıyor" loading="lazy" decoding="async"></div></div></div></section>' +
@@ -1091,7 +1091,7 @@ mtCiz();
 
 /* --- Kurs girişi: mevcut kilit; hedef bölüm platformun kendi adresiyle (#sinif-1, #oyunlar, #kocluk) --- */
 const temizle = () => { removeEventListener("scroll", kayDinle); document.body.classList.remove("p2"); nav.classList.remove("kay"); menKapat(); atm.remove(); IO.disconnect(); ATM.disconnect(); };
-const ac = () => PVKilit.ac({ bin: "site.bin?v=28", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
+const ac = () => PVKilit.ac({ bin: "site.bin?v=29", baslik: "Polvikland kurs girişi", gorsel: "img_v002/kopuk.jpg", geri: "./",
   acildi: js => { temizle(); document.documentElement.classList.add("pvt"); document.getElementById("app").innerHTML = ""; PVKilit.calistir(js); pvtAfis(); } });
 /* v008: platformun eski kanal afişi yerine yeni sahne (yalnız görsel; DOM yeniden çizildikçe tekrar uygulanır) */
 const pvtAfis = () => {
